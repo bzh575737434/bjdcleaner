@@ -1,0 +1,4481 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#C57B84" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="娃圈小本本" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23C57B84'/%3E%3Crect x='96' y='88' width='320' height='336' rx='44' fill='%23FAF7F2'/%3E%3Cpath d='M256 172c-26-34-76-30-86 8-10 38 30 62 86 92 56-30 96-54 86-92-10-38-60-42-86-8z' fill='%23C57B84'/%3E%3Ccircle cx='256' cy='218' r='18' fill='%23FAF7F2'/%3E%3Crect x='156' y='312' width='200' height='20' rx='10' fill='%23DFD4CB'/%3E%3Crect x='186' y='352' width='140' height='18' rx='9' fill='%23E8DFD7'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23C57B84'/%3E%3Crect x='96' y='88' width='320' height='336' rx='44' fill='%23FAF7F2'/%3E%3Cpath d='M256 172c-26-34-76-30-86 8-10 38 30 62 86 92 56-30 96-54 86-92-10-38-60-42-86-8z' fill='%23C57B84'/%3E%3Ccircle cx='256' cy='218' r='18' fill='%23FAF7F2'/%3E%3Crect x='156' y='312' width='200' height='20' rx='10' fill='%23DFD4CB'/%3E%3Crect x='186' y='352' width='140' height='18' rx='9' fill='%23E8DFD7'/%3E%3C/svg%3E" />
+  <title>娃圈小本本 · BJD 约单与娃口管家</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EEE8;
+      --bg-input: #FAF7F4;
+      --primary: #C57B84;
+      --primary-dark: #A65E68;
+      --primary-light: #F7EAEB;
+      --sage: #5E8C75;
+      --sage-light: #EAF4EF;
+      --amber: #D98A3C;
+      --amber-light: #FDF4E6;
+      --coral: #D46A6A;
+      --coral-light: #FDECEC;
+      --plum: #8E6E95;
+      --plum-light: #F4EEF6;
+      --slate: #5C7C99;
+      --slate-light: #ECF2F7;
+      --ink: #2E2825;
+      --ink-sub: #7A6F6A;
+      --ink-muted: #A39893;
+      --border: #ECE5DD;
+      --border-strong: #DFD4CB;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(46, 40, 37, 0.05);
+      --shadow-md: 0 10px 30px rgba(46, 40, 37, 0.14);
+      --sidebar-w: 230px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* ==================== APP SHELL & DUAL-DEVICE LAYOUT ==================== */
+    .app-layout {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .desktop-sidebar { display: none; }
+
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub { font-size: 11px; color: var(--ink-sub); }
+
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .desktop-page-bar { display: none; }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(64px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+    }
+    .nav-btn .nav-ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary-dark); }
+
+    .unsynced-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: calc(50% - 16px);
+      box-shadow: 0 0 0 2px #fff;
+    }
+    .unsynced-dot.show { display: block; }
+
+    /* ==================== BUTTONS & BADGES ==================== */
+    .btn-primary-sm {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(197, 123, 132, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-primary-sm:hover { background: var(--primary-dark); }
+    .btn-primary-sm:active { transform: scale(0.97); }
+
+    .btn-outline-sm {
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-outline-sm:hover { background: var(--bg-subtle); }
+
+    .btn-ghost-sm {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s;
+    }
+    .btn-ghost-sm:hover { opacity: 0.85; }
+    .btn-ghost-sm.danger { color: var(--coral); background: var(--coral-light); }
+    .btn-ghost-sm.sage { color: var(--sage); background: var(--sage-light); }
+    .btn-ghost-sm.amber { color: var(--amber); background: var(--amber-light); }
+    .btn-ghost-sm.primary { color: var(--primary-dark); background: var(--primary-light); }
+    .btn-ghost-sm.plum { color: var(--plum); background: var(--plum-light); }
+    .btn-ghost-sm.slate { color: var(--slate); background: var(--slate-light); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag.rose { background: var(--primary-light); color: var(--primary-dark); }
+    .tag.sage { background: var(--sage-light); color: var(--sage); }
+    .tag.amber { background: var(--amber-light); color: var(--amber); }
+    .tag.coral { background: var(--coral-light); color: var(--coral); }
+    .tag.plum { background: var(--plum-light); color: var(--plum); }
+    .tag.slate { background: var(--slate-light); color: var(--slate); }
+    .tag.gray { background: var(--bg-subtle); color: var(--ink-sub); }
+
+    /* ==================== COMMON CONTROLS & CARDS ==================== */
+    .hint-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sync-reminder-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--amber-light);
+      border: 1px solid #F3D9B1;
+      color: #9A5B13;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sync-reminder-bar.show { display: flex; }
+
+    .toolbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0 14px;
+      height: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-sub);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .quick-add-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .cover-box {
+      width: 82px;
+      height: 82px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      font-size: 26px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .photo-count-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(46, 40, 37, 0.72);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .card-meta { flex: 1; min-width: 0; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-notes {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .link-btn.go { background: var(--primary); color: #fff; }
+    .link-btn.copy { background: var(--bg-subtle); color: var(--ink); }
+
+    .prog-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--amber);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s;
+    }
+    .prog-fill.sage { background: var(--sage); }
+
+    .parts-drawer {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .part-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .part-mini-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* ==================== CALENDAR ==================== */
+    .calendar-layout { display: flex; flex-direction: column; gap: 14px; }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-month-title { font-size: 16px; font-weight: 800; }
+
+    .cal-grid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-cell {
+      min-height: 54px;
+      border-radius: 10px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s, border-color 0.12s;
+      overflow: hidden;
+    }
+    .cal-cell:hover { background: var(--bg-subtle); }
+    .cal-cell.other-month { opacity: 0.35; }
+    .cal-cell.today { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
+    .cal-cell.selected { border-color: var(--primary); background: #FFF6F7; box-shadow: 0 0 0 1px var(--primary); }
+
+    .cal-day-num { font-size: 13px; font-weight: 700; line-height: 1.2; }
+
+    .cal-bars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 3px;
+      padding: 0 2px;
+    }
+    .cal-bar { height: 4px; border-radius: 3px; background: var(--primary); width: 100%; }
+
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 3px;
+    }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .cal-dot.sch { background: var(--primary); }
+    .cal-dot.dep { background: var(--coral); }
+    .cal-dot.inst { background: var(--amber); }
+
+    .cal-inline-events {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .cal-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      text-align: left;
+    }
+    .cal-pill.sch { background: var(--primary-light); color: var(--primary-dark); }
+    .cal-pill.dep { background: var(--coral-light); color: var(--coral); }
+    .cal-pill.inst { background: var(--amber-light); color: #9A5B13; }
+
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--ink-sub);
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+    .cal-detail-panel { display: flex; flex-direction: column; gap: 10px; }
+
+    /* ==================== LEDGER & CLOUD SYNC ==================== */
+    .ledger-layout { display: flex; flex-direction: column; gap: 14px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11px; color: var(--ink-sub); margin-bottom: 4px; }
+    .stat-val { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .stat-val.sage { color: var(--sage); }
+    .stat-val.coral { color: var(--coral); }
+
+    .sync-status-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 29, 27, 0.58);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.center { align-items: center; padding: 16px; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: var(--bg-card);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-sheet.full-editor { max-height: 96vh; max-width: 680px; }
+
+    .confirm-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--ink-sub);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .btn-block {
+      flex: 1;
+      height: 42px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-block.primary { background: var(--primary); color: #fff; }
+    .btn-block.secondary { background: var(--bg-subtle); color: var(--ink); }
+    .btn-block.danger { background: var(--coral); color: #fff; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-label { font-size: 12px; font-weight: 700; color: var(--ink-sub); }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      padding: 9px 11px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-textarea { min-height: 76px; resize: vertical; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+    .seg-group.cols-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .seg-btn {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Image Grid */
+    .img-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .img-thumb {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-cover-tag {
+      position: absolute;
+      left: 3px;
+      bottom: 3px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .img-thumb-edit, .img-thumb-del {
+      position: absolute;
+      top: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(46, 40, 37, 0.72);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-thumb-edit { left: 3px; font-size: 11px; }
+    .img-thumb-del { right: 3px; font-size: 14px; }
+    .img-add-btn {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-input);
+      color: var(--ink-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ocr-target {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ocr-target.pressing {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 3px rgba(197, 123, 132, 0.5);
+    }
+
+    /* Interactive Image Crop + Flip + Rotate Editor */
+    .img-editor-stage {
+      width: 100%;
+      height: 310px;
+      background: #1C1917;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .img-editor-stage canvas { touch-action: none; display: block; cursor: move; }
+
+    .ratio-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .ratio-btn {
+      height: 32px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-sub);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ratio-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .img-editor-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .img-tool-btn {
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    .img-tool-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+    .img-queue-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+    .img-queue-item {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .img-queue-item.active { border-color: var(--primary); }
+    .img-queue-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* OCR & History */
+    .ocr-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .ocr-bar-track { height: 8px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
+    .ocr-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s ease; }
+    .ocr-links-box {
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-light);
+      border: 1px solid #D2E9DD;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 16, 15, 0.94);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .lightbox img { max-width: 92vw; max-height: 72vh; object-fit: contain; border-radius: 8px; }
+    .lightbox-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+    .lightbox-nav { position: absolute; bottom: 24px; display: flex; gap: 10px; }
+    .lb-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: rgba(46, 40, 37, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      max-width: 88vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+    .hidden-input { display: none; }
+
+    /* ==================== DESKTOP WORKBENCH (>= 900px) ==================== */
+    @media (min-width: 900px) {
+      .mobile-header, .bottom-nav { display: none !important; }
+      .app-layout { flex-direction: row; }
+
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        background: var(--bg-card);
+        border-right: 1px solid var(--border);
+        padding: 20px 14px;
+        z-index: 35;
+        overflow-y: auto;
+      }
+
+      .sb-brand {
+        padding: 0 6px 18px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 14px;
+      }
+
+      .sb-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+
+      .sb-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink-sub);
+        text-align: left;
+        position: relative;
+        transition: all 0.15s;
+      }
+      .sb-nav-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+      .sb-nav-btn.active { background: var(--primary-light); color: var(--primary-dark); }
+      .sb-nav-btn .unsynced-dot { top: 50%; transform: translateY(-50%); right: 12px; }
+
+      .sb-quick-section {
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .sb-sec-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ink-muted);
+        padding: 0 6px 8px;
+        letter-spacing: 0.5px;
+      }
+      .sb-quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .sb-quick-btn {
+        padding: 8px 6px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+        transition: all 0.15s;
+      }
+      .sb-quick-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-light); }
+
+      .sb-sync-card {
+        margin-top: auto;
+        padding: 12px;
+        border-radius: var(--radius-md);
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .workspace {
+        margin-left: var(--sidebar-w);
+        padding: 22px 28px 40px;
+        width: calc(100% - var(--sidebar-w));
+      }
+
+      .desktop-page-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .desktop-page-title { font-size: 20px; font-weight: 800; color: var(--ink); }
+
+      .toolbar-row { flex-direction: row; align-items: center; justify-content: space-between; }
+      .search-box { width: 320px; }
+
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 14px;
+      }
+
+      .calendar-layout {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 18px;
+        align-items: start;
+      }
+      .cal-cell { min-height: 92px; align-items: flex-start; padding: 6px; }
+      .cal-bars, .cal-dots { display: none; }
+      .cal-inline-events { display: flex; }
+      .cal-detail-panel {
+        position: sticky;
+        top: 22px;
+        max-height: calc(100vh - 44px);
+        overflow-y: auto;
+      }
+
+      .ledger-layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: var(--radius-lg); max-height: 88vh; }
+      .img-editor-stage { height: 410px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <!-- ==================== DESKTOP SIDEBAR (>= 900px) ==================== -->
+  <aside class="desktop-sidebar">
+    <div class="sb-brand">
+      <div class="brand-title">🎀 娃圈小本本</div>
+      <div class="brand-sub">BJD 约单排期 · 娃口与云同步</div>
+    </div>
+
+    <nav class="sb-nav">
+      <button class="sb-nav-btn active" data-tab="profiles" type="button"><span>🗂️</span><span>档案库</span></button>
+      <button class="sb-nav-btn" data-tab="dolls" type="button"><span>🎀</span><span>娃口管理</span></button>
+      <button class="sb-nav-btn" data-tab="calendar" type="button"><span>📅</span><span>排期日历</span></button>
+      <button class="sb-nav-btn" data-tab="ledger" type="button">
+        <span>💰</span><span>账本与云同步</span>
+        <i class="unsynced-dot" data-unsynced-dot></i>
+      </button>
+    </nav>
+
+    <div class="sb-quick-section">
+      <div class="sb-sec-title">快捷新增</div>
+      <div class="sb-quick-grid">
+        <button id="sbAddProfile" class="sb-quick-btn" type="button">+ 档案</button>
+        <button id="sbAddDoll" class="sb-quick-btn" type="button">+ 整娃</button>
+        <button id="sbAddPart" class="sb-quick-btn" type="button">+ 部位</button>
+        <button id="sbAddOutfit" class="sb-quick-btn" type="button">+ 娃衣</button>
+        <button id="sbAddAcc" class="sb-quick-btn" type="button">+ 配件</button>
+        <button id="sbAddSch" class="sb-quick-btn" type="button">+ 排期</button>
+      </div>
+    </div>
+
+    <div class="sb-sync-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:12px;font-weight:800;">☁️ 云端同步</span>
+        <span id="sbSyncBadge" class="tag gray">未配置</span>
+      </div>
+      <div id="sbSyncTime" style="font-size:11px;color:var(--ink-sub);">配置 GitHub 私有库实现多端同步</div>
+      <button id="sbSmartSyncBtn" class="btn-primary-sm" style="width:100%;height:34px;font-size:12px;" type="button">🔄 一键智能同步</button>
+      <button id="sbInstallPwaBtn" class="btn-outline-sm" style="width:100%;height:34px;font-size:12px;display:none;" type="button">📲 安装到桌面</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE TOP HEADER (< 900px) ==================== -->
+  <header class="mobile-header">
+    <div>
+      <div class="brand-title">🎀 娃圈小本本</div>
+      <div class="brand-sub">BJD 约单排期 · 娃口与云同步</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="mobileInstallPwaBtn" class="btn-outline-sm" style="display:none;padding:6px 10px;font-size:12px;" type="button">📲 安装</button>
+      <div id="mobileHeaderAction"></div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace">
+    <div class="desktop-page-bar">
+      <div id="desktopPageTitle" class="desktop-page-title">档案库（妆师 / 毛娘 / 店铺 / 娃衣 / 配件）</div>
+      <div id="desktopHeaderAction" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+
+    <div id="syncReminderBar" class="sync-reminder-bar">
+      <span>☁️ 本地有未同步的新改动，建议及时同步到云端防止多设备冲突</span>
+      <button id="reminderSyncBtn" class="btn-primary-sm" style="padding:5px 12px;font-size:12px;" type="button">🔄 立即同步</button>
+    </div>
+
+    <!-- ==================== TAB 1: 档案库 ==================== -->
+    <section id="tab-profiles" class="tab-view active">
+      <div class="hint-banner">
+        <span>🔍 长按档案封面图或大图（或点「识别文字」），可自动辨别图中价目表、接妆须知与联系方式</span>
+      </div>
+      <div class="toolbar-row">
+        <div class="search-box">
+          <span style="margin-right:8px;color:var(--ink-muted);">🔎</span>
+          <input id="profileSearch" type="text" placeholder="搜索妆师、毛娘、店铺、娃衣、配件名称或备注..." />
+        </div>
+        <div class="pill-row" id="profileCatPills">
+          <button class="pill-btn active" data-cat="全部" type="button">全部</button>
+          <button class="pill-btn" data-cat="妆师" type="button">妆师</button>
+          <button class="pill-btn" data-cat="毛娘" type="button">毛娘</button>
+          <button class="pill-btn" data-cat="店铺" type="button">店铺</button>
+          <button class="pill-btn" data-cat="娃衣" type="button">娃衣</button>
+          <button class="pill-btn" data-cat="配件" type="button">配件</button>
+        </div>
+      </div>
+      <div id="profilesList" class="cards-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 娃口管理 ==================== -->
+    <section id="tab-dolls" class="tab-view">
+      <div class="toolbar-row" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div class="pill-row" id="dollSubPills">
+          <button class="pill-btn active" data-sub="全部" type="button">全部</button>
+          <button class="pill-btn" data-sub="整娃" type="button">整娃</button>
+          <button class="pill-btn" data-sub="各部位" type="button">各部位</button>
+          <button class="pill-btn" data-sub="娃衣" type="button">娃衣</button>
+          <button class="pill-btn" data-sub="配件" type="button">配件</button>
+        </div>
+        <button id="openPartCatsBtn" class="btn-outline-sm" type="button">⚙️ 管理分类</button>
+      </div>
+      <div class="quick-add-strip">
+        <button class="btn-outline-sm" data-quick-item="doll" type="button">+ 添加整娃</button>
+        <button class="btn-outline-sm" data-quick-item="part" type="button">+ 添加部位</button>
+        <button class="btn-outline-sm" data-quick-item="outfit" type="button">👗 + 添加娃衣</button>
+        <button class="btn-outline-sm" data-quick-item="accessory" type="button">✨ + 添加配件</button>
+      </div>
+      <div id="dollsList" class="cards-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 排期日历 ==================== -->
+    <section id="tab-calendar" class="tab-view">
+      <div class="calendar-layout">
+        <div>
+          <div class="cal-header">
+            <button id="calPrevBtn" class="btn-outline-sm" type="button">◀ 上月</button>
+            <div id="calMonthTitle" class="cal-month-title">2026年12月</div>
+            <div style="display:flex;gap:6px;">
+              <button id="calTodayBtn" class="btn-outline-sm" type="button">今天</button>
+              <button id="calNextBtn" class="btn-outline-sm" type="button">下月 ▶</button>
+            </div>
+          </div>
+          <div class="cal-grid-card">
+            <div class="cal-weekdays">
+              <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+            </div>
+            <div id="calDaysGrid" class="cal-days"></div>
+            <div class="cal-legend">
+              <span><i class="cal-dot sch"></i>约单排期</span>
+              <span><i class="cal-dot dep"></i>娃口/衣配尾款</span>
+              <span><i class="cal-dot inst"></i>分期还款</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-detail-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div id="calScopeTitle" style="font-weight:800;font-size:15px;">当天事项</div>
+            <div style="display:flex;gap:6px;">
+              <button id="calScopeDayBtn" class="pill-btn active" type="button">当天</button>
+              <button id="calScopeMonthBtn" class="pill-btn" type="button">本月全部</button>
+            </div>
+          </div>
+          <div id="calEventsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 账本与云同步 ==================== -->
+    <section id="tab-ledger" class="tab-view">
+      <div class="ledger-layout">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="pill-row" id="ledgerPeriodPills">
+            <button class="pill-btn active" data-period="month" type="button">本月</button>
+            <button class="pill-btn" data-period="year" type="button">今年</button>
+            <button class="pill-btn" data-period="all" type="button">全部</button>
+          </div>
+          <div id="ledgerStatsArea"></div>
+          <div class="card">
+            <div style="font-weight:800;font-size:15px;margin-bottom:10px;">⏳ 待付尾款与分期清单</div>
+            <div id="ledgerUnpaidList"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-weight:800;font-size:15px;">☁️ 多设备云端同步（GitHub 私有库）</div>
+              <span id="ghStatusTag" class="tag gray">未配置</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-bottom:10px;">
+              纯前端直连你的 GitHub 私有仓库（免费可开无限个私有库），自动兼容超 1MB 带图数据包。采用「时间戳 + 删除墓碑」防覆盖合并，Token 仅存本机浏览器。
+            </div>
+
+            <div class="sync-status-box" style="margin-bottom:12px;">
+              <div id="ghLastSyncText">上次同步：尚未同步</div>
+              <div id="ghUnsyncedText" style="color:var(--sage);font-weight:600;">本地与云端状态：等待配置</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label">GitHub 用户名 (owner)</label>
+                  <input id="ghOwner" class="form-input" type="text" placeholder="如：yourname" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">私有仓库名 (repo)</label>
+                  <input id="ghRepo" class="form-input" type="text" placeholder="如：bjd-backup" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label">分支名 (branch)</label>
+                  <input id="ghBranch" class="form-input" type="text" value="main" placeholder="main" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">备份文件名 (path)</label>
+                  <input id="ghPath" class="form-input" type="text" value="bjd-backup.json" placeholder="bjd-backup.json" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Personal Access Token (PAT，需 repo 权限)</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="ghToken" class="form-input" type="password" placeholder="ghp_xxx 或 github_pat_xxx" style="flex:1;" />
+                  <button id="ghToggleTokenBtn" class="btn-outline-sm" type="button" style="border-radius:10px;">👁️</button>
+                </div>
+              </div>
+              <label class="check-row" style="font-size:12px;">
+                <input id="ghReminderToggle" type="checkbox" checked />
+                <span>数据变动后在顶部显示同步提醒</span>
+              </label>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <button id="ghSaveCfgBtn" class="btn-outline-sm" type="button">💾 保存配置</button>
+              <button id="ghCopyCfgBtn" class="btn-outline-sm" type="button">📋 复制配置口令</button>
+              <button id="ghImportCfgBtn" class="btn-outline-sm" type="button">📥 导入配置口令</button>
+              <button id="ghHistoryBtn" class="btn-outline-sm" type="button">📜 查看历史快照</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button id="ghSmartSyncBtn" class="btn-block primary" type="button">🔄 智能双向同步（推荐）</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button id="ghPullOnlyBtn" class="btn-block secondary" style="height:36px;font-size:12px;" type="button">⬇️ 仅云端覆盖本地</button>
+                <button id="ghPushOnlyBtn" class="btn-block secondary" style="height:36px;font-size:12px;" type="button">⬆️ 仅本地覆盖云端</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:800;font-size:15px;margin-bottom:6px;">💾 本地离线 JSON 备份与恢复</div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-bottom:12px;">
+              不依赖网络即可随时导出完整数据包；导入时可选择「智能合并」或「完全覆盖」。
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button id="exportJsonBtn" class="btn-outline-sm" type="button">📤 导出 JSON 备份</button>
+              <label class="btn-outline-sm" style="cursor:pointer;">
+                📥 导入 JSON 恢复
+                <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden-input" />
+              </label>
+              <button id="clearAllDataBtn" class="btn-ghost-sm danger" type="button">🗑️ 清空本机数据</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-weight:800;font-size:15px;">📦 PWA 托管部署包（GitHub Pages）</div>
+              <span class="tag rose">手机/电脑全屏App</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-bottom:10px;line-height:1.6;">
+              1. 新建一个 <b>公开仓库</b>（仅放网页代码，不含你的任何个人数据），开启 GitHub Pages。<br/>
+              2. 将本网页文件重命名为 <code>index.html</code>，与下方下载的 <code>manifest.json</code>、<code>sw.js</code> 一起上传。<br/>
+              3. 用手机浏览器（Safari/Chrome）或电脑浏览器打开 Pages 网址，点击「添加到主屏幕 / 安装应用」即可全屏使用；个人数据仍走上方的 <b>私有仓库</b> 同步，完全隔离安全。
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button id="dlManifestBtn" class="btn-outline-sm" type="button">📥 下载 manifest.json</button>
+              <button id="dlSwBtn" class="btn-outline-sm" type="button">📥 下载 sw.js</button>
+              <button id="ledgerInstallPwaBtn" class="btn-primary-sm" style="display:none;padding:7px 12px;font-size:12px;" type="button">📲 安装到桌面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV (< 900px) ==================== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="profiles" type="button"><span class="nav-ico">🗂️</span><span>档案库</span></button>
+    <button class="nav-btn" data-tab="dolls" type="button"><span class="nav-ico">🎀</span><span>娃口</span></button>
+    <button class="nav-btn" data-tab="calendar" type="button"><span class="nav-ico">📅</span><span>日历</span></button>
+    <button class="nav-btn" data-tab="ledger" type="button">
+      <span class="nav-ico">💰</span><span>账本与同步</span>
+      <i class="unsynced-dot" data-unsynced-dot></i>
+    </button>
+  </nav>
+</div>
+
+<!-- ==================== MODAL: PROFILE ADD/EDIT ==================== -->
+<div id="profileModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div id="profileModalTitle" class="modal-title">新增档案</div>
+      <button class="modal-close" data-close="profileModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">档案分类</label>
+        <div class="seg-group cols-5" id="pfCatSeg">
+          <button class="seg-btn active" data-cat="妆师" type="button">妆师</button>
+          <button class="seg-btn" data-cat="毛娘" type="button">毛娘</button>
+          <button class="seg-btn" data-cat="店铺" type="button">店铺</button>
+          <button class="seg-btn" data-cat="娃衣" type="button">娃衣</button>
+          <button class="seg-btn" data-cat="配件" type="button">配件</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">名称 *</label>
+        <input id="pfName" class="form-input" type="text" placeholder="如：某某妆师 / 某某娃衣店 / 某某眼珠手作" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">主页链接或分享文案（自动识别小红书 / 闲鱼 / 微博 / X）</label>
+        <textarea id="pfLinkRaw" class="form-textarea" placeholder="直接粘贴小红书/闲鱼/微博/X 的主页链接或完整分享口令..."></textarea>
+        <div id="pfLinkDetected" style="font-size:12px;color:var(--sage);font-weight:600;"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">例图 / 价目表（点 ✂️ 可二次裁剪翻转，长按已传图可识字）</label>
+        <div id="pfImgGrid" class="img-grid"></div>
+        <input id="pfImgInput" type="file" accept="image/*" multiple class="hidden-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注（接单规则、工期、联系方式等）</label>
+        <textarea id="pfNotes" class="form-textarea" placeholder="记录接妆/开仓须知、排期习惯、微信号等..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block secondary" data-close="profileModal" type="button">取消</button>
+      <button id="saveProfileBtn" class="btn-block primary" type="button">保存档案</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: DOLL ADD/EDIT ==================== -->
+<div id="dollModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div id="dollModalTitle" class="modal-title">新增整娃</div>
+      <button class="modal-close" data-close="dollModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">娃名 *</label>
+        <input id="dlName" class="form-input" type="text" placeholder="给崽起个名字" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">尺寸</label>
+          <select id="dlSize" class="form-select">
+            <option value="三分">三分</option>
+            <option value="四分">四分</option>
+            <option value="六分">六分</option>
+            <option value="八分">八分</option>
+            <option value="OB11">OB11</option>
+            <option value="十二分">十二分</option>
+            <option value="特体">特体</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">娃社 / 型号</label>
+          <input id="dlBrand" class="form-input" type="text" placeholder="如：Volks / 某某型号" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">封面照（支持裁剪/翻转，点 ✂️ 可二次编辑）</label>
+        <div id="dlImgGrid" class="img-grid"></div>
+        <input id="dlImgInput" type="file" accept="image/*" multiple class="hidden-input" />
+      </div>
+      <label class="check-row">
+        <input id="dlByParts" type="checkbox" />
+        <span>按部位分别计价（开启后由名下各部位自动汇总整娃本体金额）</span>
+      </label>
+      <div id="dlPaySection" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">付款方式</label>
+          <div class="seg-group" id="dlPaySeg">
+            <button class="seg-btn active" data-mode="full" type="button">已全款</button>
+            <button class="seg-btn" data-mode="installment" type="button">正在分期</button>
+            <button class="seg-btn" data-mode="deposit" type="button">正在定尾</button>
+          </div>
+        </div>
+        <div id="dlPayFields"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注</label>
+        <textarea id="dlNotes" class="form-textarea" placeholder="肤色、官配说明、购买渠道等..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block secondary" data-close="dollModal" type="button">取消</button>
+      <button id="saveDollBtn" class="btn-block primary" type="button">保存整娃</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ITEM (PART / OUTFIT / ACCESSORY) ADD/EDIT ==================== -->
+<div id="partModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div id="partModalTitle" class="modal-title">新增部位</div>
+      <button class="modal-close" data-close="partModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">物品大类</label>
+        <div class="seg-group" id="ptKindSeg">
+          <button class="seg-btn active" data-kind="part" type="button">🧩 部位</button>
+          <button class="seg-btn" data-kind="outfit" type="button">👗 娃衣</button>
+          <button class="seg-btn" data-kind="accessory" type="button">✨ 配件</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">名称 *</label>
+        <input id="ptName" class="form-input" type="text" placeholder="如：四分白肌素体 / 暗夜哥特套装 / 14mm 树脂眼" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">细分分类</label>
+          <div style="display:flex;gap:6px;">
+            <select id="ptType" class="form-select" style="flex:1;"></select>
+            <button id="quickAddPartTypeBtn" class="btn-outline-sm" type="button" style="border-radius:10px;">+ 管理</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">所属整娃（可选）</label>
+          <select id="ptDollId" class="form-select"></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">适用尺寸（可选）</label>
+          <input id="ptSize" class="form-input" type="text" placeholder="如：四分 / 通用 / 14mm" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">店铺 / 作者（可选）</label>
+          <input id="ptShop" class="form-input" type="text" placeholder="如：某某手作店" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">照片（支持裁剪/翻转，点 ✂️ 可二次编辑）</label>
+        <div id="ptImgGrid" class="img-grid"></div>
+        <input id="ptImgInput" type="file" accept="image/*" multiple class="hidden-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">付款方式</label>
+        <div class="seg-group" id="ptPaySeg">
+          <button class="seg-btn active" data-mode="full" type="button">已全款</button>
+          <button class="seg-btn" data-mode="installment" type="button">正在分期</button>
+          <button class="seg-btn" data-mode="deposit" type="button">正在定尾</button>
+        </div>
+      </div>
+      <div id="ptPayFields"></div>
+      <div class="form-group">
+        <label class="form-label">备注</label>
+        <textarea id="ptNotes" class="form-textarea" placeholder="肤色匹配、点点数、面料/发货说明等..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block secondary" data-close="partModal" type="button">取消</button>
+      <button id="savePartBtn" class="btn-block primary" type="button">保存记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CUSTOM CATEGORY MANAGER (PART / OUTFIT / ACCESSORY) ==================== -->
+<div id="partCatsModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">管理自定义分类</div>
+      <button class="modal-close" data-close="partCatsModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="seg-group" id="catMgrKindSeg">
+        <button class="seg-btn active" data-kind="part" type="button">🧩 部位分类</button>
+        <button class="seg-btn" data-kind="outfit" type="button">👗 娃衣分类</button>
+        <button class="seg-btn" data-kind="accessory" type="button">✨ 配件分类</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input id="newPartCatInput" class="form-input" type="text" placeholder="输入新分类名称，如：兽耳 / 洛丽塔 / 翅膀" />
+        <button id="addPartCatBtn" class="btn-primary-sm" type="button" style="border-radius:10px;">添加</button>
+      </div>
+      <div id="partCatsList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block primary" data-close="partCatsModal" type="button">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SCHEDULE ADD/EDIT ==================== -->
+<div id="scheduleModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div id="scheduleModalTitle" class="modal-title">新增排期</div>
+      <button class="modal-close" data-close="scheduleModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">排期标题 *</label>
+        <input id="scTitle" class="form-input" type="text" placeholder="如：约自由妆 / 蹲娃衣开仓 / 定做眼珠" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">关联档案（妆师/毛娘/店铺/娃衣/配件）</label>
+          <select id="scProfileId" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">关联整娃</label>
+          <select id="scDollId" class="form-select"></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">开始日期 *</label>
+          <input id="scStart" class="form-input" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">结束日期 *</label>
+          <input id="scEnd" class="form-input" type="date" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">当前状态</label>
+        <select id="scStatus" class="form-select">
+          <option value="蹲开仓">蹲开仓</option>
+          <option value="排期中">排期中</option>
+          <option value="制作中">制作中</option>
+          <option value="已完结">已完结</option>
+        </select>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">定金金额 (¥)</label>
+          <input id="scDeposit" class="form-input" type="number" step="0.01" min="0" placeholder="0" />
+          <label class="check-row" style="margin-top:4px;padding:6px 8px;font-size:12px;">
+            <input id="scDepositPaid" type="checkbox" />
+            <span>定金已付</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">尾款金额 (¥)</label>
+          <input id="scBalance" class="form-input" type="number" step="0.01" min="0" placeholder="0" />
+          <label class="check-row" style="margin-top:4px;padding:6px 8px;font-size:12px;">
+            <input id="scBalancePaid" type="checkbox" />
+            <span>尾款已付</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注</label>
+        <textarea id="scNotes" class="form-textarea" placeholder="妆面要求、寄头快递单号、尺码备注等..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block secondary" data-close="scheduleModal" type="button">取消</button>
+      <button id="saveScheduleBtn" class="btn-block primary" type="button">保存排期</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: INTERACTIVE IMAGE CROP + FLIP + ROTATE EDITOR ==================== -->
+<div id="imgEditorModal" class="modal-backdrop" style="z-index:75;">
+  <div class="modal-sheet full-editor">
+    <div class="modal-header">
+      <div id="imgEditorTitle" class="modal-title">调整图片 (1/1)</div>
+      <button id="imgEditorCloseBtn" class="modal-close" type="button">×</button>
+    </div>
+    <div class="modal-body" style="gap:10px;">
+      <div class="img-editor-stage" id="imgEditorStage">
+        <canvas id="imgEditorCanvas"></canvas>
+      </div>
+      <div class="ratio-strip" id="cropRatioStrip">
+        <button class="ratio-btn active" data-ratio="free" type="button">自由</button>
+        <button class="ratio-btn" data-ratio="1:1" type="button">1:1</button>
+        <button class="ratio-btn" data-ratio="3:4" type="button">3:4</button>
+        <button class="ratio-btn" data-ratio="4:3" type="button">4:3</button>
+        <button class="ratio-btn" data-ratio="full" type="button">全图</button>
+      </div>
+      <div class="img-editor-tools">
+        <button id="imgFlipHBtn" class="img-tool-btn" type="button"><span style="font-size:15px;">⇄</span><span>左右翻转</span></button>
+        <button id="imgFlipVBtn" class="img-tool-btn" type="button"><span style="font-size:15px;">⇅</span><span>上下翻转</span></button>
+        <button id="imgRotateBtn" class="img-tool-btn" type="button"><span style="font-size:15px;">↻</span><span>旋转90°</span></button>
+        <button id="imgResetBtn" class="img-tool-btn" type="button"><span style="font-size:15px;">↺</span><span>还原原图</span></button>
+      </div>
+      <div id="imgQueueStrip" class="img-queue-strip" style="display:none;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-sub);gap:8px;">
+        <span id="imgTransformStatus">全图 · 原图</span>
+        <button id="imgRemoveCurBtn" class="btn-ghost-sm danger" type="button">移除当前</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="imgEditorCancelBtn" class="btn-block secondary" type="button">取消</button>
+      <button id="imgEditorConfirmBtn" class="btn-block primary" type="button">确认上传</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: OCR RESULT ==================== -->
+<div id="ocrModal" class="modal-backdrop" style="z-index:90;">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">图片文字识别 (OCR)</div>
+      <button class="modal-close" data-close="ocrModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="ocrProgressWrap" class="ocr-progress-wrap">
+        <div id="ocrStatusText" style="font-size:13px;font-weight:700;">正在准备中文识别引擎...</div>
+        <div class="ocr-bar-track"><div id="ocrBarFill" class="ocr-bar-fill"></div></div>
+        <div style="font-size:11px;color:var(--ink-muted);">首次使用需联网下载中文词库（约数秒），之后会自动缓存</div>
+      </div>
+      <div id="ocrResultWrap" style="display:none;flex-direction:column;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">识别结果（可直接编辑）</label>
+          <textarea id="ocrResultText" class="form-textarea" style="min-height:150px;"></textarea>
+        </div>
+        <div id="ocrLinksBox" class="ocr-links-box" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="modal-footer" id="ocrFooter" style="display:none;">
+      <button id="ocrCopyBtn" class="btn-block secondary" type="button">一键复制全部</button>
+      <button id="ocrAppendNotesBtn" class="btn-block primary" type="button" style="display:none;">追加到该档案备注</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: GITHUB HISTORY SNAPSHOTS ==================== -->
+<div id="historyModal" class="modal-backdrop" style="z-index:91;">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">📜 云端历史快照</div>
+      <button class="modal-close" data-close="historyModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--ink-sub);">
+        每次云端同步都会在 GitHub 留下完整历史记录，可随时回溯并恢复到任意时间点：
+      </div>
+      <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-block secondary" data-close="historyModal" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: IMPORT CONFIG TOKEN ==================== -->
+<div id="importCfgModal" class="modal-backdrop center" style="z-index:92;">
+  <div class="confirm-box" style="max-width:420px;">
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px;">📥 导入云同步配置口令</div>
+    <div style="font-size:12px;color:var(--ink-sub);margin-bottom:10px;">粘贴从另一台设备「复制配置口令」得到的编码，一键完成同步配置：</div>
+    <textarea id="importCfgInput" class="form-textarea" placeholder="在此粘贴配置口令..." style="margin-bottom:12px;"></textarea>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-block secondary" data-close="importCfgModal" type="button">取消</button>
+      <button id="confirmImportCfgBtn" class="btn-block primary" type="button">导入配置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: JSON IMPORT MODE ==================== -->
+<div id="jsonImportModeModal" class="modal-backdrop center" style="z-index:92;">
+  <div class="confirm-box" style="max-width:400px;">
+    <div style="font-size:16px;font-weight:800;margin-bottom:8px;">选择 JSON 恢复模式</div>
+    <div id="jsonImportSummary" style="font-size:13px;color:var(--ink-sub);margin-bottom:14px;"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button id="jsonModeMergeBtn" class="btn-block primary" type="button">🔄 智能合并（保留双方最新记录，推荐）</button>
+      <button id="jsonModeReplaceBtn" class="btn-block danger" type="button">⚠️ 完全覆盖本机数据</button>
+      <button class="btn-block secondary" data-close="jsonImportModeModal" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CUSTOM CONFIRM ==================== -->
+<div id="confirmModal" class="modal-backdrop center" style="z-index:95;">
+  <div class="confirm-box">
+    <div id="confirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px;">确认操作</div>
+    <div id="confirmMessage" style="font-size:13px;color:var(--ink-sub);margin-bottom:14px;"></div>
+    <label id="confirmCheckWrap" class="check-row" style="display:none;margin-bottom:14px;font-size:12px;">
+      <input id="confirmCheckbox" type="checkbox" checked />
+      <span id="confirmCheckLabel">同步删除关联的日历排期与名下物品提醒</span>
+    </label>
+    <div style="display:flex;gap:10px;">
+      <button id="confirmCancelBtn" class="btn-block secondary" type="button">取消</button>
+      <button id="confirmOkBtn" class="btn-block danger" type="button">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-top">
+    <span id="lbCounter" style="font-size:13px;font-weight:700;">1 / 1</span>
+    <button id="lbClose" class="lb-btn" type="button">关闭 (Esc)</button>
+  </div>
+  <img id="lbImg" class="ocr-target" src="" alt="预览图片" />
+  <div class="lightbox-hint">长按图片可识别图中文字 · 电脑端支持 ← / → 切换</div>
+  <div class="lightbox-nav">
+    <button id="lbPrev" class="lb-btn" type="button">上一张</button>
+    <button id="lbOcrBtn" class="lb-btn" type="button" style="background:var(--primary);">🔍 识别文字</button>
+    <button id="lbNext" class="lb-btn" type="button">下一张</button>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const DEFAULT_PART_CATEGORIES = ['娃头', '素体', '手组', '脚组', '兽耳/特殊件', '妆面'];
+  const DEFAULT_OUTFIT_CATEGORIES = ['套装', '连衣裙', '古风/汉服', '西装/制服', '日常单品', '披风/外套'];
+  const DEFAULT_ACCESSORY_CATEGORIES = ['眼珠', '假毛', '鞋子', '首饰/发饰', '道具/支架', '娃包/收纳'];
+
+  const LS_GH_CFG = 'bjd_gh_sync_cfg_v4';
+  const LS_SYNC_META = 'bjd_sync_meta_v4';
+
+  const state = {
+    db: null,
+    activeTab: 'profiles',
+    profiles: [],
+    dolls: [],
+    dollParts: [], // Stores items of itemKind: 'part' | 'outfit' | 'accessory'
+    schedules: [],
+    partCategories: [...DEFAULT_PART_CATEGORIES],
+    outfitCategories: [...DEFAULT_OUTFIT_CATEGORIES],
+    accessoryCategories: [...DEFAULT_ACCESSORY_CATEGORIES],
+    tombstones: {},
+
+    // Filters
+    profileCat: '全部',
+    profileSearch: '',
+    dollSub: '全部',
+    expandedDolls: {},
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth(),
+    selectedDate: todayStr(),
+    calScope: 'day',
+    ledgerPeriod: 'month',
+
+    // Edit buffers
+    editingProfileId: null,
+    pfCat: '妆师',
+    pfImages: [],
+    editingDollId: null,
+    dlImages: [],
+    dlPayMode: 'full',
+    editingPartId: null,
+    ptKind: 'part',
+    ptImages: [],
+    ptPayMode: 'full',
+    catMgrKind: 'part',
+    editingScheduleId: null,
+
+    // Lightbox
+    lbImages: [],
+    lbIndex: 0,
+    lbProfileId: null,
+
+    // Image Crop/Flip/Rotate Editor
+    imgEditorQueue: [],
+    imgEditorIdx: 0,
+    imgEditorOnDone: null,
+    imgEditorDrag: null,
+
+    // OCR
+    ocrProfileId: null,
+    ocrDetectedLinks: [],
+
+    // Sync & Import
+    ghCfg: { owner: '', repo: '', branch: 'main', path: 'bjd-backup.json', token: '', syncReminder: true },
+    syncMeta: { lastSyncAt: 0, unsynced: false },
+    syncBusy: false,
+    pendingJsonImport: null,
+    deferredPwaPrompt: null
+  };
+
+  /* ==========================================================================
+     1. Utilities & Helpers
+     ========================================================================== */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function thisMonthStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+  }
+  function formatTime(ts) {
+    if (!ts) return '尚未同步';
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function num(v) { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
+  function money(v) { const n = num(v); return '¥' + (Number.isInteger(n) ? n : n.toFixed(2)); }
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  function addMonths(ym, offset) {
+    if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '';
+    const [y, m] = ym.split('-').map(Number);
+    const total = y * 12 + (m - 1) + offset;
+    return `${Math.floor(total / 12)}-${pad2((total % 12) + 1)}`;
+  }
+
+  function daysDiff(targetStr) {
+    if (!targetStr) return null;
+    const t0 = new Date(todayStr() + 'T00:00:00').getTime();
+    const t1 = new Date(targetStr + 'T00:00:00').getTime();
+    return Math.round((t1 - t0) / 86400000);
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = (b64 || '').replace(/\s+/g, '');
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function getProfileCatStyle(cat) {
+    if (cat === '妆师') return { tag: 'rose', icon: '🎨' };
+    if (cat === '毛娘') return { tag: 'amber', icon: '💇' };
+    if (cat === '店铺') return { tag: 'sage', icon: '🛍️' };
+    if (cat === '娃衣') return { tag: 'plum', icon: '👗' };
+    if (cat === '配件') return { tag: 'slate', icon: '✨' };
+    return { tag: 'gray', icon: '🗂️' };
+  }
+
+  function getItemKindMeta(kind) {
+    if (kind === 'outfit') return { label: '娃衣', icon: '👗', tag: 'plum' };
+    if (kind === 'accessory') return { label: '配件', icon: '✨', tag: 'slate' };
+    return { label: '部位', icon: '🧩', tag: 'gray' };
+  }
+
+  function getCategoryArrayByKind(kind) {
+    if (kind === 'outfit') return state.outfitCategories;
+    if (kind === 'accessory') return state.accessoryCategories;
+    return state.partCategories;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function copyToClipboard(text, successMsg = '已复制到剪贴板') {
+    if (!text) return;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (e) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast('复制失败'));
+      } else {
+        showToast('复制失败，请手动复制');
+      }
+    }
+    document.body.removeChild(ta);
+  }
+
+  function showConfirm(title, message, onOk, checkOpt = null) {
+    const modal = document.getElementById('confirmModal');
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    const wrap = document.getElementById('confirmCheckWrap');
+    const cb = document.getElementById('confirmCheckbox');
+    const lbl = document.getElementById('confirmCheckLabel');
+
+    if (checkOpt && checkOpt.label) {
+      wrap.style.display = 'flex';
+      lbl.textContent = checkOpt.label;
+      cb.checked = checkOpt.checked !== false;
+    } else {
+      wrap.style.display = 'none';
+      cb.checked = false;
+    }
+
+    modal.classList.add('open');
+    const okBtn = document.getElementById('confirmOkBtn');
+    const cancelBtn = document.getElementById('confirmCancelBtn');
+    const cleanup = () => {
+      modal.classList.remove('open');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+    };
+    cancelBtn.onclick = cleanup;
+    okBtn.onclick = () => {
+      const checked = cb.checked;
+      cleanup();
+      onOk(checked);
+    };
+  }
+
+  function detectLinkInfo(raw) {
+    const txt = (raw || '').trim();
+    const urlMatch = txt.match(/https?:\/\/[^\s\u4e00-\u9fa5"'<>]+/i);
+    const url = urlMatch ? urlMatch[0] : '';
+    const lower = txt.toLowerCase();
+    let platform = '其他';
+    if (lower.includes('xiaohongshu') || lower.includes('xhslink') || txt.includes('小红书')) platform = '小红书';
+    else if (lower.includes('goofish') || lower.includes('2.taobao') || txt.includes('闲鱼')) platform = '闲鱼';
+    else if (lower.includes('weibo.com') || lower.includes('weibo.cn') || txt.includes('微博')) platform = '微博';
+    else if (lower.includes('x.com') || lower.includes('twitter.com')) platform = 'X(Twitter)';
+    return { platform, url, raw: txt };
+  }
+
+  function exportIcs(title, startDate, endDate, desc) {
+    const fmt = (d) => (d || todayStr()).replace(/-/g, '');
+    const s = fmt(startDate);
+    const eDate = new Date((endDate || startDate || todayStr()) + 'T00:00:00');
+    eDate.setDate(eDate.getDate() + 1);
+    const e = `${eDate.getFullYear()}${pad2(eDate.getMonth() + 1)}${pad2(eDate.getDate())}`;
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BJD Tracker//CN', 'BEGIN:VEVENT',
+      `UID:${uid()}@bjdtracker`,
+      `DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`,
+      `SUMMARY:${(title || '娃圈提醒').replace(/\n/g, ' ')}`,
+      `DESCRIPTION:${(desc || '').replace(/\n/g, '\\n')}`,
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${(title || 'bjd-event').slice(0, 20)}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast('已导出 .ics 日历提醒文件');
+  }
+
+  /* ==========================================================================
+     2. IndexedDB Layer (BJDTrackerDB_v3, strict tx.oncomplete)
+     ========================================================================== */
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('BJDTrackerDB_v3', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        ['profiles', 'dolls', 'dollParts', 'schedules', 'meta'].forEach(store => {
+          if (!db.objectStoreNames.contains(store)) db.createObjectStore(store, { keyPath: 'id' });
+        });
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbGetAll(store) {
+    return new Promise((resolve, reject) => {
+      const tx = state.db.transaction(store, 'readonly');
+      const req = tx.objectStore(store).getAll();
+      let res = [];
+      req.onsuccess = () => { res = req.result || []; };
+      tx.oncomplete = () => resolve(res);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
+  function dbPut(store, item) {
+    return new Promise((resolve, reject) => {
+      const tx = state.db.transaction(store, 'readwrite');
+      tx.objectStore(store).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
+  function dbDelete(store, id) {
+    return new Promise((resolve, reject) => {
+      const tx = state.db.transaction(store, 'readwrite');
+      tx.objectStore(store).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
+  function dbClear(store) {
+    return new Promise((resolve, reject) => {
+      const tx = state.db.transaction(store, 'readwrite');
+      tx.objectStore(store).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
+  async function loadAllData() {
+    const [profiles, dolls, dollParts, schedules, meta] = await Promise.all([
+      dbGetAll('profiles'), dbGetAll('dolls'), dbGetAll('dollParts'), dbGetAll('schedules'), dbGetAll('meta')
+    ]);
+    state.profiles = profiles.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.dolls = dolls.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.dollParts = dollParts.map(pt => ({ ...pt, itemKind: pt.itemKind || 'part' }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.schedules = schedules.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+
+    const pc = meta.find(m => m.id === 'partCategories');
+    state.partCategories = (pc && Array.isArray(pc.value) && pc.value.length) ? pc.value : [...DEFAULT_PART_CATEGORIES];
+    const oc = meta.find(m => m.id === 'outfitCategories');
+    state.outfitCategories = (oc && Array.isArray(oc.value) && oc.value.length) ? oc.value : [...DEFAULT_OUTFIT_CATEGORIES];
+    const ac = meta.find(m => m.id === 'accessoryCategories');
+    state.accessoryCategories = (ac && Array.isArray(ac.value) && ac.value.length) ? ac.value : [...DEFAULT_ACCESSORY_CATEGORIES];
+    const tb = meta.find(m => m.id === 'tombstones');
+    state.tombstones = (tb && tb.value && typeof tb.value === 'object') ? tb.value : {};
+  }
+
+  async function saveMeta() {
+    await dbPut('meta', { id: 'partCategories', value: state.partCategories });
+    await dbPut('meta', { id: 'outfitCategories', value: state.outfitCategories });
+    await dbPut('meta', { id: 'accessoryCategories', value: state.accessoryCategories });
+    await dbPut('meta', { id: 'tombstones', value: state.tombstones });
+  }
+
+  async function recordDelete(store, id) {
+    state.tombstones[id] = { store, deletedAt: Date.now() };
+    await dbDelete(store, id);
+    await dbPut('meta', { id: 'tombstones', value: state.tombstones });
+  }
+
+  function getTombstoneTs(tombstones, id) {
+    const val = tombstones?.[id];
+    if (!val) return 0;
+    return typeof val === 'number' ? val : (val.deletedAt || 0);
+  }
+
+  function markUnsynced() {
+    state.syncMeta.unsynced = true;
+    localStorage.setItem(LS_SYNC_META, JSON.stringify(state.syncMeta));
+    updateSyncUI();
+  }
+
+  function markSynced() {
+    state.syncMeta.unsynced = false;
+    state.syncMeta.lastSyncAt = Date.now();
+    localStorage.setItem(LS_SYNC_META, JSON.stringify(state.syncMeta));
+    updateSyncUI();
+  }
+
+  /* ==========================================================================
+     3. GitHub Private Repo Cloud Sync, Smart Merge & History Snapshots
+     ========================================================================== */
+  function loadSyncConfig() {
+    try {
+      const raw = localStorage.getItem(LS_GH_CFG) || localStorage.getItem('bjd_gh_sync_cfg_v3');
+      if (raw) state.ghCfg = { ...state.ghCfg, ...JSON.parse(raw) };
+      const metaRaw = localStorage.getItem(LS_SYNC_META) || localStorage.getItem('bjd_sync_meta_v3');
+      if (metaRaw) state.syncMeta = { ...state.syncMeta, ...JSON.parse(metaRaw) };
+    } catch (e) {}
+    document.getElementById('ghOwner').value = state.ghCfg.owner || '';
+    document.getElementById('ghRepo').value = state.ghCfg.repo || '';
+    document.getElementById('ghBranch').value = state.ghCfg.branch || 'main';
+    document.getElementById('ghPath').value = state.ghCfg.path || 'bjd-backup.json';
+    document.getElementById('ghToken').value = state.ghCfg.token || '';
+    document.getElementById('ghReminderToggle').checked = state.ghCfg.syncReminder !== false;
+    updateSyncUI();
+  }
+
+  function isGhConfigured() {
+    const c = state.ghCfg;
+    return Boolean(c.owner && c.repo && c.token);
+  }
+
+  function saveSyncConfigFromUI() {
+    state.ghCfg = {
+      owner: document.getElementById('ghOwner').value.trim(),
+      repo: document.getElementById('ghRepo').value.trim(),
+      branch: document.getElementById('ghBranch').value.trim() || 'main',
+      path: document.getElementById('ghPath').value.trim() || 'bjd-backup.json',
+      token: document.getElementById('ghToken').value.trim(),
+      syncReminder: document.getElementById('ghReminderToggle').checked
+    };
+    localStorage.setItem(LS_GH_CFG, JSON.stringify(state.ghCfg));
+    updateSyncUI();
+    showToast('云同步配置已保存到本机');
+  }
+
+  function updateSyncUI() {
+    const configured = isGhConfigured();
+    const unsynced = state.syncMeta.unsynced;
+    const lastStr = formatTime(state.syncMeta.lastSyncAt);
+
+    document.querySelectorAll('[data-unsynced-dot]').forEach(el => {
+      el.classList.toggle('show', configured && unsynced);
+    });
+
+    const bar = document.getElementById('syncReminderBar');
+    bar.classList.toggle('show', configured && unsynced && state.ghCfg.syncReminder !== false);
+
+    const sbBadge = document.getElementById('sbSyncBadge');
+    const ghTag = document.getElementById('ghStatusTag');
+    if (!configured) {
+      sbBadge.className = 'tag gray'; sbBadge.textContent = '未配置';
+      ghTag.className = 'tag gray'; ghTag.textContent = '未配置';
+    } else if (state.syncBusy) {
+      sbBadge.className = 'tag amber'; sbBadge.textContent = '同步中...';
+      ghTag.className = 'tag amber'; ghTag.textContent = '同步中...';
+    } else if (unsynced) {
+      sbBadge.className = 'tag amber'; sbBadge.textContent = '待同步';
+      ghTag.className = 'tag amber'; ghTag.textContent = '有未同步改动';
+    } else {
+      sbBadge.className = 'tag sage'; sbBadge.textContent = '已同步';
+      ghTag.className = 'tag sage'; ghTag.textContent = '已同步';
+    }
+
+    document.getElementById('sbSyncTime').textContent = configured ? `上次同步：${lastStr}` : '配置 GitHub 私有库实现多端同步';
+    document.getElementById('ghLastSyncText').textContent = `上次同步：${lastStr}`;
+    const uTxt = document.getElementById('ghUnsyncedText');
+    if (!configured) {
+      uTxt.style.color = 'var(--ink-sub)'; uTxt.textContent = '请填写 GitHub 仓库与 Token 后保存配置';
+    } else if (unsynced) {
+      uTxt.style.color = 'var(--amber)'; uTxt.textContent = '本地存在未推送的新改动，点击下方「智能双向同步」即可合并';
+    } else {
+      uTxt.style.color = 'var(--sage)'; uTxt.textContent = '本地与云端已保持一致';
+    }
+  }
+
+  function buildExportPayload() {
+    return {
+      schemaVersion: 4,
+      exportedAt: Date.now(),
+      profiles: state.profiles,
+      dolls: state.dolls,
+      dollParts: state.dollParts,
+      schedules: state.schedules,
+      partCategories: state.partCategories,
+      outfitCategories: state.outfitCategories,
+      accessoryCategories: state.accessoryCategories,
+      tombstones: state.tombstones
+    };
+  }
+
+  function mergeCollections(localArr, remoteArr, mergedTombstones) {
+    const map = new Map();
+    const ingest = (arr) => {
+      (arr || []).forEach(item => {
+        if (!item || !item.id) return;
+        const ts = item.updatedAt || item.createdAt || 0;
+        const delTs = getTombstoneTs(mergedTombstones, item.id);
+        if (delTs > ts) return;
+        const prev = map.get(item.id);
+        if (!prev || ts >= (prev.updatedAt || prev.createdAt || 0)) {
+          map.set(item.id, { ...item, updatedAt: ts });
+        }
+      });
+    };
+    ingest(localArr);
+    ingest(remoteArr);
+    return Array.from(map.values());
+  }
+
+  function smartMergePayloads(localData, remoteData) {
+    const mergedTombstones = { ...(localData.tombstones || {}) };
+    Object.entries(remoteData.tombstones || {}).forEach(([id, val]) => {
+      const rTs = typeof val === 'number' ? val : (val?.deletedAt || 0);
+      const lTs = getTombstoneTs(mergedTombstones, id);
+      if (rTs > lTs) mergedTombstones[id] = val;
+    });
+
+    const mergeCats = (a, b, def) => Array.from(new Set([...(a || def), ...(b || [])]));
+
+    return {
+      schemaVersion: 4,
+      exportedAt: Date.now(),
+      profiles: mergeCollections(localData.profiles, remoteData.profiles, mergedTombstones),
+      dolls: mergeCollections(localData.dolls, remoteData.dolls, mergedTombstones),
+      dollParts: mergeCollections(localData.dollParts, remoteData.dollParts, mergedTombstones),
+      schedules: mergeCollections(localData.schedules, remoteData.schedules, mergedTombstones),
+      partCategories: mergeCats(localData.partCategories, remoteData.partCategories, DEFAULT_PART_CATEGORIES),
+      outfitCategories: mergeCats(localData.outfitCategories, remoteData.outfitCategories, DEFAULT_OUTFIT_CATEGORIES),
+      accessoryCategories: mergeCats(localData.accessoryCategories, remoteData.accessoryCategories, DEFAULT_ACCESSORY_CATEGORIES),
+      tombstones: mergedTombstones
+    };
+  }
+
+  async function applyPayloadToLocalDB(payload) {
+    for (const s of ['profiles', 'dolls', 'dollParts', 'schedules']) await dbClear(s);
+    for (const p of (payload.profiles || [])) await dbPut('profiles', p);
+    for (const d of (payload.dolls || [])) await dbPut('dolls', d);
+    for (const pt of (payload.dollParts || [])) await dbPut('dollParts', { ...pt, itemKind: pt.itemKind || 'part' });
+    for (const sc of (payload.schedules || [])) await dbPut('schedules', sc);
+    state.partCategories = (Array.isArray(payload.partCategories) && payload.partCategories.length)
+      ? payload.partCategories : [...DEFAULT_PART_CATEGORIES];
+    state.outfitCategories = (Array.isArray(payload.outfitCategories) && payload.outfitCategories.length)
+      ? payload.outfitCategories : [...DEFAULT_OUTFIT_CATEGORIES];
+    state.accessoryCategories = (Array.isArray(payload.accessoryCategories) && payload.accessoryCategories.length)
+      ? payload.accessoryCategories : [...DEFAULT_ACCESSORY_CATEGORIES];
+    state.tombstones = payload.tombstones || {};
+    await saveMeta();
+    await loadAllData();
+    renderAll();
+  }
+
+  async function ghFetchRemote(refOverride = null) {
+    const { owner, repo, branch, path, token } = state.ghCfg;
+    const ref = refOverride || branch;
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json'
+    };
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}&_t=${Date.now()}`;
+    const res = await fetch(url, { headers });
+    if (res.status === 404) return { exists: false, sha: null, data: null };
+    if (!res.ok) throw new Error(`拉取失败 (HTTP ${res.status})`);
+    const meta = await res.json();
+    let jsonText = '';
+    if (meta.content && meta.encoding === 'base64' && (meta.size || 0) < 950000) {
+      jsonText = base64ToUtf8(meta.content);
+    } else if (meta.sha) {
+      const blobRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs/${meta.sha}`, { headers });
+      if (!blobRes.ok) throw new Error(`大文件拉取失败 (HTTP ${blobRes.status})`);
+      const blobJson = await blobRes.json();
+      jsonText = base64ToUtf8(blobJson.content || '');
+    }
+    return { exists: true, sha: meta.sha, data: jsonText ? JSON.parse(jsonText) : null };
+  }
+
+  async function ghPushPayload(payload, sha) {
+    const { owner, repo, branch, path, token } = state.ghCfg;
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const body = {
+      message: `BJD Tracker sync ${new Date().toISOString()}`,
+      content: utf8ToBase64(JSON.stringify(payload)),
+      branch
+    };
+    if (sha) body.sha = sha;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (res.status === 409) throw new Error('云端存在并发更新冲突 (409)，请再点一次「智能双向同步」自动合并');
+    if (!res.ok) throw new Error(`推送失败 (HTTP ${res.status})`);
+    return await res.json();
+  }
+
+  async function runSmartSync() {
+    if (!isGhConfigured()) {
+      switchTab('ledger');
+      showToast('请先在右侧填写并保存 GitHub 仓库与 Token');
+      return;
+    }
+    if (state.syncBusy) return;
+    state.syncBusy = true;
+    updateSyncUI();
+    try {
+      const remote = await ghFetchRemote();
+      const localPayload = buildExportPayload();
+      const merged = (remote.exists && remote.data) ? smartMergePayloads(localPayload, remote.data) : localPayload;
+      await applyPayloadToLocalDB(merged);
+      await ghPushPayload(merged, remote.sha);
+      markSynced();
+      showToast('云端双向智能同步成功！');
+    } catch (e) {
+      showToast(e.message || '同步失败，请检查网络和 Token 权限');
+    } finally {
+      state.syncBusy = false;
+      updateSyncUI();
+    }
+  }
+
+  async function runPullOnly() {
+    if (!isGhConfigured()) { showToast('请先配置 GitHub 同步信息'); return; }
+    showConfirm('仅云端覆盖本地', '确定用云端数据完全覆盖当前设备数据吗？本地未同步的改动将丢失。', async () => {
+      state.syncBusy = true; updateSyncUI();
+      try {
+        const remote = await ghFetchRemote();
+        if (!remote.exists || !remote.data) throw new Error('云端仓库尚未存在备份文件');
+        await applyPayloadToLocalDB(remote.data);
+        markSynced();
+        showToast('已用云端备份覆盖本地');
+      } catch (e) {
+        showToast(e.message || '拉取失败');
+      } finally {
+        state.syncBusy = false; updateSyncUI();
+      }
+    });
+  }
+
+  async function runPushOnly() {
+    if (!isGhConfigured()) { showToast('请先配置 GitHub 同步信息'); return; }
+    showConfirm('仅本地覆盖云端', '确定用本机数据强制覆盖云端备份吗？', async () => {
+      state.syncBusy = true; updateSyncUI();
+      try {
+        const remote = await ghFetchRemote();
+        await ghPushPayload(buildExportPayload(), remote.sha);
+        markSynced();
+        showToast('已强制推送到云端');
+      } catch (e) {
+        showToast(e.message || '推送失败');
+      } finally {
+        state.syncBusy = false; updateSyncUI();
+      }
+    });
+  }
+
+  async function openHistorySnapshotsModal() {
+    if (!isGhConfigured()) { showToast('请先配置并保存 GitHub 仓库与 Token'); return; }
+    const modal = document.getElementById('historyModal');
+    const listEl = document.getElementById('historyList');
+    listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--ink-sub);">正在加载云端历史快照...</div>`;
+    modal.classList.add('open');
+
+    try {
+      const { owner, repo, branch, path, token } = state.ghCfg;
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=15`;
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error(`获取历史失败 (HTTP ${res.status})`);
+      const commits = await res.json();
+      if (!Array.isArray(commits) || !commits.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--ink-muted);">暂无历史同步记录</div>`;
+        return;
+      }
+
+      listEl.innerHTML = commits.map(c => {
+        const dt = c.commit?.committer?.date ? formatTime(new Date(c.commit.committer.date).getTime()) : '';
+        const shaShort = (c.sha || '').slice(0, 7);
+        const msg = c.commit?.message || '同步快照';
+        return `
+          <div class="history-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:13px;">${esc(dt)} <span class="tag gray">${esc(shaShort)}</span></div>
+              <div style="font-size:11px;color:var(--ink-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(msg)}</div>
+            </div>
+            <button class="btn-ghost-sm primary" data-restore-sha="${esc(c.sha)}" type="button">恢复此版本</button>
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-restore-sha]').forEach(btn => {
+        btn.onclick = () => {
+          const sha = btn.dataset.restoreSha;
+          showConfirm('恢复历史快照', `确定恢复到快照 ${sha.slice(0, 7)} 吗？恢复后将覆盖本机数据（不会自动覆盖云端，确认无误后再点同步）。`, async () => {
+            try {
+              showToast('正在拉取历史快照...');
+              const snap = await ghFetchRemote(sha);
+              if (!snap.exists || !snap.data) throw new Error('该快照文件为空');
+              await applyPayloadToLocalDB(snap.data);
+              markUnsynced();
+              modal.classList.remove('open');
+              showToast('已恢复到所选历史快照');
+            } catch (err) {
+              showToast(err.message || '恢复失败');
+            }
+          });
+        };
+      });
+    } catch (e) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--coral);">${esc(e.message || '加载失败')}</div>`;
+    }
+  }
+
+  /* ==========================================================================
+     4. Payment Calculation & Calendar Sync
+     ========================================================================== */
+  function calcPayment(pay) {
+    const p = pay || { mode: 'full', total: 0 };
+    if (p.mode === 'installment') {
+      const periods = Math.max(1, parseInt(p.totalPeriods, 10) || 1);
+      const per = num(p.perAmount);
+      const paidP = Math.min(periods, Math.max(0, parseInt(p.paidPeriods, 10) || 0));
+      const total = periods * per;
+      const paid = paidP * per;
+      const remain = Math.max(0, total - paid);
+      const endMonth = p.startMonth ? addMonths(p.startMonth, periods - 1) : '';
+      return { total, paid, remain, periods, paidP, per, endMonth, isDone: paidP >= periods };
+    }
+    if (p.mode === 'deposit') {
+      const dep = num(p.depositAmount);
+      const bal = num(p.balanceAmount);
+      const total = dep + bal;
+      const paid = p.balancePaid ? total : dep;
+      const remain = p.balancePaid ? 0 : bal;
+      return { total, paid, remain, dep, bal, dueDate: p.dueDate || '', isDone: Boolean(p.balancePaid) };
+    }
+    const total = num(p.total);
+    return { total, paid: total, remain: 0, paidDate: p.paidDate || '', isDone: true };
+  }
+
+  function calcDollFinance(doll) {
+    if (doll.byParts) {
+      const parts = state.dollParts.filter(pt => pt.dollId === doll.id && (pt.itemKind || 'part') === 'part');
+      return parts.reduce((acc, pt) => {
+        const c = calcPayment(pt.payment);
+        acc.total += c.total; acc.paid += c.paid; acc.remain += c.remain;
+        return acc;
+      }, { total: 0, paid: 0, remain: 0, count: parts.length });
+    }
+    const c = calcPayment(doll.payment);
+    return { total: c.total, paid: c.paid, remain: c.remain, count: 0 };
+  }
+
+  function getSyncedReminders() {
+    const deposits = [];
+    const installments = [];
+    const collect = (item, entityType, label) => {
+      if (entityType === 'doll' && item.byParts) return;
+      const p = item.payment || {};
+      if (p.mode === 'deposit' && !p.balancePaid && p.dueDate) {
+        deposits.push({ date: p.dueDate, entityType, id: item.id, label, name: item.name, amount: num(p.balanceAmount) });
+      } else if (p.mode === 'installment') {
+        const c = calcPayment(p);
+        if (!c.isDone && p.startMonth) {
+          const day = Math.min(28, Math.max(1, parseInt(p.dueDay, 10) || 15));
+          for (let i = c.paidP; i < c.periods; i++) {
+            const ym = addMonths(p.startMonth, i);
+            if (ym) {
+              installments.push({
+                date: `${ym}-${pad2(day)}`,
+                entityType, id: item.id, label, name: item.name,
+                termIndex: i + 1, totalTerms: c.periods, amount: c.per
+              });
+            }
+          }
+        }
+      }
+    };
+    state.dolls.forEach(d => collect(d, 'doll', '整娃'));
+    state.dollParts.forEach(pt => {
+      const km = getItemKindMeta(pt.itemKind);
+      collect(pt, 'part', `${km.label}·${pt.partType || km.label}`);
+    });
+    return { deposits, installments };
+  }
+
+  /* ==========================================================================
+     5. Long-Press Gesture & Client-Side OCR (Tesseract.js)
+     ========================================================================== */
+  function bindLongPress(el, onLongPress, onShortTap) {
+    let timer = null, triggered = false, sx = 0, sy = 0;
+    const clear = () => { if (timer) { clearTimeout(timer); timer = null; } el.classList.remove('pressing'); };
+    const start = (x, y) => {
+      triggered = false; sx = x; sy = y;
+      el.classList.add('pressing');
+      timer = setTimeout(() => {
+        triggered = true; el.classList.remove('pressing');
+        if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+        onLongPress();
+      }, 500);
+    };
+
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('touchstart', (e) => {
+      if (e.target.closest('button') || e.touches.length !== 1) return;
+      start(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (!timer || e.touches.length !== 1) return;
+      if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 10) clear();
+    }, { passive: true });
+    el.addEventListener('touchend', clear);
+    el.addEventListener('touchcancel', clear);
+
+    el.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      start(e.clientX, e.clientY);
+    });
+    el.addEventListener('mousemove', (e) => {
+      if (!timer) return;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clear();
+    });
+    el.addEventListener('mouseup', clear);
+    el.addEventListener('mouseleave', clear);
+
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (triggered) { e.preventDefault(); e.stopPropagation(); triggered = false; return; }
+      if (typeof onShortTap === 'function') onShortTap(e);
+    });
+  }
+
+  let tesseractPromise = null;
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (!tesseractPromise) {
+      tesseractPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('load failed'));
+        s.onerror = () => { tesseractPromise = null; reject(new Error('网络加载识别引擎失败')); };
+        document.head.appendChild(s);
+      });
+    }
+    return tesseractPromise;
+  }
+
+  function cleanOcrText(raw) {
+    return (raw || '')
+      .replace(/([\u4e00-\u9fa5])\s+([\u4e00-\u9fa5])/g, '$1$2')
+      .replace(/([\u4e00-\u9fa5])\s+([\u4e00-\u9fa5])/g, '$1$2')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  async function runOcrOnImage(imgSrc, profileId = null) {
+    if (!imgSrc) { showToast('暂无可识别的图片'); return; }
+    state.ocrProfileId = profileId;
+    state.ocrDetectedLinks = [];
+
+    const modal = document.getElementById('ocrModal');
+    const progWrap = document.getElementById('ocrProgressWrap');
+    const resWrap = document.getElementById('ocrResultWrap');
+    const footer = document.getElementById('ocrFooter');
+    const statusTxt = document.getElementById('ocrStatusText');
+    const barFill = document.getElementById('ocrBarFill');
+    const appendBtn = document.getElementById('ocrAppendNotesBtn');
+    const linksBox = document.getElementById('ocrLinksBox');
+
+    progWrap.style.display = 'flex';
+    resWrap.style.display = 'none';
+    footer.style.display = 'none';
+    linksBox.style.display = 'none';
+    barFill.style.width = '10%';
+    statusTxt.textContent = '正在加载中文文字识别引擎...';
+    modal.classList.add('open');
+
+    try {
+      const Tesseract = await loadTesseract();
+      statusTxt.textContent = '正在识别图片中的文字...';
+      barFill.style.width = '25%';
+      const result = await Tesseract.recognize(imgSrc, 'chi_sim+eng', {
+        logger: (m) => {
+          if (m.status === 'loading language traineddata') {
+            statusTxt.textContent = `正在下载中文词库 ${Math.round((m.progress || 0) * 100)}%`;
+            barFill.style.width = `${20 + Math.round((m.progress || 0) * 35)}%`;
+          } else if (m.status === 'recognizing text') {
+            const pct = Math.round((m.progress || 0) * 100);
+            statusTxt.textContent = `正在辨别文字 ${pct}%`;
+            barFill.style.width = `${55 + Math.round(pct * 0.45)}%`;
+          }
+        }
+      });
+
+      const cleaned = cleanOcrText(result?.data?.text || '');
+      document.getElementById('ocrResultText').value = cleaned || '（未识别到清晰文字，可尝试换更清晰的图片）';
+
+      const urls = cleaned.match(/https?:\/\/[^\s\u4e00-\u9fa5"'<>]+/gi) || [];
+      state.ocrDetectedLinks = [...new Set(urls)];
+      if (state.ocrDetectedLinks.length > 0) {
+        linksBox.style.display = 'flex';
+        linksBox.innerHTML = `<div style="font-weight:700;color:var(--sage);">识别到 ${state.ocrDetectedLinks.length} 条链接：</div>` +
+          state.ocrDetectedLinks.map((u, idx) => `
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u)}</span>
+              <a class="link-btn go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">打开</a>
+              <button class="link-btn copy" data-ocr-cp="${idx}" type="button">复制</button>
+            </div>`).join('');
+        linksBox.querySelectorAll('[data-ocr-cp]').forEach(b => {
+          b.onclick = () => copyToClipboard(state.ocrDetectedLinks[Number(b.dataset.ocrCp)]);
+        });
+      }
+
+      appendBtn.style.display = profileId ? 'inline-flex' : 'none';
+      progWrap.style.display = 'none';
+      resWrap.style.display = 'flex';
+      footer.style.display = 'flex';
+    } catch (err) {
+      statusTxt.textContent = '识别失败：请确认当前设备已联网后重试';
+      barFill.style.width = '0%';
+      showToast('文字识别失败，请检查网络');
+    }
+  }
+
+  /* ==========================================================================
+     6. Interactive Image Crop + Flip + Rotate Editor
+     ========================================================================== */
+  function loadImageFromSrc(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve({ img, src });
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function readFileAsImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => loadImageFromSrc(e.target.result).then(resolve, reject);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function createEditorItem(img, previewSrc) {
+    return { img, previewSrc, flipH: false, flipV: false, rotate: 0, ratioMode: 'free', crop: { x: 0, y: 0, w: 1, h: 1 } };
+  }
+
+  function getOrientedSize(item) {
+    const is90 = (item.rotate % 180) !== 0;
+    return { w: is90 ? item.img.height : item.img.width, h: is90 ? item.img.width : item.img.height };
+  }
+
+  function getRatioNumeric(mode) {
+    if (mode === '1:1') return 1;
+    if (mode === '3:4') return 3 / 4;
+    if (mode === '4:3') return 4 / 3;
+    return null;
+  }
+
+  function applyRatioPreset(item, mode) {
+    item.ratioMode = mode;
+    if (mode === 'full' || mode === 'free') {
+      if (mode === 'full') item.crop = { x: 0, y: 0, w: 1, h: 1 };
+      return;
+    }
+    const targetR = getRatioNumeric(mode);
+    const { w: ow, h: oh } = getOrientedSize(item);
+    const imgR = ow / oh;
+    let cw = 1, ch = 1;
+    if (imgR > targetR) { ch = 1; cw = targetR / imgR; }
+    else { cw = 1; ch = imgR / targetR; }
+    item.crop = { x: (1 - cw) / 2, y: (1 - ch) / 2, w: cw, h: ch };
+  }
+
+  async function openImgEditorFromFiles(fileList, onDone) {
+    const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+    try {
+      const queue = [];
+      for (const f of files) {
+        const loaded = await readFileAsImage(f);
+        queue.push(createEditorItem(loaded.img, loaded.src));
+      }
+      state.imgEditorQueue = queue;
+      state.imgEditorIdx = 0;
+      state.imgEditorOnDone = onDone;
+      document.getElementById('imgEditorModal').classList.add('open');
+      renderImgEditor();
+    } catch (e) { showToast('读取图片失败，请重试'); }
+  }
+
+  async function openImgEditorFromDataUrl(dataUrl, onDone) {
+    try {
+      const loaded = await loadImageFromSrc(dataUrl);
+      state.imgEditorQueue = [createEditorItem(loaded.img, loaded.src)];
+      state.imgEditorIdx = 0;
+      state.imgEditorOnDone = (results) => { if (results.length) onDone(results[0]); };
+      document.getElementById('imgEditorModal').classList.add('open');
+      renderImgEditor();
+    } catch (e) { showToast('加载图片失败'); }
+  }
+
+  function drawOrientedImageToCanvas(ctx, item, cw, ch) {
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.scale(item.flipH ? -1 : 1, item.flipV ? -1 : 1);
+    ctx.rotate((item.rotate * Math.PI) / 180);
+    const is90 = (item.rotate % 180) !== 0;
+    const dw = is90 ? ch : cw;
+    const dh = is90 ? cw : ch;
+    ctx.drawImage(item.img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+  }
+
+  function renderImgEditor() {
+    const q = state.imgEditorQueue;
+    if (!q.length) { document.getElementById('imgEditorModal').classList.remove('open'); return; }
+    if (state.imgEditorIdx >= q.length) state.imgEditorIdx = q.length - 1;
+    const cur = q[state.imgEditorIdx];
+
+    document.getElementById('imgEditorTitle').textContent = `调整图片 (${state.imgEditorIdx + 1}/${q.length})`;
+    document.getElementById('imgEditorConfirmBtn').textContent = q.length > 1 ? `确认上传 (${q.length}张)` : '确认完成';
+
+    document.querySelectorAll('#cropRatioStrip .ratio-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.ratio === cur.ratioMode);
+    });
+
+    const stage = document.getElementById('imgEditorStage');
+    const maxW = Math.max(240, (stage.clientWidth || 340) - 16);
+    const maxH = Math.max(220, (stage.clientHeight || 300) - 16);
+    const { w: ow, h: oh } = getOrientedSize(cur);
+    const scale = Math.min(maxW / ow, maxH / oh);
+    const cw = Math.max(40, Math.round(ow * scale));
+    const ch = Math.max(40, Math.round(oh * scale));
+
+    const canvas = document.getElementById('imgEditorCanvas');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    canvas.style.width = cw + 'px';
+    canvas.style.height = ch + 'px';
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+
+    drawOrientedImageToCanvas(ctx, cur, cw, ch);
+
+    const rx = cur.crop.x * cw, ry = cur.crop.y * ch, rw = cur.crop.w * cw, rh = cur.crop.h * ch;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+    ctx.fillRect(0, 0, cw, ry);
+    ctx.fillRect(0, ry + rh, cw, ch - (ry + rh));
+    ctx.fillRect(0, ry, rx, rh);
+    ctx.fillRect(rx + rw, ry, cw - (rx + rw), rh);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx + rw / 3, ry); ctx.lineTo(rx + rw / 3, ry + rh);
+    ctx.moveTo(rx + (rw * 2) / 3, ry); ctx.lineTo(rx + (rw * 2) / 3, ry + rh);
+    ctx.moveTo(rx, ry + rh / 3); ctx.lineTo(rx + rw, ry + rh / 3);
+    ctx.moveTo(rx, ry + (rh * 2) / 3); ctx.lineTo(rx + rw, ry + (rh * 2) / 3);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(rx + 1, ry + 1, Math.max(0, rw - 2), Math.max(0, rh - 2));
+
+    const hs = 16;
+    ctx.strokeStyle = '#F7D0D5';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    [[rx, ry, 1, 1], [rx + rw, ry, -1, 1], [rx, ry + rh, 1, -1], [rx + rw, ry + rh, -1, -1]].forEach(([x, y, dx, dy]) => {
+      ctx.beginPath(); ctx.moveTo(x + dx * hs, y); ctx.lineTo(x, y); ctx.lineTo(x, y + dy * hs); ctx.stroke();
+    });
+
+    const rawOutW = Math.round(ow * cur.crop.w), rawOutH = Math.round(oh * cur.crop.h);
+    const capScale = Math.min(1, 1280 / Math.max(rawOutW, rawOutH, 1));
+    const estW = Math.max(1, Math.round(rawOutW * capScale)), estH = Math.max(1, Math.round(rawOutH * capScale));
+    const parts = [];
+    const isCropped = cur.crop.w < 0.995 || cur.crop.h < 0.995;
+    if (cur.ratioMode !== 'free' && cur.ratioMode !== 'full') parts.push(`${cur.ratioMode} 裁剪`);
+    else if (isCropped) parts.push('自定义裁剪');
+    else parts.push('全图');
+    if (cur.flipH) parts.push('左右翻转');
+    if (cur.flipV) parts.push('上下翻转');
+    if (cur.rotate) parts.push(`旋转${cur.rotate}°`);
+    parts.push(`${estW}×${estH}`);
+    document.getElementById('imgTransformStatus').textContent = parts.join(' · ');
+
+    const strip = document.getElementById('imgQueueStrip');
+    if (q.length > 1) {
+      strip.style.display = 'flex';
+      strip.innerHTML = q.map((it, i) => `
+        <div class="img-queue-item ${i === state.imgEditorIdx ? 'active' : ''}" data-qidx="${i}">
+          <img src="${it.previewSrc}" alt="" />
+        </div>`).join('');
+      strip.querySelectorAll('[data-qidx]').forEach(el => {
+        el.onclick = () => { state.imgEditorIdx = Number(el.dataset.qidx); renderImgEditor(); };
+      });
+    } else {
+      strip.style.display = 'none';
+    }
+  }
+
+  function setupCropPointerEvents() {
+    const canvas = document.getElementById('imgEditorCanvas');
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width || 1, h: rect.height || 1 };
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      const p = getPos(e);
+      const rx = cur.crop.x * p.w, ry = cur.crop.y * p.h, rw = cur.crop.w * p.w, rh = cur.crop.h * p.h;
+      const hit = 28;
+      let mode = null;
+      if (Math.hypot(p.x - rx, p.y - ry) <= hit) mode = 'tl';
+      else if (Math.hypot(p.x - (rx + rw), p.y - ry) <= hit) mode = 'tr';
+      else if (Math.hypot(p.x - rx, p.y - (ry + rh)) <= hit) mode = 'bl';
+      else if (Math.hypot(p.x - (rx + rw), p.y - (ry + rh)) <= hit) mode = 'br';
+      else if (p.x >= rx && p.x <= rx + rw && p.y >= ry && p.y <= ry + rh) mode = 'move';
+      if (!mode) return;
+      canvas.setPointerCapture(e.pointerId);
+      state.imgEditorDrag = { mode, startX: p.x / p.w, startY: p.y / p.h, orig: { ...cur.crop }, cw: p.w, ch: p.h };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const drag = state.imgEditorDrag;
+      if (!drag) return;
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      const p = getPos(e);
+      const dx = p.x / drag.cw - drag.startX, dy = p.y / drag.ch - drag.startY;
+      const o = drag.orig, minN = 0.12;
+
+      if (drag.mode === 'move') {
+        cur.crop.x = clamp(o.x + dx, 0, 1 - o.w);
+        cur.crop.y = clamp(o.y + dy, 0, 1 - o.h);
+        renderImgEditor();
+        return;
+      }
+
+      const targetR = getRatioNumeric(cur.ratioMode);
+      const imgR = drag.cw / drag.ch;
+      let nx = o.x, ny = o.y, nw = o.w, nh = o.h;
+      if (drag.mode === 'tl') {
+        nx = clamp(o.x + dx, 0, o.x + o.w - minN); ny = clamp(o.y + dy, 0, o.y + o.h - minN);
+        nw = o.x + o.w - nx; nh = o.y + o.h - ny;
+      } else if (drag.mode === 'tr') {
+        ny = clamp(o.y + dy, 0, o.y + o.h - minN); nw = clamp(o.w + dx, minN, 1 - o.x); nh = o.y + o.h - ny;
+      } else if (drag.mode === 'bl') {
+        nx = clamp(o.x + dx, 0, o.x + o.w - minN); nw = o.x + o.w - nx; nh = clamp(o.h + dy, minN, 1 - o.y);
+      } else if (drag.mode === 'br') {
+        nw = clamp(o.w + dx, minN, 1 - o.x); nh = clamp(o.h + dy, minN, 1 - o.y);
+      }
+
+      if (targetR) {
+        const k = targetR / imgR;
+        nh = nw / k;
+        if (drag.mode === 'tl' || drag.mode === 'tr') {
+          ny = o.y + o.h - nh;
+          if (ny < 0) { ny = 0; nh = o.y + o.h; nw = nh * k; if (drag.mode === 'tl') nx = o.x + o.w - nw; }
+        } else if (ny + nh > 1) {
+          nh = 1 - ny; nw = nh * k; if (drag.mode === 'bl') nx = o.x + o.w - nw;
+        }
+        if (nx < 0) { nx = 0; nw = o.x + o.w; nh = nw / k; }
+        if (nx + nw > 1) { nw = 1 - nx; nh = nw / k; }
+      }
+
+      if (nw >= minN && nh >= minN) {
+        cur.crop = { x: clamp(nx, 0, 1 - nw), y: clamp(ny, 0, 1 - nh), w: clamp(nw, minN, 1), h: clamp(nh, minN, 1) };
+        if (cur.ratioMode === 'full') cur.ratioMode = 'free';
+        renderImgEditor();
+      }
+    });
+
+    const endDrag = () => { state.imgEditorDrag = null; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+  }
+
+  function exportCroppedDataUrl(item) {
+    const { w: ow, h: oh } = getOrientedSize(item);
+    const fullCanvas = document.createElement('canvas');
+    fullCanvas.width = ow; fullCanvas.height = oh;
+    const fctx = fullCanvas.getContext('2d');
+    fctx.fillStyle = '#FFFFFF'; fctx.fillRect(0, 0, ow, oh);
+    drawOrientedImageToCanvas(fctx, item, ow, oh);
+
+    const sx = Math.round(item.crop.x * ow), sy = Math.round(item.crop.y * oh);
+    const sw = Math.max(1, Math.round(item.crop.w * ow)), sh = Math.max(1, Math.round(item.crop.h * oh));
+    const scale = Math.min(1, 1280 / Math.max(sw, sh));
+    const outW = Math.max(1, Math.round(sw * scale)), outH = Math.max(1, Math.round(sh * scale));
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = outW; outCanvas.height = outH;
+    const octx = outCanvas.getContext('2d');
+    octx.fillStyle = '#FFFFFF'; octx.fillRect(0, 0, outW, outH);
+    octx.drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+    return outCanvas.toDataURL('image/jpeg', 0.84);
+  }
+
+  function confirmImgEditorUpload() {
+    const results = state.imgEditorQueue.map(exportCroppedDataUrl);
+    document.getElementById('imgEditorModal').classList.remove('open');
+    if (typeof state.imgEditorOnDone === 'function') state.imgEditorOnDone(results);
+    state.imgEditorQueue = [];
+    state.imgEditorOnDone = null;
+    showToast(`已保存 ${results.length} 张图片`);
+  }
+
+  function renderImageGrid(gridId, inputId, arr, opts = {}) {
+    const grid = document.getElementById(gridId);
+    const enableOcr = Boolean(opts.enableOcr);
+    grid.innerHTML = arr.map((src, i) => `
+      <div class="img-thumb ${enableOcr ? 'ocr-target' : ''}" data-cov="${i}">
+        <img src="${src}" alt="" />
+        ${i === 0 ? '<span class="img-cover-tag">封面</span>' : ''}
+        <button class="img-thumb-edit" data-edit-img="${i}" type="button" title="裁剪/翻转">✂️</button>
+        <button class="img-thumb-del" data-del="${i}" type="button">×</button>
+      </div>`).join('') + `<label class="img-add-btn" for="${inputId}"><span>+ 传图</span></label>`;
+
+    grid.querySelectorAll('[data-edit-img]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.editImg);
+        openImgEditorFromDataUrl(arr[idx], (updatedUrl) => {
+          arr[idx] = updatedUrl;
+          renderImageGrid(gridId, inputId, arr, opts);
+        });
+      };
+    });
+
+    grid.querySelectorAll('[data-del]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        arr.splice(Number(btn.dataset.del), 1);
+        renderImageGrid(gridId, inputId, arr, opts);
+      };
+    });
+
+    grid.querySelectorAll('[data-cov]').forEach(el => {
+      const i = Number(el.dataset.cov);
+      const onTap = () => {
+        if (i > 0) {
+          const [x] = arr.splice(i, 1);
+          arr.unshift(x);
+          renderImageGrid(gridId, inputId, arr, opts);
+          showToast('已设为封面');
+        }
+      };
+      if (enableOcr) bindLongPress(el, () => runOcrOnImage(arr[i], '__PROFILE_MODAL__'), onTap);
+      else el.onclick = onTap;
+    });
+  }
+
+  /* ==========================================================================
+     7. Header, Navigation & Page Actions
+     ========================================================================== */
+  function renderHeaderActions() {
+    const mArea = document.getElementById('mobileHeaderAction');
+    const dArea = document.getElementById('desktopHeaderAction');
+    const dTitle = document.getElementById('desktopPageTitle');
+
+    if (state.activeTab === 'profiles') {
+      dTitle.textContent = '档案库（妆师 / 毛娘 / 店铺 / 娃衣 / 配件）';
+      const html = `<button class="btn-primary-sm" data-act-add="profile" type="button">+ 新增档案</button>`;
+      mArea.innerHTML = html; dArea.innerHTML = html;
+    } else if (state.activeTab === 'dolls') {
+      dTitle.textContent = '娃口管理（整娃 · 部位 · 娃衣 · 配件）';
+      const html = `<button class="btn-primary-sm" data-act-add="doll" type="button">+ 新增整娃</button>`;
+      mArea.innerHTML = html; dArea.innerHTML = html;
+    } else if (state.activeTab === 'calendar') {
+      dTitle.textContent = '排期与付款日历';
+      const html = `<button class="btn-primary-sm" data-act-add="schedule" type="button">+ 新增排期</button>`;
+      mArea.innerHTML = html; dArea.innerHTML = html;
+    } else {
+      dTitle.textContent = '统一账本与多设备云同步';
+      const html = `<button class="btn-primary-sm" data-act-add="sync" type="button">🔄 一键智能同步</button>`;
+      mArea.innerHTML = html; dArea.innerHTML = html;
+    }
+
+    document.querySelectorAll('[data-act-add]').forEach(btn => {
+      btn.onclick = () => {
+        const a = btn.dataset.actAdd;
+        if (a === 'profile') openProfileModal(null);
+        else if (a === 'doll') openDollModal(null);
+        else if (a === 'schedule') openScheduleModal(null, '', state.selectedDate);
+        else if (a === 'sync') runSmartSync();
+      };
+    });
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `tab-${tab}`));
+    document.querySelectorAll('.nav-btn, .sb-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    renderHeaderActions();
+  }
+
+  /* ==========================================================================
+     8. Render TAB 1: Profiles (5 Categories)
+     ========================================================================== */
+  function renderProfiles() {
+    const listEl = document.getElementById('profilesList');
+    const q = state.profileSearch.trim().toLowerCase();
+    const filtered = state.profiles.filter(p => {
+      if (state.profileCat !== '全部' && p.category !== state.profileCat) return false;
+      if (q && !`${p.name} ${p.notes} ${p.linkRaw} ${p.platform} ${p.category}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state">还没有相关档案，点击「+ 新增档案」开始记录吧</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(p => {
+      const imgs = p.images || [];
+      const cs = getProfileCatStyle(p.category);
+      const cover = imgs.length ? `<img src="${imgs[0]}" alt="" />` : `<span>${cs.icon}</span>`;
+      const info = detectLinkInfo(p.linkRaw || '');
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div class="cover-box ocr-target" data-pf-cover="${p.id}">
+              ${cover}
+              ${imgs.length ? `<span class="photo-count-badge">${imgs.length}图</span>` : ''}
+            </div>
+            <div class="card-meta">
+              <div class="card-title-row">
+                <div class="card-title">${esc(p.name)}</div>
+                <span class="tag ${cs.tag}">${esc(p.category)}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
+                ${info.raw ? `<span class="tag sage">${esc(info.platform)}</span>` : `<span class="tag gray">未填链接</span>`}
+              </div>
+              ${p.notes ? `<div class="card-notes">${esc(p.notes)}</div>` : ''}
+            </div>
+          </div>
+          <div class="card-actions">
+            ${info.url ? `<a class="link-btn go" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer">🔗 直达跳转</a>` : ''}
+            ${info.raw ? `<button class="link-btn copy" data-copy-pf="${p.id}" type="button">📋 复制链接</button>` : ''}
+            ${imgs.length ? `<button class="btn-ghost-sm primary" data-ocr-pf="${p.id}" type="button">🔍 识别文字</button>` : ''}
+            <button class="btn-ghost-sm sage" data-sch-pf="${p.id}" type="button">📅 加排期</button>
+            <button class="btn-ghost-sm" data-edit-pf="${p.id}" type="button">编辑</button>
+            <button class="btn-ghost-sm danger" data-del-pf="${p.id}" type="button">删除</button>
+          </div>
+        </article>`;
+    }).join('');
+
+    listEl.querySelectorAll('[data-pf-cover]').forEach(el => {
+      const id = el.dataset.pfCover;
+      bindLongPress(
+        el,
+        () => { const p = state.profiles.find(x => x.id === id); if (p?.images?.length) runOcrOnImage(p.images[0], id); else showToast('该档案暂无图片'); },
+        () => { const p = state.profiles.find(x => x.id === id); if (p?.images?.length) openLightbox(p.images, 0, id); }
+      );
+    });
+    listEl.querySelectorAll('[data-copy-pf]').forEach(b => {
+      b.onclick = () => { const p = state.profiles.find(x => x.id === b.dataset.copyPf); if (p) copyToClipboard(p.linkRaw || ''); };
+    });
+    listEl.querySelectorAll('[data-ocr-pf]').forEach(b => {
+      b.onclick = () => { const p = state.profiles.find(x => x.id === b.dataset.ocrPf); if (p?.images?.length) runOcrOnImage(p.images[0], p.id); };
+    });
+    listEl.querySelectorAll('[data-sch-pf]').forEach(b => { b.onclick = () => openScheduleModal(null, b.dataset.schPf, todayStr()); });
+    listEl.querySelectorAll('[data-edit-pf]').forEach(b => { b.onclick = () => openProfileModal(b.dataset.editPf); });
+    listEl.querySelectorAll('[data-del-pf]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.delPf;
+        const p = state.profiles.find(x => x.id === id);
+        const linked = state.schedules.filter(s => s.profileId === id);
+        showConfirm(
+          '删除档案', `确定要删除「${p?.name || ''}」吗？`,
+          async (cascade) => {
+            if (cascade) {
+              for (const s of linked) await recordDelete('schedules', s.id);
+            } else {
+              for (const s of linked) { s.profileId = ''; s.updatedAt = Date.now(); await dbPut('schedules', s); }
+            }
+            await recordDelete('profiles', id);
+            await loadAllData();
+            markUnsynced();
+            renderAll();
+            showToast(cascade && linked.length ? '已删除档案并同步清除日历排期' : '已删除档案');
+          },
+          linked.length ? { label: `同步删除该档案关联的 ${linked.length} 条日历排期`, checked: true } : null
+        );
+      };
+    });
+  }
+
+  /* ==========================================================================
+     9. Render TAB 2: Dolls, Parts, Outfits & Accessories
+     ========================================================================== */
+  function renderPaymentBadgeAndActions(item, entityType) {
+    const p = item.payment || { mode: 'full', total: 0 };
+    const c = calcPayment(p);
+    if (p.mode === 'full') {
+      return `
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+          <span class="tag sage">已全款 · ${money(c.total)}</span>
+          ${c.paidDate ? `<span style="font-size:11px;color:var(--ink-muted);">付款日 ${c.paidDate}</span>` : ''}
+        </div>`;
+    }
+    if (p.mode === 'installment') {
+      const pct = Math.round((c.paidP / c.periods) * 100);
+      return `
+        <div style="margin-top:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <span class="tag ${c.isDone ? 'sage' : 'amber'}">${c.isDone ? '分期已还清' : `分期 ${c.paidP}/${c.periods} 期`} · 每期 ${money(c.per)}</span>
+            <span style="font-weight:700;color:${c.isDone ? 'var(--sage)' : 'var(--amber)'};">余 ${money(c.remain)}</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill ${c.isDone ? 'sage' : ''}" style="width:${pct}%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-sub);">
+            <span>总价 ${money(c.total)} ${c.endMonth ? `· 预计 ${c.endMonth} 付完` : ''}</span>
+            ${!c.isDone ? `<button class="btn-ghost-sm amber" data-inst-plus="${entityType}:${item.id}" type="button">+1期已付</button>` : ''}
+          </div>
+        </div>`;
+    }
+    const diff = c.dueDate ? daysDiff(c.dueDate) : null;
+    const dueTxt = diff === null ? '' : (diff < 0 ? `已逾期 ${Math.abs(diff)} 天` : (diff === 0 ? '今天尾款日' : `剩 ${diff} 天`));
+    return `
+      <div style="margin-top:6px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="tag ${c.isDone ? 'sage' : 'coral'}">${c.isDone ? '定尾已付清' : `待付尾款 ${money(c.bal)}`}</span>
+          <span style="font-size:11px;color:var(--ink-sub);">定金 ${money(c.dep)} · 总 ${money(c.total)}</span>
+          ${(!c.isDone && dueTxt) ? `<span class="tag amber">${dueTxt} (${c.dueDate})</span>` : ''}
+        </div>
+        ${!c.isDone ? `
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button class="btn-ghost-sm sage" data-dep-paid="${entityType}:${item.id}" type="button">✓ 标记尾款已付</button>
+            ${c.dueDate ? `<button class="btn-ghost-sm" data-dep-ics="${entityType}:${item.id}" type="button">📅 导出 .ics</button>` : ''}
+          </div>` : ''}
+      </div>`;
+  }
+
+  function renderItemCard(pt) {
+    const parent = state.dolls.find(d => d.id === pt.dollId);
+    const km = getItemKindMeta(pt.itemKind);
+    const imgs = pt.images || [];
+    const cover = imgs.length ? `<img src="${imgs[0]}" alt="" />` : `<span>${km.icon}</span>`;
+    return `
+      <article class="card">
+        <div class="card-top">
+          <div class="cover-box" data-part-cover="${pt.id}">
+            ${cover}
+            ${imgs.length > 1 ? `<span class="photo-count-badge">${imgs.length}图</span>` : ''}
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <div class="card-title">${esc(pt.name)}</div>
+              <span class="tag ${km.tag}">${km.label} · ${esc(pt.partType || km.label)}</span>
+            </div>
+            <div style="font-size:11px;color:var(--ink-sub);display:flex;flex-wrap:wrap;gap:6px;">
+              <span>${parent ? `归属：${esc(parent.name)}` : '通用 / 未归属'}</span>
+              ${pt.size ? `<span>· 尺寸：${esc(pt.size)}</span>` : ''}
+              ${pt.shopNote ? `<span>· 店铺：${esc(pt.shopNote)}</span>` : ''}
+            </div>
+            ${renderPaymentBadgeAndActions(pt, 'part')}
+            ${pt.notes ? `<div class="card-notes">${esc(pt.notes)}</div>` : ''}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-ghost-sm" data-edit-part="${pt.id}" type="button">编辑</button>
+          <button class="btn-ghost-sm danger" data-del-part="${pt.id}" type="button">删除</button>
+        </div>
+      </article>`;
+  }
+
+  function renderDolls() {
+    const listEl = document.getElementById('dollsList');
+    let html = '';
+
+    if (state.dollSub === '全部' || state.dollSub === '整娃') {
+      html += state.dolls.map(d => {
+        const fin = calcDollFinance(d);
+        const linkedAll = state.dollParts.filter(pt => pt.dollId === d.id);
+        const linkedParts = linkedAll.filter(pt => (pt.itemKind || 'part') === 'part');
+        const linkedOutfits = linkedAll.filter(pt => pt.itemKind === 'outfit');
+        const linkedAccs = linkedAll.filter(pt => pt.itemKind === 'accessory');
+        const expanded = Boolean(state.expandedDolls[d.id]);
+        const imgs = d.images || [];
+        const cover = imgs.length ? `<img src="${imgs[0]}" alt="" />` : `<span>🎀</span>`;
+
+        const payBlock = d.byParts
+          ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;">
+               <span class="tag rose">按部位计价 (${linkedParts.length}件)</span>
+               <span style="font-size:12px;font-weight:700;">本体 ${money(fin.total)} · 待付 ${money(fin.remain)}</span>
+             </div>`
+          : renderPaymentBadgeAndActions(d, 'doll');
+
+        const drawerHtml = expanded ? `
+          <div class="parts-drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--ink-sub);">名下关联（部位 ${linkedParts.length} · 娃衣 ${linkedOutfits.length} · 配件 ${linkedAccs.length}）</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button class="btn-ghost-sm primary" data-add-for="${d.id}:part" type="button">+ 部位</button>
+                <button class="btn-ghost-sm plum" data-add-for="${d.id}:outfit" type="button">+ 娃衣</button>
+                <button class="btn-ghost-sm slate" data-add-for="${d.id}:accessory" type="button">+ 配件</button>
+              </div>
+            </div>
+            ${linkedAll.length ? linkedAll.map(pt => {
+              const pc = calcPayment(pt.payment);
+              const km = getItemKindMeta(pt.itemKind);
+              return `
+                <div class="part-mini-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-weight:700;font-size:13px;">
+                      <span class="tag ${km.tag}" style="margin-right:4px;">${km.label}</span>[${esc(pt.partType)}] ${esc(pt.name)}
+                    </div>
+                    <div style="font-size:11px;color:var(--ink-sub);">总 ${money(pc.total)} · 待付 ${money(pc.remain)}</div>
+                  </div>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn-ghost-sm" data-edit-part="${pt.id}" type="button">编辑</button>
+                    <button class="btn-ghost-sm danger" data-del-part="${pt.id}" type="button">删</button>
+                  </div>
+                </div>`;
+            }).join('') : `<div style="font-size:12px;color:var(--ink-muted);text-align:center;padding:6px 0;">暂无关联的部位、娃衣或配件</div>`}
+          </div>` : '';
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="cover-box" data-doll-cover="${d.id}">
+                ${cover}
+                ${imgs.length > 1 ? `<span class="photo-count-badge">${imgs.length}图</span>` : ''}
+              </div>
+              <div class="card-meta">
+                <div class="card-title-row">
+                  <div class="card-title">${esc(d.name)}</div>
+                  <span class="tag rose">${esc(d.size || '整娃')}</span>
+                </div>
+                ${d.brand ? `<div style="font-size:12px;color:var(--ink-sub);">${esc(d.brand)}</div>` : ''}
+                ${payBlock}
+                ${d.notes ? `<div class="card-notes">${esc(d.notes)}</div>` : ''}
+              </div>
+            </div>
+            ${drawerHtml}
+            <div class="card-actions">
+              <button class="btn-ghost-sm primary" data-toggle-parts="${d.id}" type="button">${expanded ? '收起名下物品 ▲' : `名下部位/衣配 (${linkedAll.length}) ▼`}</button>
+              <button class="btn-ghost-sm" data-edit-doll="${d.id}" type="button">编辑</button>
+              <button class="btn-ghost-sm danger" data-del-doll="${d.id}" type="button">删除</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    if (state.dollSub === '全部') {
+      html += state.dollParts.filter(pt => !pt.dollId).map(renderItemCard).join('');
+    } else if (state.dollSub === '各部位') {
+      html += state.dollParts.filter(pt => (pt.itemKind || 'part') === 'part').map(renderItemCard).join('');
+    } else if (state.dollSub === '娃衣') {
+      html += state.dollParts.filter(pt => pt.itemKind === 'outfit').map(renderItemCard).join('');
+    } else if (state.dollSub === '配件') {
+      html += state.dollParts.filter(pt => pt.itemKind === 'accessory').map(renderItemCard).join('');
+    }
+
+    listEl.innerHTML = html || `<div class="empty-state">还没有相关记录，点击上方按钮添加整娃、部位、娃衣或配件吧</div>`;
+
+    listEl.querySelectorAll('[data-doll-cover]').forEach(el => {
+      el.onclick = () => { const d = state.dolls.find(x => x.id === el.dataset.dollCover); if (d?.images?.length) openLightbox(d.images, 0, null); };
+    });
+    listEl.querySelectorAll('[data-part-cover]').forEach(el => {
+      el.onclick = () => { const pt = state.dollParts.find(x => x.id === el.dataset.partCover); if (pt?.images?.length) openLightbox(pt.images, 0, null); };
+    });
+    listEl.querySelectorAll('[data-toggle-parts]').forEach(b => {
+      b.onclick = () => { state.expandedDolls[b.dataset.toggleParts] = !state.expandedDolls[b.dataset.toggleParts]; renderDolls(); };
+    });
+    listEl.querySelectorAll('[data-add-for]').forEach(b => {
+      b.onclick = () => {
+        const [dollId, kind] = b.dataset.addFor.split(':');
+        openPartModal(null, dollId, kind);
+      };
+    });
+    listEl.querySelectorAll('[data-edit-doll]').forEach(b => { b.onclick = () => openDollModal(b.dataset.editDoll); });
+    listEl.querySelectorAll('[data-del-doll]').forEach(b => { b.onclick = () => deleteDollWithConfirm(b.dataset.delDoll); });
+    listEl.querySelectorAll('[data-edit-part]').forEach(b => { b.onclick = () => openPartModal(b.dataset.editPart); });
+    listEl.querySelectorAll('[data-del-part]').forEach(b => { b.onclick = () => deletePartWithConfirm(b.dataset.delPart); });
+
+    bindPaymentQuickActions(listEl);
+  }
+
+  function deleteDollWithConfirm(dollId) {
+    const d = state.dolls.find(x => x.id === dollId);
+    const linkedItems = state.dollParts.filter(pt => pt.dollId === dollId);
+    const linkedSch = state.schedules.filter(s => s.dollId === dollId);
+    const hasLinked = linkedItems.length > 0 || linkedSch.length > 0;
+    showConfirm(
+      '删除整娃', `确定删除「${d?.name || ''}」吗？其自身的日历提醒也会同步移除。`,
+      async (cascade) => {
+        if (cascade) {
+          for (const pt of linkedItems) await recordDelete('dollParts', pt.id);
+          for (const s of linkedSch) await recordDelete('schedules', s.id);
+        } else {
+          for (const pt of linkedItems) { pt.dollId = ''; pt.updatedAt = Date.now(); await dbPut('dollParts', pt); }
+          for (const s of linkedSch) { s.dollId = ''; s.updatedAt = Date.now(); await dbPut('schedules', s); }
+        }
+        await recordDelete('dolls', dollId);
+        await loadAllData();
+        markUnsynced();
+        renderAll();
+        showToast('已删除整娃并同步更新日历');
+      },
+      hasLinked ? { label: `同步删除名下 ${linkedItems.length} 件部位/娃衣/配件及 ${linkedSch.length} 条关联日历排期`, checked: true } : null
+    );
+  }
+
+  function deletePartWithConfirm(partId) {
+    const pt = state.dollParts.find(x => x.id === partId);
+    const km = getItemKindMeta(pt?.itemKind);
+    showConfirm(`删除${km.label}`, `确定删除「${pt?.name || ''}」吗？对应的日历提醒将立即清除。`, async () => {
+      await recordDelete('dollParts', partId);
+      await loadAllData();
+      markUnsynced();
+      renderAll();
+      showToast(`已删除${km.label}并同步更新日历`);
+    });
+  }
+
+  function bindPaymentQuickActions(container) {
+    container.querySelectorAll('[data-inst-plus]').forEach(btn => {
+      btn.onclick = async () => {
+        const [type, id] = btn.dataset.instPlus.split(':');
+        const store = type === 'doll' ? 'dolls' : 'dollParts';
+        const arr = type === 'doll' ? state.dolls : state.dollParts;
+        const item = arr.find(x => x.id === id);
+        if (!item?.payment) return;
+        const totalP = Math.max(1, parseInt(item.payment.totalPeriods, 10) || 1);
+        item.payment.paidPeriods = Math.min(totalP, (parseInt(item.payment.paidPeriods, 10) || 0) + 1);
+        item.updatedAt = Date.now();
+        await dbPut(store, item);
+        await loadAllData();
+        markUnsynced();
+        renderAll();
+        showToast(`已记录第 ${item.payment.paidPeriods}/${totalP} 期已付`);
+      };
+    });
+
+    container.querySelectorAll('[data-dep-paid]').forEach(btn => {
+      btn.onclick = async () => {
+        const [type, id] = btn.dataset.depPaid.split(':');
+        const store = type === 'doll' ? 'dolls' : 'dollParts';
+        const arr = type === 'doll' ? state.dolls : state.dollParts;
+        const item = arr.find(x => x.id === id);
+        if (!item?.payment) return;
+        item.payment.balancePaid = true;
+        item.updatedAt = Date.now();
+        await dbPut(store, item);
+        await loadAllData();
+        markUnsynced();
+        renderAll();
+        showToast('已标记尾款付清，日历提醒已同步清除');
+      };
+    });
+
+    container.querySelectorAll('[data-dep-ics]').forEach(btn => {
+      btn.onclick = () => {
+        const [type, id] = btn.dataset.depIcs.split(':');
+        const arr = type === 'doll' ? state.dolls : state.dollParts;
+        const item = arr.find(x => x.id === id);
+        if (item?.payment?.dueDate) {
+          exportIcs(`尾款提醒：${item.name}`, item.payment.dueDate, item.payment.dueDate, `尾款金额：${money(item.payment.balanceAmount)}`);
+        }
+      };
+    });
+  }
+
+  /* ==========================================================================
+     10. Render TAB 3: Calendar
+     ========================================================================== */
+  function renderCalendar() {
+    const y = state.calYear, m = state.calMonth;
+    const monthPrefix = `${y}-${pad2(m + 1)}`;
+    document.getElementById('calMonthTitle').textContent = `${y}年${m + 1}月`;
+
+    const { deposits, installments } = getSyncedReminders();
+    const firstDay = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const prevDays = new Date(y, m, 0).getDate();
+    const today = todayStr();
+
+    const cells = [];
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const pm = m === 0 ? 11 : m - 1, py = m === 0 ? y - 1 : y;
+      cells.push({ date: `${py}-${pad2(pm + 1)}-${pad2(prevDays - i)}`, day: prevDays - i, other: true });
+    }
+    for (let d = 1; d <= daysInMonth; d++) cells.push({ date: `${y}-${pad2(m + 1)}-${pad2(d)}`, day: d, other: false });
+    const rem = 42 - cells.length;
+    for (let d = 1; d <= rem; d++) {
+      const nm = m === 11 ? 0 : m + 1, ny = m === 11 ? y + 1 : y;
+      cells.push({ date: `${ny}-${pad2(nm + 1)}-${pad2(d)}`, day: d, other: true });
+    }
+
+    const grid = document.getElementById('calDaysGrid');
+    grid.innerHTML = cells.map(c => {
+      const daySch = state.schedules.filter(s => s.startDate <= c.date && s.endDate >= c.date);
+      const dayDep = deposits.filter(x => x.date === c.date);
+      const dayInst = installments.filter(x => x.date === c.date);
+
+      const inlineItems = [
+        ...dayDep.map(x => `<div class="cal-pill dep">尾款·${esc(x.name)}</div>`),
+        ...dayInst.map(x => `<div class="cal-pill inst">分期·${esc(x.name)}</div>`),
+        ...daySch.map(s => `<div class="cal-pill sch">${esc(s.title)}</div>`)
+      ];
+      const shownInline = inlineItems.slice(0, 3).join('') + (inlineItems.length > 3 ? `<div style="font-size:10px;color:var(--ink-muted);">+${inlineItems.length - 3}项</div>` : '');
+
+      const cls = ['cal-cell', c.other ? 'other-month' : '', c.date === today ? 'today' : '', c.date === state.selectedDate ? 'selected' : ''].join(' ');
+      return `
+        <div class="${cls}" data-cdate="${c.date}">
+          <span class="cal-day-num">${c.day}</span>
+          ${daySch.length ? `<div class="cal-bars">${'<span class="cal-bar"></span>'.repeat(Math.min(daySch.length, 2))}</div>` : ''}
+          ${(dayDep.length || dayInst.length) ? `<div class="cal-dots">${dayDep.length ? '<span class="cal-dot dep"></span>' : ''}${dayInst.length ? '<span class="cal-dot inst"></span>' : ''}</div>` : ''}
+          ${inlineItems.length ? `<div class="cal-inline-events">${shownInline}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-cdate]').forEach(el => {
+      el.onclick = () => { state.selectedDate = el.dataset.cdate; state.calScope = 'day'; renderCalendar(); };
+    });
+
+    document.getElementById('calScopeDayBtn').classList.toggle('active', state.calScope === 'day');
+    document.getElementById('calScopeMonthBtn').classList.toggle('active', state.calScope === 'month');
+    document.getElementById('calScopeTitle').textContent = state.calScope === 'day' ? `${state.selectedDate} 事项` : `${y}年${m + 1}月 全部事项`;
+
+    const matchDate = (d) => state.calScope === 'day' ? d === state.selectedDate : d.startsWith(monthPrefix);
+    const matchRange = (s, e) => {
+      if (state.calScope === 'day') return s <= state.selectedDate && e >= state.selectedDate;
+      return s <= `${monthPrefix}-${pad2(daysInMonth)}` && e >= `${monthPrefix}-01`;
+    };
+
+    let html = '';
+    deposits.filter(x => matchDate(x.date)).forEach(x => {
+      html += `
+        <article class="card" style="border-left:4px solid var(--coral);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="tag coral">尾款日 · ${x.date}</span>
+            <span style="font-weight:800;color:var(--coral);">${money(x.amount)}</span>
+          </div>
+          <div style="font-weight:800;font-size:15px;">[${esc(x.label)}] ${esc(x.name)}</div>
+          <div class="card-actions">
+            <button class="btn-ghost-sm sage" data-dep-paid="${x.entityType}:${x.id}" type="button">✓ 标记尾款已付</button>
+            <button class="btn-ghost-sm" data-dep-ics="${x.entityType}:${x.id}" type="button">📅 .ics</button>
+            <button class="btn-ghost-sm danger" data-cal-del-entity="${x.entityType}:${x.id}" type="button">删除记录</button>
+          </div>
+        </article>`;
+    });
+
+    installments.filter(x => matchDate(x.date)).forEach(x => {
+      html += `
+        <article class="card" style="border-left:4px solid var(--amber);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="tag amber">分期还款日 · ${x.date}</span>
+            <span style="font-weight:800;color:var(--amber);">${money(x.amount)}</span>
+          </div>
+          <div style="font-weight:800;font-size:15px;">[${esc(x.label)}] ${esc(x.name)}（第 ${x.termIndex}/${x.totalTerms} 期）</div>
+          <div class="card-actions">
+            <button class="btn-ghost-sm amber" data-inst-plus="${x.entityType}:${x.id}" type="button">+1期已付</button>
+            <button class="btn-ghost-sm danger" data-cal-del-entity="${x.entityType}:${x.id}" type="button">删除记录</button>
+          </div>
+        </article>`;
+    });
+
+    state.schedules.filter(s => matchRange(s.startDate, s.endDate)).forEach(s => {
+      const pf = state.profiles.find(p => p.id === s.profileId);
+      const dl = state.dolls.find(d => d.id === s.dollId);
+      const total = num(s.deposit) + num(s.balance);
+      html += `
+        <article class="card" style="border-left:4px solid var(--primary);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="tag rose">${esc(s.status)} · ${s.startDate}${s.endDate !== s.startDate ? ' ~ ' + s.endDate : ''}</span>
+            <span style="font-weight:800;">${money(total)}</span>
+          </div>
+          <div style="font-weight:800;font-size:15px;">${esc(s.title)}</div>
+          <div style="font-size:12px;color:var(--ink-sub);margin-top:3px;">
+            ${pf ? `档案：[${esc(pf.category)}] ${esc(pf.name)} ` : ''}${dl ? `· 娃口：${esc(dl.name)}` : ''}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            ${num(s.deposit) > 0 ? `<button class="btn-ghost-sm ${s.depositPaid ? 'sage' : 'amber'}" data-toggle-sc-dep="${s.id}" type="button">${s.depositPaid ? '✓ 定金已付' : '定金待付'} ${money(s.deposit)}</button>` : ''}
+            ${num(s.balance) > 0 ? `<button class="btn-ghost-sm ${s.balancePaid ? 'sage' : 'coral'}" data-toggle-sc-bal="${s.id}" type="button">${s.balancePaid ? '✓ 尾款已付' : '尾款待付'} ${money(s.balance)}</button>` : ''}
+          </div>
+          ${s.notes ? `<div class="card-notes">${esc(s.notes)}</div>` : ''}
+          <div class="card-actions">
+            <button class="btn-ghost-sm" data-ics-sc="${s.id}" type="button">📅 .ics</button>
+            <button class="btn-ghost-sm" data-edit-sc="${s.id}" type="button">编辑</button>
+            <button class="btn-ghost-sm danger" data-del-sc="${s.id}" type="button">删除排期</button>
+          </div>
+        </article>`;
+    });
+
+    const listEl = document.getElementById('calEventsList');
+    listEl.innerHTML = html || `<div class="empty-state">暂无排期或付款提醒</div>`;
+    bindPaymentQuickActions(listEl);
+
+    listEl.querySelectorAll('[data-toggle-sc-dep]').forEach(b => {
+      b.onclick = async () => {
+        const s = state.schedules.find(x => x.id === b.dataset.toggleScDep);
+        if (s) { s.depositPaid = !s.depositPaid; s.updatedAt = Date.now(); await dbPut('schedules', s); await loadAllData(); markUnsynced(); renderAll(); }
+      };
+    });
+    listEl.querySelectorAll('[data-toggle-sc-bal]').forEach(b => {
+      b.onclick = async () => {
+        const s = state.schedules.find(x => x.id === b.dataset.toggleScBal);
+        if (s) { s.balancePaid = !s.balancePaid; s.updatedAt = Date.now(); await dbPut('schedules', s); await loadAllData(); markUnsynced(); renderAll(); }
+      };
+    });
+    listEl.querySelectorAll('[data-ics-sc]').forEach(b => {
+      b.onclick = () => { const s = state.schedules.find(x => x.id === b.dataset.icsSc); if (s) exportIcs(s.title, s.startDate, s.endDate, s.notes); };
+    });
+    listEl.querySelectorAll('[data-edit-sc]').forEach(b => { b.onclick = () => openScheduleModal(b.dataset.editSc); });
+    listEl.querySelectorAll('[data-del-sc]').forEach(b => {
+      b.onclick = () => {
+        showConfirm('删除排期', '确定删除这条排期吗？日历和账本将立即同步移除。', async () => {
+          await recordDelete('schedules', b.dataset.delSc);
+          await loadAllData(); markUnsynced(); renderAll();
+          showToast('已删除排期');
+        });
+      };
+    });
+    listEl.querySelectorAll('[data-cal-del-entity]').forEach(b => {
+      b.onclick = () => {
+        const [type, id] = b.dataset.calDelEntity.split(':');
+        if (type === 'doll') deleteDollWithConfirm(id); else deletePartWithConfirm(id);
+      };
+    });
+  }
+
+  /* ==========================================================================
+     11. Render TAB 4: Ledger (with 5-Category Breakdown)
+     ========================================================================== */
+  function renderLedger() {
+    const nowM = thisMonthStr(), nowY = String(new Date().getFullYear());
+    const inPeriod = (dateStr) => {
+      if (state.ledgerPeriod === 'all' || !dateStr) return true;
+      return state.ledgerPeriod === 'month' ? dateStr.startsWith(nowM) : dateStr.startsWith(nowY);
+    };
+
+    let totalBudget = 0, totalPaid = 0, totalRemain = 0;
+    let schTotal = 0, dollTotal = 0, partTotal = 0, outfitTotal = 0, accTotal = 0;
+
+    state.schedules.forEach(s => {
+      if (!inPeriod(s.startDate)) return;
+      const dep = num(s.deposit), bal = num(s.balance), t = dep + bal;
+      const p = (s.depositPaid ? dep : 0) + (s.balancePaid ? bal : 0);
+      totalBudget += t; totalPaid += p; totalRemain += Math.max(0, t - p); schTotal += t;
+    });
+
+    const addEntityFinance = (item, bucket) => {
+      const refDate = item.payment?.dueDate || item.payment?.paidDate || item.payment?.startMonth || '';
+      if (state.ledgerPeriod !== 'all' && refDate && !inPeriod(refDate)) return;
+      const c = calcPayment(item.payment);
+      totalBudget += c.total; totalPaid += c.paid; totalRemain += c.remain;
+      if (bucket === 'doll') dollTotal += c.total;
+      else if (bucket === 'outfit') outfitTotal += c.total;
+      else if (bucket === 'accessory') accTotal += c.total;
+      else partTotal += c.total;
+    };
+    state.dolls.forEach(d => { if (!d.byParts) addEntityFinance(d, 'doll'); });
+    state.dollParts.forEach(pt => addEntityFinance(pt, pt.itemKind || 'part'));
+
+    document.getElementById('ledgerStatsArea').innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">总投入 / 预算</div><div class="stat-val">${money(totalBudget)}</div></div>
+        <div class="stat-box"><div class="stat-label">已实付</div><div class="stat-val sage">${money(totalPaid)}</div></div>
+        <div class="stat-box"><div class="stat-label">待付尾款/分期</div><div class="stat-val coral">${money(totalRemain)}</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="tag rose">约单排期 ${money(schTotal)}</span>
+        <span class="tag amber">整娃 ${money(dollTotal)}</span>
+        <span class="tag gray">部位 ${money(partTotal)}</span>
+        <span class="tag plum">娃衣 ${money(outfitTotal)}</span>
+        <span class="tag slate">配件 ${money(accTotal)}</span>
+      </div>`;
+
+    const unpaidItems = [];
+    state.schedules.filter(s => num(s.balance) > 0 && !s.balancePaid).forEach(s => {
+      unpaidItems.push({
+        date: s.endDate || '9999-12-31',
+        html: `
+          <div class="part-mini-row">
+            <div>
+              <div style="font-weight:700;font-size:13px;">[约单] ${esc(s.title)}</div>
+              <div style="font-size:11px;color:var(--coral);">待付尾款 ${money(s.balance)} · ${s.endDate}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn-ghost-sm" data-jump-cal="${s.endDate}" type="button">日历</button>
+              <button class="btn-ghost-sm sage" data-ld-sc-bal="${s.id}" type="button">已付</button>
+            </div>
+          </div>`
+      });
+    });
+
+    const pushUnpaidEntity = (item, type, label) => {
+      if (type === 'doll' && item.byParts) return;
+      const c = calcPayment(item.payment);
+      if (c.isDone || c.remain <= 0) return;
+      if (item.payment?.mode === 'deposit') {
+        unpaidItems.push({
+          date: c.dueDate || '9999-12-31',
+          html: `
+            <div class="part-mini-row">
+              <div>
+                <div style="font-weight:700;font-size:13px;">[${esc(label)}] ${esc(item.name)}</div>
+                <div style="font-size:11px;color:var(--coral);">尾款 ${money(c.bal)} ${c.dueDate ? '· ' + c.dueDate : ''}</div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                ${c.dueDate ? `<button class="btn-ghost-sm" data-jump-cal="${c.dueDate}" type="button">日历</button>` : ''}
+                <button class="btn-ghost-sm sage" data-dep-paid="${type}:${item.id}" type="button">已付</button>
+              </div>
+            </div>`
+        });
+      } else if (item.payment?.mode === 'installment') {
+        const nextYm = item.payment.startMonth ? addMonths(item.payment.startMonth, c.paidP) : '';
+        const nextDate = nextYm ? `${nextYm}-${pad2(Math.min(28, Math.max(1, parseInt(item.payment.dueDay, 10) || 15)))}` : '9999-12-31';
+        unpaidItems.push({
+          date: nextDate,
+          html: `
+            <div class="part-mini-row">
+              <div>
+                <div style="font-weight:700;font-size:13px;">[${esc(label)}] ${esc(item.name)}</div>
+                <div style="font-size:11px;color:var(--amber);">分期 ${c.paidP}/${c.periods} 期 · 余 ${money(c.remain)}</div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                ${nextDate !== '9999-12-31' ? `<button class="btn-ghost-sm" data-jump-cal="${nextDate}" type="button">日历</button>` : ''}
+                <button class="btn-ghost-sm amber" data-inst-plus="${type}:${item.id}" type="button">+1期</button>
+              </div>
+            </div>`
+        });
+      }
+    };
+    state.dolls.forEach(d => pushUnpaidEntity(d, 'doll', '整娃'));
+    state.dollParts.forEach(pt => {
+      const km = getItemKindMeta(pt.itemKind);
+      pushUnpaidEntity(pt, 'part', `${km.label}·${pt.partType || km.label}`);
+    });
+    unpaidItems.sort((a, b) => a.date.localeCompare(b.date));
+
+    const ul = document.getElementById('ledgerUnpaidList');
+    ul.innerHTML = unpaidItems.length ? unpaidItems.map(x => x.html).join('') : `<div style="font-size:12px;color:var(--ink-muted);text-align:center;padding:14px 0;">太棒了，当前没有待付尾款或分期！</div>`;
+    bindPaymentQuickActions(ul);
+    ul.querySelectorAll('[data-ld-sc-bal]').forEach(b => {
+      b.onclick = async () => {
+        const s = state.schedules.find(x => x.id === b.dataset.ldScBal);
+        if (s) { s.balancePaid = true; s.updatedAt = Date.now(); await dbPut('schedules', s); await loadAllData(); markUnsynced(); renderAll(); showToast('已标记约单尾款已付'); }
+      };
+    });
+    ul.querySelectorAll('[data-jump-cal]').forEach(b => {
+      b.onclick = () => {
+        const dt = b.dataset.jumpCal;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) {
+          const [yy, mm] = dt.split('-').map(Number);
+          state.calYear = yy; state.calMonth = mm - 1; state.selectedDate = dt; state.calScope = 'day';
+          switchTab('calendar');
+          renderCalendar();
+        }
+      };
+    });
+  }
+
+  function renderAll() {
+    renderHeaderActions();
+    renderProfiles();
+    renderDolls();
+    renderCalendar();
+    renderLedger();
+    updateSyncUI();
+  }
+
+  /* ==========================================================================
+     12. Modals Logic
+     ========================================================================== */
+  function openProfileModal(id) {
+    state.editingProfileId = id;
+    const p = id ? state.profiles.find(x => x.id === id) : null;
+    document.getElementById('profileModalTitle').textContent = p ? '编辑档案' : '新增档案';
+    state.pfCat = p?.category || '妆师';
+    state.pfImages = p ? [...(p.images || [])] : [];
+    document.getElementById('pfName').value = p?.name || '';
+    document.getElementById('pfLinkRaw').value = p?.linkRaw || '';
+    document.getElementById('pfNotes').value = p?.notes || '';
+    updateLinkDetectedHint();
+    document.querySelectorAll('#pfCatSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === state.pfCat));
+    renderImageGrid('pfImgGrid', 'pfImgInput', state.pfImages, { enableOcr: true });
+    document.getElementById('profileModal').classList.add('open');
+  }
+
+  function updateLinkDetectedHint() {
+    const info = detectLinkInfo(document.getElementById('pfLinkRaw').value);
+    document.getElementById('pfLinkDetected').textContent = info.raw
+      ? `已识别平台：${info.platform}${info.url ? ' · 已提取直达链接' : '（未检测到 http 链接，可一键复制文案）'}` : '';
+  }
+
+  async function saveProfile() {
+    const name = document.getElementById('pfName').value.trim();
+    if (!name) { showToast('请输入档案名称'); return; }
+    const linkRaw = document.getElementById('pfLinkRaw').value.trim();
+    const info = detectLinkInfo(linkRaw);
+    const existing = state.editingProfileId ? state.profiles.find(x => x.id === state.editingProfileId) : null;
+    const now = Date.now();
+    await dbPut('profiles', {
+      id: state.editingProfileId || uid(),
+      category: state.pfCat, name, linkRaw, platform: info.platform, url: info.url,
+      images: [...state.pfImages], notes: document.getElementById('pfNotes').value.trim(),
+      createdAt: existing?.createdAt || now, updatedAt: now
+    });
+    await loadAllData(); markUnsynced(); renderAll();
+    document.getElementById('profileModal').classList.remove('open');
+    showToast('档案已保存');
+  }
+
+  function renderPaymentFields(prefix, mode, data = {}) {
+    const box = document.getElementById(`${prefix}PayFields`);
+    if (mode === 'full') {
+      box.innerHTML = `
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label">全款金额 (¥)</label><input id="${prefix}FullTotal" class="form-input" type="number" step="0.01" min="0" value="${data.total || ''}" placeholder="0" /></div>
+          <div class="form-group"><label class="form-label">付款日期（可选）</label><input id="${prefix}FullDate" class="form-input" type="date" value="${data.paidDate || ''}" /></div>
+        </div>`;
+    } else if (mode === 'installment') {
+      box.innerHTML = `
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label">总期数</label><input id="${prefix}InstPeriods" class="form-input" type="number" min="1" value="${data.totalPeriods || 3}" /></div>
+          <div class="form-group"><label class="form-label">每期金额 (¥)</label><input id="${prefix}InstPer" class="form-input" type="number" step="0.01" min="0" value="${data.perAmount || ''}" placeholder="0" /></div>
+        </div>
+        <div class="form-row-2" style="margin-top:8px;">
+          <div class="form-group"><label class="form-label">已付期数</label><input id="${prefix}InstPaid" class="form-input" type="number" min="0" value="${data.paidPeriods || 0}" /></div>
+          <div class="form-group"><label class="form-label">起始月份</label><input id="${prefix}InstStart" class="form-input" type="month" value="${data.startMonth || thisMonthStr()}" /></div>
+        </div>
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label">每月还款日 (1-28号，自动同步到日历)</label>
+          <input id="${prefix}InstDay" class="form-input" type="number" min="1" max="28" value="${data.dueDay || 15}" />
+        </div>`;
+    } else {
+      box.innerHTML = `
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label">定金金额 (¥)</label><input id="${prefix}DepAmt" class="form-input" type="number" step="0.01" min="0" value="${data.depositAmount || ''}" placeholder="0" /></div>
+          <div class="form-group"><label class="form-label">尾款金额 (¥)</label><input id="${prefix}BalAmt" class="form-input" type="number" step="0.01" min="0" value="${data.balanceAmount || ''}" placeholder="0" /></div>
+        </div>
+        <div class="form-group" style="margin-top:8px;"><label class="form-label">尾款日期（自动同步到日历）</label><input id="${prefix}BalDate" class="form-input" type="date" value="${data.dueDate || ''}" /></div>
+        <label class="check-row" style="margin-top:8px;"><input id="${prefix}BalPaid" type="checkbox" ${data.balancePaid ? 'checked' : ''} /><span>尾款已付清</span></label>`;
+    }
+  }
+
+  function readPaymentFields(prefix, mode) {
+    if (mode === 'full') return { mode: 'full', total: num(document.getElementById(`${prefix}FullTotal`)?.value), paidDate: document.getElementById(`${prefix}FullDate`)?.value || '' };
+    if (mode === 'installment') return {
+      mode: 'installment',
+      totalPeriods: Math.max(1, parseInt(document.getElementById(`${prefix}InstPeriods`)?.value, 10) || 1),
+      perAmount: num(document.getElementById(`${prefix}InstPer`)?.value),
+      paidPeriods: Math.max(0, parseInt(document.getElementById(`${prefix}InstPaid`)?.value, 10) || 0),
+      startMonth: document.getElementById(`${prefix}InstStart`)?.value || thisMonthStr(),
+      dueDay: Math.min(28, Math.max(1, parseInt(document.getElementById(`${prefix}InstDay`)?.value, 10) || 15))
+    };
+    return {
+      mode: 'deposit',
+      depositAmount: num(document.getElementById(`${prefix}DepAmt`)?.value),
+      balanceAmount: num(document.getElementById(`${prefix}BalAmt`)?.value),
+      dueDate: document.getElementById(`${prefix}BalDate`)?.value || '',
+      balancePaid: Boolean(document.getElementById(`${prefix}BalPaid`)?.checked)
+    };
+  }
+
+  function openDollModal(id) {
+    state.editingDollId = id;
+    const d = id ? state.dolls.find(x => x.id === id) : null;
+    document.getElementById('dollModalTitle').textContent = d ? '编辑整娃' : '新增整娃';
+    document.getElementById('dlName').value = d?.name || '';
+    document.getElementById('dlSize').value = d?.size || '四分';
+    document.getElementById('dlBrand').value = d?.brand || '';
+    document.getElementById('dlNotes').value = d?.notes || '';
+    document.getElementById('dlByParts').checked = Boolean(d?.byParts);
+    document.getElementById('dlPaySection').style.display = d?.byParts ? 'none' : 'flex';
+    state.dlImages = d ? [...(d.images || [])] : [];
+    state.dlPayMode = d?.payment?.mode || 'full';
+    document.querySelectorAll('#dlPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.dlPayMode));
+    renderPaymentFields('dl', state.dlPayMode, d?.payment || {});
+    renderImageGrid('dlImgGrid', 'dlImgInput', state.dlImages);
+    document.getElementById('dollModal').classList.add('open');
+  }
+
+  async function saveDoll() {
+    const name = document.getElementById('dlName').value.trim();
+    if (!name) { showToast('请输入娃名'); return; }
+    const byParts = document.getElementById('dlByParts').checked;
+    const existing = state.editingDollId ? state.dolls.find(x => x.id === state.editingDollId) : null;
+    const now = Date.now();
+    await dbPut('dolls', {
+      id: state.editingDollId || uid(), name,
+      size: document.getElementById('dlSize').value, brand: document.getElementById('dlBrand').value.trim(),
+      images: [...state.dlImages], byParts,
+      payment: byParts ? { mode: 'full', total: 0 } : readPaymentFields('dl', state.dlPayMode),
+      notes: document.getElementById('dlNotes').value.trim(),
+      createdAt: existing?.createdAt || now, updatedAt: now
+    });
+    await loadAllData(); markUnsynced(); renderAll();
+    document.getElementById('dollModal').classList.remove('open');
+    showToast('整娃已保存');
+  }
+
+  function populatePartSelects(kind, selectedType, selectedDollId) {
+    const cats = getCategoryArrayByKind(kind);
+    const typeSel = document.getElementById('ptType');
+    typeSel.innerHTML = cats.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    if (selectedType && cats.includes(selectedType)) typeSel.value = selectedType;
+    const dollSel = document.getElementById('ptDollId');
+    dollSel.innerHTML = `<option value="">通用 / 未归属整娃</option>` +
+      state.dolls.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
+    dollSel.value = selectedDollId || '';
+  }
+
+  function openPartModal(id, presetDollId = '', presetKind = 'part') {
+    state.editingPartId = id;
+    const pt = id ? state.dollParts.find(x => x.id === id) : null;
+    state.ptKind = pt ? (pt.itemKind || 'part') : (presetKind || 'part');
+    const km = getItemKindMeta(state.ptKind);
+    document.getElementById('partModalTitle').textContent = pt ? `编辑${km.label}` : `新增${km.label}`;
+    document.querySelectorAll('#ptKindSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.kind === state.ptKind));
+
+    document.getElementById('ptName').value = pt?.name || '';
+    document.getElementById('ptSize').value = pt?.size || '';
+    document.getElementById('ptShop').value = pt?.shopNote || '';
+    document.getElementById('ptNotes').value = pt?.notes || '';
+
+    const cats = getCategoryArrayByKind(state.ptKind);
+    populatePartSelects(state.ptKind, pt?.partType || cats[0], pt ? pt.dollId : presetDollId);
+
+    state.ptImages = pt ? [...(pt.images || [])] : [];
+    state.ptPayMode = pt?.payment?.mode || 'full';
+    document.querySelectorAll('#ptPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.ptPayMode));
+    renderPaymentFields('pt', state.ptPayMode, pt?.payment || {});
+    renderImageGrid('ptImgGrid', 'ptImgInput', state.ptImages);
+    document.getElementById('partModal').classList.add('open');
+  }
+
+  async function savePart() {
+    const name = document.getElementById('ptName').value.trim();
+    if (!name) { showToast('请输入名称'); return; }
+    const existing = state.editingPartId ? state.dollParts.find(x => x.id === state.editingPartId) : null;
+    const now = Date.now();
+    await dbPut('dollParts', {
+      id: state.editingPartId || uid(),
+      itemKind: state.ptKind,
+      name,
+      partType: document.getElementById('ptType').value || getItemKindMeta(state.ptKind).label,
+      dollId: document.getElementById('ptDollId').value || '',
+      size: document.getElementById('ptSize').value.trim(),
+      shopNote: document.getElementById('ptShop').value.trim(),
+      images: [...state.ptImages],
+      payment: readPaymentFields('pt', state.ptPayMode),
+      notes: document.getElementById('ptNotes').value.trim(),
+      createdAt: existing?.createdAt || now,
+      updatedAt: now
+    });
+    await loadAllData(); markUnsynced(); renderAll();
+    document.getElementById('partModal').classList.remove('open');
+    showToast(`${getItemKindMeta(state.ptKind).label}已保存`);
+  }
+
+  function renderPartCatsModal() {
+    document.querySelectorAll('#catMgrKindSeg .seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.kind === state.catMgrKind);
+    });
+    const cats = getCategoryArrayByKind(state.catMgrKind);
+    const km = getItemKindMeta(state.catMgrKind);
+    const box = document.getElementById('partCatsList');
+    box.innerHTML = cats.map((t, i) => `
+      <span class="tag ${km.tag === 'gray' ? 'rose' : km.tag}" style="padding:6px 10px;gap:6px;font-size:13px;">
+        <span>${esc(t)}</span>
+        <button data-del-pcat="${i}" type="button" style="color:inherit;font-weight:800;">×</button>
+      </span>`).join('');
+    box.querySelectorAll('[data-del-pcat]').forEach(b => {
+      b.onclick = async () => {
+        if (cats.length <= 1) { showToast('至少保留一个分类'); return; }
+        cats.splice(Number(b.dataset.delPcat), 1);
+        await saveMeta(); markUnsynced(); renderPartCatsModal();
+        if (document.getElementById('partModal').classList.contains('open') && state.ptKind === state.catMgrKind) {
+          populatePartSelects(state.ptKind, cats[0], document.getElementById('ptDollId').value);
+        }
+      };
+    });
+  }
+
+  function openScheduleModal(id, presetProfileId = '', presetDate = todayStr()) {
+    state.editingScheduleId = id;
+    const s = id ? state.schedules.find(x => x.id === id) : null;
+    document.getElementById('scheduleModalTitle').textContent = s ? '编辑排期' : '新增排期';
+    document.getElementById('scTitle').value = s?.title || '';
+    document.getElementById('scStart').value = s?.startDate || presetDate;
+    document.getElementById('scEnd').value = s?.endDate || presetDate;
+    document.getElementById('scStatus').value = s?.status || '排期中';
+    document.getElementById('scDeposit').value = s?.deposit || '';
+    document.getElementById('scDepositPaid').checked = Boolean(s?.depositPaid);
+    document.getElementById('scBalance').value = s?.balance || '';
+    document.getElementById('scBalancePaid').checked = Boolean(s?.balancePaid);
+    document.getElementById('scNotes').value = s?.notes || '';
+
+    const pfSel = document.getElementById('scProfileId');
+    pfSel.innerHTML = `<option value="">不关联档案</option>` +
+      state.profiles.map(p => `<option value="${p.id}">[${esc(p.category)}] ${esc(p.name)}</option>`).join('');
+    pfSel.value = s ? (s.profileId || '') : (presetProfileId || '');
+
+    const dlSel = document.getElementById('scDollId');
+    dlSel.innerHTML = `<option value="">不关联整娃</option>` +
+      state.dolls.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
+    dlSel.value = s?.dollId || '';
+
+    document.getElementById('scheduleModal').classList.add('open');
+  }
+
+  async function saveSchedule() {
+    const title = document.getElementById('scTitle').value.trim();
+    const startDate = document.getElementById('scStart').value;
+    const endDate = document.getElementById('scEnd').value || startDate;
+    if (!title || !startDate) { showToast('请填写标题和开始日期'); return; }
+    const existing = state.editingScheduleId ? state.schedules.find(x => x.id === state.editingScheduleId) : null;
+    const now = Date.now();
+    await dbPut('schedules', {
+      id: state.editingScheduleId || uid(), title,
+      profileId: document.getElementById('scProfileId').value || '',
+      dollId: document.getElementById('scDollId').value || '',
+      startDate, endDate: endDate < startDate ? startDate : endDate,
+      status: document.getElementById('scStatus').value,
+      deposit: num(document.getElementById('scDeposit').value),
+      depositPaid: document.getElementById('scDepositPaid').checked,
+      balance: num(document.getElementById('scBalance').value),
+      balancePaid: document.getElementById('scBalancePaid').checked,
+      notes: document.getElementById('scNotes').value.trim(),
+      createdAt: existing?.createdAt || now, updatedAt: now
+    });
+    await loadAllData(); markUnsynced(); renderAll();
+    document.getElementById('scheduleModal').classList.remove('open');
+    showToast('排期已保存');
+  }
+
+  function openLightbox(images, idx = 0, profileId = null) {
+    if (!images || !images.length) return;
+    state.lbImages = images; state.lbIndex = idx; state.lbProfileId = profileId;
+    document.getElementById('lbImg').src = images[idx];
+    document.getElementById('lbCounter').textContent = `${idx + 1} / ${images.length}`;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  /* ==========================================================================
+     13. Local JSON Backup Export / Import
+     ========================================================================== */
+  function exportBackupJson() {
+    const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `bjd-backup-${todayStr()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast('已导出 JSON 备份文件');
+  }
+
+  /* ==========================================================================
+     13.5 PWA Deployment Files Generator & Service Worker Registration
+     ========================================================================== */
+  const PWA_ICON_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23C57B84'/%3E%3Crect x='96' y='88' width='320' height='336' rx='44' fill='%23FAF7F2'/%3E%3Cpath d='M256 172c-26-34-76-30-86 8-10 38 30 62 86 92 56-30 96-54 86-92-10-38-60-42-86-8z' fill='%23C57B84'/%3E%3Ccircle cx='256' cy='218' r='18' fill='%23FAF7F2'/%3E%3Crect x='156' y='312' width='200' height='20' rx='10' fill='%23DFD4CB'/%3E%3Crect x='186' y='352' width='140' height='18' rx='9' fill='%23E8DFD7'/%3E%3C/svg%3E";
+
+  function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function downloadManifestJson() {
+    const manifest = {
+      name: '娃圈小本本 · BJD 约单与娃口管家',
+      short_name: '娃圈小本本',
+      description: 'BJD 约单排期、娃口管理、图片裁剪 OCR 与多设备云同步',
+      start_url: './index.html',
+      scope: './',
+      display: 'standalone',
+      background_color: '#FAF7F2',
+      theme_color: '#C57B84',
+      icons: [
+        { src: PWA_ICON_DATA_URI, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: PWA_ICON_DATA_URI, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    downloadTextFile('manifest.json', JSON.stringify(manifest, null, 2), 'application/manifest+json;charset=utf-8');
+    showToast('已下载 manifest.json');
+  }
+
+  function downloadSwJs() {
+    const swCode = `const CACHE_NAME = 'bjd-tracker-pwa-v1';
+const CORE_ASSETS = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.hostname === 'api.github.com' || url.hostname.includes('github.com')) return;
+
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+  );
+});
+`;
+    downloadTextFile('sw.js', swCode, 'application/javascript;charset=utf-8');
+    showToast('已下载 sw.js');
+  }
+
+  function setInstallButtonsVisible(show) {
+    ['sbInstallPwaBtn', 'mobileInstallPwaBtn', 'ledgerInstallPwaBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = show ? 'inline-flex' : 'none';
+    });
+  }
+
+  async function triggerPwaInstall() {
+    if (!state.deferredPwaPrompt) {
+      showToast('请使用浏览器菜单的「添加到主屏幕」或「安装应用」');
+      return;
+    }
+    state.deferredPwaPrompt.prompt();
+    try {
+      const choice = await state.deferredPwaPrompt.userChoice;
+      if (choice.outcome === 'accepted') showToast('正在安装「娃圈小本本」到桌面...');
+    } catch (e) {}
+    state.deferredPwaPrompt = null;
+    setInstallButtonsVisible(false);
+  }
+
+  function registerPwaLifecycle() {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPwaPrompt = e;
+      setInstallButtonsVisible(true);
+    });
+    window.addEventListener('appinstalled', () => {
+      state.deferredPwaPrompt = null;
+      setInstallButtonsVisible(false);
+      showToast('已成功安装到主屏幕 / 桌面！');
+    });
+
+    if ((location.protocol === 'https:' || location.protocol === 'http:') && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          showToast('应用已更新到最新版本');
+        });
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    }
+  }
+
+  /* ==========================================================================
+     14. Event Binding, Keyboard Shortcuts & Init
+     ========================================================================== */
+  function bindEvents() {
+    document.querySelectorAll('.nav-btn, .sb-nav-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove('open');
+    });
+
+    // Desktop Sidebar Quick Actions
+    document.getElementById('sbAddProfile').onclick = () => openProfileModal(null);
+    document.getElementById('sbAddDoll').onclick = () => openDollModal(null);
+    document.getElementById('sbAddPart').onclick = () => openPartModal(null, '', 'part');
+    document.getElementById('sbAddOutfit').onclick = () => openPartModal(null, '', 'outfit');
+    document.getElementById('sbAddAcc').onclick = () => openPartModal(null, '', 'accessory');
+    document.getElementById('sbAddSch').onclick = () => openScheduleModal(null, '', state.selectedDate);
+    document.getElementById('sbSmartSyncBtn').onclick = runSmartSync;
+    document.getElementById('reminderSyncBtn').onclick = runSmartSync;
+
+    // Quick add strip inside Dolls tab
+    document.querySelectorAll('[data-quick-item]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.quickItem;
+        if (k === 'doll') openDollModal(null);
+        else openPartModal(null, '', k);
+      };
+    });
+
+    // GitHub Sync Controls
+    document.getElementById('ghToggleTokenBtn').onclick = () => {
+      const inp = document.getElementById('ghToken');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    };
+    document.getElementById('ghSaveCfgBtn').onclick = saveSyncConfigFromUI;
+    document.getElementById('ghReminderToggle').onchange = saveSyncConfigFromUI;
+    document.getElementById('ghCopyCfgBtn').onclick = () => {
+      saveSyncConfigFromUI();
+      if (!isGhConfigured()) { showToast('请先填写用户名、仓库名和 Token'); return; }
+      copyToClipboard(utf8ToBase64(JSON.stringify(state.ghCfg)), '已复制配置口令，可在另一台设备粘贴导入');
+    };
+    document.getElementById('ghImportCfgBtn').onclick = () => {
+      document.getElementById('importCfgInput').value = '';
+      document.getElementById('importCfgModal').classList.add('open');
+    };
+    document.getElementById('confirmImportCfgBtn').onclick = () => {
+      try {
+        const parsed = JSON.parse(base64ToUtf8(document.getElementById('importCfgInput').value.trim()));
+        if (!parsed.owner || !parsed.repo || !parsed.token) throw new Error('incomplete');
+        state.ghCfg = { ...state.ghCfg, ...parsed };
+        localStorage.setItem(LS_GH_CFG, JSON.stringify(state.ghCfg));
+        loadSyncConfig();
+        document.getElementById('importCfgModal').classList.remove('open');
+        showToast('配置口令导入成功！可以点击「智能双向同步」拉取数据');
+      } catch (e) {
+        showToast('配置口令格式无效，请检查是否复制完整');
+      }
+    };
+    document.getElementById('ghHistoryBtn').onclick = openHistorySnapshotsModal;
+    document.getElementById('ghSmartSyncBtn').onclick = runSmartSync;
+    document.getElementById('ghPullOnlyBtn').onclick = runPullOnly;
+    document.getElementById('ghPushOnlyBtn').onclick = runPushOnly;
+
+    // Profile filters & Modal
+    document.getElementById('profileSearch').oninput = (e) => { state.profileSearch = e.target.value; renderProfiles(); };
+    document.querySelectorAll('#profileCatPills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.profileCat = btn.dataset.cat;
+        document.querySelectorAll('#profileCatPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderProfiles();
+      };
+    });
+    document.querySelectorAll('#pfCatSeg .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.pfCat = btn.dataset.cat;
+        document.querySelectorAll('#pfCatSeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      };
+    });
+    document.getElementById('pfLinkRaw').oninput = updateLinkDetectedHint;
+    document.getElementById('pfImgInput').onchange = (e) => {
+      openImgEditorFromFiles(e.target.files, (uploaded) => {
+        state.pfImages.push(...uploaded);
+        renderImageGrid('pfImgGrid', 'pfImgInput', state.pfImages, { enableOcr: true });
+      });
+      e.target.value = '';
+    };
+    document.getElementById('saveProfileBtn').onclick = saveProfile;
+
+    // Doll & Category Manager
+    document.querySelectorAll('#dollSubPills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.dollSub = btn.dataset.sub;
+        document.querySelectorAll('#dollSubPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderDolls();
+      };
+    });
+    document.getElementById('openPartCatsBtn').onclick = () => {
+      state.catMgrKind = state.dollSub === '娃衣' ? 'outfit' : (state.dollSub === '配件' ? 'accessory' : 'part');
+      renderPartCatsModal();
+      document.getElementById('partCatsModal').classList.add('open');
+    };
+    document.getElementById('quickAddPartTypeBtn').onclick = () => {
+      state.catMgrKind = state.ptKind;
+      renderPartCatsModal();
+      document.getElementById('partCatsModal').classList.add('open');
+    };
+    document.querySelectorAll('#catMgrKindSeg .seg-btn').forEach(btn => {
+      btn.onclick = () => { state.catMgrKind = btn.dataset.kind; renderPartCatsModal(); };
+    });
+    document.getElementById('addPartCatBtn').onclick = async () => {
+      const inp = document.getElementById('newPartCatInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const cats = getCategoryArrayByKind(state.catMgrKind);
+      if (!cats.includes(val)) { cats.push(val); await saveMeta(); markUnsynced(); }
+      inp.value = '';
+      renderPartCatsModal();
+      if (document.getElementById('partModal').classList.contains('open') && state.ptKind === state.catMgrKind) {
+        populatePartSelects(state.ptKind, val, document.getElementById('ptDollId').value);
+      }
+      showToast('已添加分类');
+    };
+
+    // Doll Modal
+    document.getElementById('dlByParts').onchange = (e) => { document.getElementById('dlPaySection').style.display = e.target.checked ? 'none' : 'flex'; };
+    document.querySelectorAll('#dlPaySeg .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.dlPayMode = btn.dataset.mode;
+        document.querySelectorAll('#dlPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPaymentFields('dl', state.dlPayMode, {});
+      };
+    });
+    document.getElementById('dlImgInput').onchange = (e) => {
+      openImgEditorFromFiles(e.target.files, (uploaded) => {
+        state.dlImages.push(...uploaded);
+        renderImageGrid('dlImgGrid', 'dlImgInput', state.dlImages);
+      });
+      e.target.value = '';
+    };
+    document.getElementById('saveDollBtn').onclick = saveDoll;
+
+    // Part / Outfit / Accessory Modal
+    document.querySelectorAll('#ptKindSeg .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.ptKind = btn.dataset.kind;
+        document.querySelectorAll('#ptKindSeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const km = getItemKindMeta(state.ptKind);
+        document.getElementById('partModalTitle').textContent = state.editingPartId ? `编辑${km.label}` : `新增${km.label}`;
+        const cats = getCategoryArrayByKind(state.ptKind);
+        populatePartSelects(state.ptKind, cats[0], document.getElementById('ptDollId').value);
+      };
+    });
+    document.querySelectorAll('#ptPaySeg .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.ptPayMode = btn.dataset.mode;
+        document.querySelectorAll('#ptPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPaymentFields('pt', state.ptPayMode, {});
+      };
+    });
+    document.getElementById('ptImgInput').onchange = (e) => {
+      openImgEditorFromFiles(e.target.files, (uploaded) => {
+        state.ptImages.push(...uploaded);
+        renderImageGrid('ptImgGrid', 'ptImgInput', state.ptImages);
+      });
+      e.target.value = '';
+    };
+    document.getElementById('savePartBtn').onclick = savePart;
+
+    // Calendar Controls
+    document.getElementById('calPrevBtn').onclick = () => { if (state.calMonth === 0) { state.calYear--; state.calMonth = 11; } else state.calMonth--; renderCalendar(); };
+    document.getElementById('calNextBtn').onclick = () => { if (state.calMonth === 11) { state.calYear++; state.calMonth = 0; } else state.calMonth++; renderCalendar(); };
+    document.getElementById('calTodayBtn').onclick = () => {
+      const now = new Date(); state.calYear = now.getFullYear(); state.calMonth = now.getMonth();
+      state.selectedDate = todayStr(); state.calScope = 'day'; renderCalendar();
+    };
+    document.getElementById('calScopeDayBtn').onclick = () => { state.calScope = 'day'; renderCalendar(); };
+    document.getElementById('calScopeMonthBtn').onclick = () => { state.calScope = 'month'; renderCalendar(); };
+    document.getElementById('saveScheduleBtn').onclick = saveSchedule;
+
+    // Ledger & Local JSON Controls
+    document.querySelectorAll('#ledgerPeriodPills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.ledgerPeriod = btn.dataset.period;
+        document.querySelectorAll('#ledgerPeriodPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderLedger();
+      };
+    });
+    document.getElementById('exportJsonBtn').onclick = exportBackupJson;
+    document.getElementById('dlManifestBtn').onclick = downloadManifestJson;
+    document.getElementById('dlSwBtn').onclick = downloadSwJs;
+    ['sbInstallPwaBtn', 'mobileInstallPwaBtn', 'ledgerInstallPwaBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = triggerPwaInstall;
+    });
+    document.getElementById('importJsonInput').onchange = (e) => { handleJsonFileSelect(e.target.files[0]); e.target.value = ''; };
+    document.getElementById('jsonModeMergeBtn').onclick = async () => {
+      if (!state.pendingJsonImport) return;
+      const merged = smartMergePayloads(buildExportPayload(), state.pendingJsonImport);
+      await applyPayloadToLocalDB(merged);
+      state.pendingJsonImport = null;
+      document.getElementById('jsonImportModeModal').classList.remove('open');
+      markUnsynced();
+      showToast('已完成智能合并恢复');
+    };
+    document.getElementById('jsonModeReplaceBtn').onclick = async () => {
+      if (!state.pendingJsonImport) return;
+      await applyPayloadToLocalDB(state.pendingJsonImport);
+      state.pendingJsonImport = null;
+      document.getElementById('jsonImportModeModal').classList.remove('open');
+      markUnsynced();
+      showToast('已完全覆盖恢复本机数据');
+    };
+    document.getElementById('clearAllDataBtn').onclick = () => {
+      showConfirm('清空本机数据', '此操作将清空当前设备的所有档案、娃口、排期和图片（不会删除云端历史），确定继续吗？', async () => {
+        for (const s of ['profiles', 'dolls', 'dollParts', 'schedules', 'meta']) await dbClear(s);
+        await loadAllData(); renderAll(); showToast('已清空本机数据');
+      });
+    };
+
+    // Interactive Crop + Flip + Rotate Editor
+    setupCropPointerEvents();
+    document.querySelectorAll('#cropRatioStrip .ratio-btn').forEach(btn => {
+      btn.onclick = () => { const cur = state.imgEditorQueue[state.imgEditorIdx]; if (cur) { applyRatioPreset(cur, btn.dataset.ratio); renderImgEditor(); } };
+    });
+    document.getElementById('imgFlipHBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.flipH = !cur.flipH; cur.crop.x = clamp(1 - cur.crop.x - cur.crop.w, 0, 1 - cur.crop.w); renderImgEditor();
+    };
+    document.getElementById('imgFlipVBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.flipV = !cur.flipV; cur.crop.y = clamp(1 - cur.crop.y - cur.crop.h, 0, 1 - cur.crop.h); renderImgEditor();
+    };
+    document.getElementById('imgRotateBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.rotate = (cur.rotate + 90) % 360; cur.crop = { x: 0, y: 0, w: 1, h: 1 }; cur.ratioMode = 'full'; renderImgEditor();
+    };
+    document.getElementById('imgResetBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.flipH = false; cur.flipV = false; cur.rotate = 0; cur.crop = { x: 0, y: 0, w: 1, h: 1 }; cur.ratioMode = 'free'; renderImgEditor();
+    };
+    document.getElementById('imgRemoveCurBtn').onclick = () => { state.imgEditorQueue.splice(state.imgEditorIdx, 1); renderImgEditor(); };
+    const closeImgEditor = () => { document.getElementById('imgEditorModal').classList.remove('open'); state.imgEditorQueue = []; state.imgEditorOnDone = null; };
+    document.getElementById('imgEditorCloseBtn').onclick = closeImgEditor;
+    document.getElementById('imgEditorCancelBtn').onclick = closeImgEditor;
+    document.getElementById('imgEditorConfirmBtn').onclick = confirmImgEditorUpload;
+    window.addEventListener('resize', () => { if (document.getElementById('imgEditorModal').classList.contains('open')) renderImgEditor(); });
+
+    // OCR Modal Controls
+    document.getElementById('ocrCopyBtn').onclick = () => copyToClipboard(document.getElementById('ocrResultText').value);
+    document.getElementById('ocrAppendNotesBtn').onclick = async () => {
+      const text = document.getElementById('ocrResultText').value.trim();
+      if (!text) return;
+      if (state.ocrProfileId === '__PROFILE_MODAL__') {
+        const ta = document.getElementById('pfNotes');
+        ta.value = ta.value ? `${ta.value}\n${text}` : text;
+        document.getElementById('ocrModal').classList.remove('open');
+        showToast('已追加到当前编辑的档案备注');
+        return;
+      }
+      const pf = state.profiles.find(x => x.id === state.ocrProfileId);
+      if (pf) {
+        pf.notes = pf.notes ? `${pf.notes}\n${text}` : text;
+        pf.updatedAt = Date.now();
+        await dbPut('profiles', pf);
+        await loadAllData(); markUnsynced(); renderAll();
+        document.getElementById('ocrModal').classList.remove('open');
+        showToast('已追加到该档案备注');
+      }
+    };
+
+    // Lightbox Controls
+    document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lbPrev').onclick = () => openLightbox(state.lbImages, (state.lbIndex - 1 + state.lbImages.length) % state.lbImages.length, state.lbProfileId);
+    document.getElementById('lbNext').onclick = () => openLightbox(state.lbImages, (state.lbIndex + 1) % state.lbImages.length, state.lbProfileId);
+    document.getElementById('lbOcrBtn').onclick = () => runOcrOnImage(state.lbImages[state.lbIndex], state.lbProfileId);
+    bindLongPress(document.getElementById('lbImg'), () => runOcrOnImage(state.lbImages[state.lbIndex], state.lbProfileId));
+
+    // Desktop Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (lb.classList.contains('open')) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        else if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+        else if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+        return;
+      }
+      if (e.key === 'Escape') {
+        const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+        if (openModals.length) openModals[openModals.length - 1].classList.remove('open');
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    try {
+      state.db = await openDB();
+      loadSyncConfig();
+      await loadAllData();
+      bindEvents();
+      renderAll();
+      registerPwaLifecycle();
+    } catch (e) {
+      showToast('本地存储初始化失败，请使用标准浏览器打开');
+    }
+  });
+})();
+</script>
+</body>
+</html>
