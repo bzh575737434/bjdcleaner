@@ -14,54 +14,51 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23C57B84'/%3E%3Ccircle cx='64' cy='54' r='26' fill='%23FAF7F4'/%3E%3Ccircle cx='55' cy='52' r='4' fill='%233A2E2A'/%3E%3Ccircle cx='73' cy='52' r='4' fill='%233A2E2A'/%3E%3Cpath d='M57 63 Q64 69 71 63' stroke='%23C57B84' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M36 98 Q64 82 92 98' stroke='%23FAF7F4' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #FAF7F4;
+      --bg: #FAF7F5;
       --bg-card: #FFFFFF;
-      --bg-soft: #F4ECE7;
-      --bg-input: #FAF6F3;
-      --ink: #3A2E2A;
-      --ink-sub: #7A6962;
-      --ink-muted: #A6958D;
-      --border: #EBDDD5;
-      --border-strong: #DECAC0;
-      --rose: #C57B84;
-      --rose-dark: #9E525C;
-      --rose-soft: #F9EBED;
-      --sage: #6E8B74;
-      --sage-soft: #EBF4EE;
-      --amber: #C98A4B;
-      --amber-soft: #FDF3E7;
-      --lavender: #8A76A8;
-      --lavender-soft: #F2EEF8;
-      --sky: #5D89A8;
-      --sky-soft: #EAF2F8;
-      --danger: #C95656;
-      --danger-soft: #FCECEC;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --bg-soft: #F4EFEF;
+      --bg-input: #F7F3F2;
+      --ink: #3D2E32;
+      --ink-sub: #6E5D61;
+      --ink-muted: #8C7A7E;
+      --border: rgba(160, 125, 132, 0.16);
+      --border-strong: rgba(160, 125, 132, 0.28);
+      --rose: #A95A6B;
+      --rose-dark: #8F4555;
+      --rose-soft: #F6E6E9;
+      --sage: #5E8068;
+      --sage-soft: #EAF3EC;
+      --amber: #B87B3E;
+      --amber-soft: #FBF1E4;
+      --lavender: #7D6B99;
+      --lavender-soft: #F1EDF7;
+      --sky: #4F7D99;
+      --sky-soft: #EAF2F7;
+      --danger: #C24B5A;
+      --danger-soft: #FCEBEC;
       --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
       --radius-pill: 999px;
-      --shadow-sm: 0 2px 10px rgba(58, 46, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(58, 46, 42, 0.09);
+      --shadow-sm: 0 2px 10px rgba(74, 52, 58, 0.05);
+      --shadow-md: 0 8px 28px rgba(74, 52, 58, 0.12);
+      --sidebar-w: 230px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --sidebar-w: 230px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
-      font-size: 14px; line-height: 1.5;
-      min-height: 100vh; overflow-x: hidden;
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      font-size: 14px; line-height: 1.5; min-height: 100%; overflow-x: hidden;
     }
-    button, input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { border: none; background: none; cursor: pointer; padding: 0; }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
 
     /* ==================== APP SHELL ==================== */
-    .app-shell { display: flex; min-height: 100vh; }
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
     .sidebar { display: none; }
     .main-wrap {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
@@ -69,138 +66,207 @@
     }
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(250, 247, 244, 0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 16px 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: rgba(250, 247, 245, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--rose), #D99BA3);
-      color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 18px; flex-shrink: 0; box-shadow: 0 3px 8px rgba(197, 123, 132, 0.28);
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
     }
-    .brand-title { font-weight: 800; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 11px; color: var(--ink-sub); }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--ink-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .install-btn {
+      display: none; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      background: var(--rose-soft); color: var(--rose-dark); font-size: 12px; font-weight: 700;
+    }
+    .install-btn.show { display: inline-flex; }
     .sync-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: var(--radius-pill);
-      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      background: var(--bg-card); border: 1px solid var(--border-strong);
       font-size: 12px; font-weight: 600; color: var(--ink-sub);
     }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
     .sync-dot.ok { background: var(--sage); }
     .sync-dot.dirty { background: var(--amber); }
     .sync-dot.syncing { background: var(--sky); animation: pulse 1s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    .install-btn {
-      display: none; align-items: center; gap: 4px;
-      padding: 6px 11px; border-radius: var(--radius-pill);
-      background: var(--rose-soft); color: var(--rose-dark);
-      font-size: 12px; font-weight: 700; border: 1px solid #ECC9CE;
-    }
-    .install-btn.show { display: inline-flex; }
-
-    .content-area { width: 100%; max-width: 1260px; margin: 0 auto; padding: 14px 14px 24px; }
+    .content-area { padding: 12px 14px 20px; width: 100%; max-width: 1280px; margin: 0 auto; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* ==================== MOBILE BOTTOM NAV ==================== */
+    /* Mobile Bottom Nav */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
     }
     .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; padding: 6px 4px; border-radius: var(--radius-md);
-      color: var(--ink-muted); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 5px 4px; border-radius: 10px; color: var(--ink-muted); font-size: 11px; font-weight: 700;
     }
-    .nav-btn .nav-ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn .nav-ico { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; }
     .nav-btn.active { color: var(--rose-dark); background: var(--rose-soft); }
+    .ico-svg { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-svg { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ==================== COMMON UI ==================== */
-    .hint-banner {
-      display: flex; align-items: center; gap: 8px;
-      padding: 9px 12px; margin-bottom: 12px;
-      border-radius: var(--radius-md); background: var(--rose-soft);
-      color: var(--rose-dark); font-size: 12px; font-weight: 600;
-      border: 1px solid #F0D4D8;
+    .toolbar-row { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .action-bar-row {
+      display: flex; align-items: center; gap: 6px; width: 100%;
     }
-    .toolbar-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .toolbar-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-box {
-      flex: 1; min-width: 160px; display: flex; align-items: center; gap: 6px;
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-pill); padding: 7px 12px;
+      border-radius: 10px; padding: 0 10px; height: 34px;
     }
-    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 13px; }
-    .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .filter-pills::-webkit-scrollbar { display: none; }
-    .pill-btn {
-      flex-shrink: 0; padding: 6px 13px; border-radius: var(--radius-pill);
-      background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--ink-sub); font-size: 12px; font-weight: 600;
-    }
-    .pill-btn.active { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 12.5px; color: var(--ink); }
+    .search-box input::placeholder { color: var(--ink-muted); }
 
-    /* 二级小项目筛选栏与分组视图 */
-    .sub-filter-area {
+    /* 全宽无遮挡横向分类标签栏 (档案库 & 娃口管理通用) */
+    .seg-tabs-strip {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      background: var(--bg-soft); border-radius: 12px; padding: 4px; width: 100%;
+    }
+    .seg-tabs-strip::-webkit-scrollbar { display: none; }
+    .seg-tab-btn {
+      flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 30px; padding: 0 11px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; color: var(--ink-sub);
+      transition: all 0.16s ease; white-space: nowrap;
+    }
+    .seg-tab-btn.active {
+      background: var(--bg-card); color: var(--rose-dark); font-weight: 700;
+      box-shadow: 0 1px 4px rgba(74, 52, 58, 0.08);
+    }
+    .seg-tab-cnt { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+    .seg-tab-btn.active .seg-tab-cnt { color: var(--rose); }
+
+    /* 紧凑操作按钮 */
+    .btn-slim-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 34px; padding: 0 12px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(169, 90, 107, 0.22);
+    }
+    .btn-slim-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 34px; padding: 0 10px; border-radius: 10px;
+      background: var(--rose-soft); color: var(--rose-dark);
+      font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-slim-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 8px;
-      box-shadow: var(--shadow-sm);
+      color: var(--ink-sub); flex-shrink: 0;
     }
-    .sub-filter-row {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    .btn-slim-icon:hover { background: var(--bg-soft); color: var(--ink); }
+
+    /* 极简筛选控制行 + 单行滑动小项目胶囊 (无厚重外框) */
+    .sub-filter-area { display: flex; flex-direction: column; gap: 8px; }
+    .ctrl-bar-row { display: flex; align-items: center; gap: 6px; width: 100%; }
+    .ctrl-selects { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .mini-select {
+      appearance: none; -webkit-appearance: none;
+      flex: 1; min-width: 0; height: 32px; padding: 0 24px 0 10px; border-radius: 8px;
+      border: 1px solid transparent; background-color: var(--bg-soft);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238C7A7E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 8px center;
+      font-size: 12.5px; font-weight: 600; color: var(--ink-sub); outline: none;
+      text-overflow: ellipsis;
     }
-    .sub-pill-btn {
+    .mini-select.is-active {
+      border-color: rgba(169, 90, 107, 0.35); color: var(--rose-dark); background-color: var(--rose-soft);
+    }
+    .view-switch {
+      display: inline-flex; align-items: center; height: 32px; padding: 3px;
+      background: var(--bg-soft); border-radius: 8px; flex-shrink: 0;
+    }
+    .view-switch-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      height: 26px; padding: 0 8px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; color: var(--ink-sub);
+    }
+    .view-switch-btn.active {
+      background: var(--bg-card); color: var(--rose-dark); font-weight: 700;
+      box-shadow: 0 1px 3px rgba(74, 52, 58, 0.08);
+    }
+
+    /* 单行横向滑动小项目胶囊 + 右侧固定展开按钮 */
+    .sub-chip-bar-wrap { display: flex; align-items: center; gap: 6px; width: 100%; }
+    .sub-chip-scroll {
+      display: flex; align-items: center; flex-wrap: nowrap;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      gap: 6px; padding: 1px 0; flex: 1; min-width: 0; scrollbar-width: none;
+    }
+    .sub-chip-scroll::-webkit-scrollbar { display: none; }
+    .sub-chip {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 10px; border-radius: var(--radius-pill);
-      background: var(--bg-input); border: 1px solid var(--border);
+      height: 28px; padding: 0 10px; border-radius: 8px;
+      background: var(--bg-input); border: 1px solid transparent;
       color: var(--ink-sub); font-size: 12px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0; max-width: 130px;
       transition: all 0.15s;
     }
-    .sub-pill-btn.active {
-      background: var(--rose-soft); border-color: var(--rose); color: var(--rose-dark); font-weight: 700;
+    .sub-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sub-chip-cnt { font-size: 11px; color: var(--ink-muted); flex-shrink: 0; }
+    .sub-chip.active {
+      background: var(--rose-soft); border-color: rgba(169, 90, 107, 0.3); color: var(--rose-dark); font-weight: 700;
     }
-    .sub-pill-cnt {
-      font-size: 10px; padding: 0 5px; border-radius: var(--radius-pill);
-      background: rgba(58, 46, 42, 0.08); color: inherit;
+    .sub-chip.active .sub-chip-cnt { color: var(--rose-dark); }
+    .sub-expand-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      height: 28px; padding: 0 9px; border-radius: 8px;
+      background: var(--bg-soft); color: var(--ink-sub);
+      font-size: 12px; font-weight: 600; flex-shrink: 0; white-space: nowrap;
     }
-    .sub-pill-btn.active .sub-pill-cnt { background: var(--rose); color: #fff; }
-    .mini-select {
-      padding: 5px 9px; border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong); background: var(--bg-input);
-      font-size: 12px; font-weight: 600; color: var(--ink); outline: none;
+    .sub-expand-btn:hover { background: var(--border-strong); color: var(--ink); }
+
+    /* 小项目全览 Bottom Sheet */
+    .sheet-cat-group { display: flex; flex-direction: column; gap: 8px; }
+    .sheet-cat-title { font-size: 12px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.3px; }
+    .sheet-chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sheet-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 8px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
     }
-    .cards-grid.grouped-mode {
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .doll-group-section {
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .sheet-chip.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-dark); }
+    .sheet-chip-cnt { font-size: 11px; color: var(--ink-muted); }
+
+    .cards-grid.grouped-mode { display: flex; flex-direction: column; gap: 16px; }
+    .doll-group-section { display: flex; flex-direction: column; gap: 10px; }
     .doll-group-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       padding: 9px 13px; border-radius: var(--radius-md);
       background: var(--bg-card); border: 1px solid var(--border);
       box-shadow: var(--shadow-sm); cursor: pointer;
     }
-    .doll-group-title {
-      display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--ink);
-    }
+    .doll-group-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--ink); }
     .doll-group-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .drawer-mini-tabs {
-      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    .sub-pill-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 3px 8px; border-radius: 7px; background: var(--bg-input);
+      font-size: 11.5px; font-weight: 600; color: var(--ink-sub);
     }
+    .sub-pill-cnt { font-size: 10.5px; color: var(--ink-muted); }
+    .drawer-mini-tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .drawer-mini-tabs::-webkit-scrollbar { display: none; }
     .drawer-tab-btn {
-      flex-shrink: 0; padding: 3px 9px; border-radius: var(--radius-pill);
+      flex-shrink: 0; padding: 3px 9px; border-radius: 7px;
       background: var(--bg-card); border: 1px solid var(--border);
       font-size: 11px; font-weight: 600; color: var(--ink-sub);
     }
@@ -520,6 +586,26 @@
     .img-queue-item.active { border-color: var(--rose); }
     .img-queue-item img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* 画质切换与长图提示 */
+    .quality-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--bg-input); border: 1px solid var(--border);
+    }
+    .quality-seg { display: inline-flex; background: var(--bg-soft); padding: 3px; border-radius: 8px; gap: 3px; }
+    .quality-btn {
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--ink-sub);
+      transition: all 0.15s;
+    }
+    .quality-btn.active { background: var(--bg-card); color: var(--rose-dark); box-shadow: 0 1px 4px rgba(74, 52, 58, 0.1); }
+    .long-img-tip {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      background: var(--sage-soft); border: 1px solid #CFE2D4;
+      font-size: 12px; font-weight: 600; color: var(--sage);
+    }
+    .long-img-tip.show { display: flex; }
+
     /* ==================== OCR & LIGHTBOX & TOAST ==================== */
     .ocr-progress-wrap {
       display: flex; flex-direction: column; gap: 10px; padding: 18px 12px;
@@ -533,22 +619,44 @@
     }
     .lightbox {
       position: fixed; inset: 0; z-index: 150; background: rgba(20, 16, 15, 0.94);
-      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 0;
     }
     .lightbox.open { display: flex; }
     .lb-top {
-      position: absolute; top: calc(14px + var(--safe-top)); left: 16px; right: 16px;
+      position: absolute; top: calc(12px + var(--safe-top)); left: 16px; right: 16px; z-index: 5;
       display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 700;
+      pointer-events: none;
     }
+    .lb-top > * { pointer-events: auto; }
     .lb-close {
       width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 20px;
+      background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 20px;
       display: flex; align-items: center; justify-content: center;
     }
-    .lb-img { max-width: 94vw; max-height: 74vh; border-radius: 10px; object-fit: contain; }
-    .lb-controls { position: absolute; bottom: calc(20px + var(--safe-bottom)); display: flex; gap: 10px; }
-    .lb-btn { padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 13px; font-weight: 700; }
+    .lb-stage {
+      width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch;
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(56px + var(--safe-top)) 12px calc(108px + var(--safe-bottom));
+    }
+    .lb-stage.long-mode {
+      display: block; text-align: center;
+      padding: calc(56px + var(--safe-top)) 0 calc(108px + var(--safe-bottom));
+    }
+    .lb-img {
+      max-width: 94vw; max-height: 74vh; border-radius: 10px; object-fit: contain;
+      transition: width 0.15s ease; transform-origin: center center;
+    }
+    .lb-stage.long-mode .lb-img {
+      max-width: none; max-height: none; width: 100%; height: auto; border-radius: 0; display: block; margin: 0 auto;
+    }
+    .lb-controls-wrap {
+      position: absolute; bottom: calc(14px + var(--safe-bottom)); left: 12px; right: 12px; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .lb-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+    .lb-btn { padding: 7px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); color: #fff; font-size: 12.5px; font-weight: 700; }
     .lb-btn.primary { background: var(--rose); }
+    .lb-btn.active { background: var(--sage); }
 
     .empty-state {
       text-align: center; padding: 34px 20px; color: var(--ink-muted); font-size: 13px;
@@ -603,7 +711,7 @@
     }
   </style>
 </head>
-<body>
+<body class="notranslate">
 <div class="app-shell">
   <!-- ==================== DESKTOP SIDEBAR ==================== -->
   <aside class="sidebar">
@@ -615,10 +723,18 @@
       </div>
     </div>
     <nav class="sidebar-nav">
-      <button class="side-btn active" data-tab="profiles" type="button"><span>📒</span> 档案库</button>
-      <button class="side-btn" data-tab="dolls" type="button"><span>🧸</span> 娃口管理</button>
-      <button class="side-btn" data-tab="calendar" type="button"><span>📅</span> 排期日历</button>
-      <button class="side-btn" data-tab="ledger" type="button"><span>💰</span> 账本与同步</button>
+      <button class="side-btn active" data-tab="profiles" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> 档案库
+      </button>
+      <button class="side-btn" data-tab="dolls" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg> 娃口管理
+      </button>
+      <button class="side-btn" data-tab="calendar" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 排期日历
+      </button>
+      <button class="side-btn" data-tab="ledger" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> 账本与同步
+      </button>
     </nav>
     <div class="sidebar-sync-box">
       <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">
@@ -650,24 +766,23 @@
     <main class="content-area">
       <!-- ==================== TAB 1: 档案库 ==================== -->
       <section id="tab-profiles" class="tab-view active">
-        <div class="hint-banner">
-          <span>✨ 支持多直达链接、精确到分钟的开妆/开毛/开卖时间（自动同步日历）、大项收纳小项，以及长按图片 OCR 识字</span>
-        </div>
         <div class="toolbar-row">
-          <div class="toolbar-top">
+          <div class="action-bar-row">
             <div class="search-box">
-              <span>🔎</span>
-              <input id="pfSearch" type="text" placeholder="搜索妆师/毛娘/店铺/小项名称或备注..." />
+              <svg class="ico-svg" style="color:var(--ink-muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="pfSearch" type="text" placeholder="搜索妆师/毛娘/店铺/小项或备注..." />
             </div>
-            <button id="addProfileBtn" class="btn-primary" type="button">+ 新增档案</button>
+            <button id="addProfileBtn" class="btn-slim-primary" type="button">
+              <svg class="ico-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 新增档案
+            </button>
           </div>
-          <div class="filter-pills" id="pfFilterPills">
-            <button class="pill-btn active" data-cat="all" type="button">全部</button>
-            <button class="pill-btn" data-cat="makeup" type="button">🎨 妆师</button>
-            <button class="pill-btn" data-cat="wig" type="button">💇‍♀️ 毛娘</button>
-            <button class="pill-btn" data-cat="shop" type="button">🛍️ 店铺</button>
-            <button class="pill-btn" data-cat="clothes" type="button">👗 娃衣</button>
-            <button class="pill-btn" data-cat="accessory" type="button">✨ 配件</button>
+          <div class="seg-tabs-strip" id="pfFilterPills">
+            <button class="seg-tab-btn active" data-cat="all" type="button">全部</button>
+            <button class="seg-tab-btn" data-cat="makeup" type="button">妆师</button>
+            <button class="seg-tab-btn" data-cat="wig" type="button">毛娘</button>
+            <button class="seg-tab-btn" data-cat="shop" type="button">店铺</button>
+            <button class="seg-tab-btn" data-cat="clothes" type="button">娃衣</button>
+            <button class="seg-tab-btn" data-cat="accessory" type="button">配件</button>
           </div>
         </div>
         <div id="profilesList" class="cards-grid"></div>
@@ -675,24 +790,32 @@
 
       <!-- ==================== TAB 2: 娃口管理 ==================== -->
       <section id="tab-dolls" class="tab-view">
-        <div class="hint-banner">
-          <span>🔍 可点击上方大类与下方小项目精准筛选查看；整娃、部位、娃衣、配件图片均支持长按封面/大图或裁剪时 OCR 识字</span>
-        </div>
         <div class="toolbar-row">
-          <div class="toolbar-top">
-            <div class="filter-pills" id="dollFilterPills" style="flex:1;">
-              <button class="pill-btn active" data-view="all" type="button">全部</button>
-              <button class="pill-btn" data-view="doll" type="button">🧸 整娃</button>
-              <button class="pill-btn" data-view="part" type="button">🧩 各部位</button>
-              <button class="pill-btn" data-view="clothes" type="button">👗 娃衣</button>
-              <button class="pill-btn" data-view="accessory" type="button">✨ 配件</button>
+          <!-- Row 1: 顶部操作栏 (搜索 + 紧凑按钮，永不遮挡下方分类) -->
+          <div class="action-bar-row">
+            <div class="search-box">
+              <svg class="ico-svg" style="color:var(--ink-muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="dollSearch" type="text" placeholder="搜索娃口/部位..." />
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="manageCatsBtn" class="btn-secondary" type="button">⚙️ 管理小项目</button>
-              <button id="addPartBtn" class="btn-secondary" type="button">+ 部位/衣配</button>
-              <button id="addDollBtn" class="btn-primary" type="button">+ 新增整娃</button>
-            </div>
+            <button id="addDollBtn" class="btn-slim-primary" type="button">
+              <svg class="ico-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 整娃
+            </button>
+            <button id="addPartBtn" class="btn-slim-soft" type="button">
+              <svg class="ico-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 部位/衣配
+            </button>
+            <button id="manageCatsBtn" class="btn-slim-icon" title="管理小项目分类" type="button">
+              <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
           </div>
+          <!-- Row 2: 独立全宽横向分类标签栏 -->
+          <div class="seg-tabs-strip" id="dollFilterPills">
+            <button class="seg-tab-btn active" data-view="all" type="button">全部</button>
+            <button class="seg-tab-btn" data-view="doll" type="button">整娃</button>
+            <button class="seg-tab-btn" data-view="part" type="button">部位</button>
+            <button class="seg-tab-btn" data-view="clothes" type="button">娃衣</button>
+            <button class="seg-tab-btn" data-view="accessory" type="button">配件</button>
+          </div>
+          <!-- Row 3: 极简筛选控制行 + 单行横向滑动小项目胶囊 -->
           <div id="dollSubFilterArea" class="sub-filter-area"></div>
         </div>
         <div id="dollsList" class="cards-grid"></div>
@@ -765,14 +888,17 @@
               <div style="font-size:12px;color:var(--ink-sub);">
                 已全面兼容新旧版本备份格式（修复 tombstones 格式差异），支持多设备时间戳+墓碑无损合并，Token 仅存本机绝不上传。
               </div>
+              <div id="backupSizeHint" style="font-size:12px;padding:7px 10px;border-radius:var(--radius-sm);background:var(--bg-input);color:var(--ink-sub);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span>🖼️ 本地图片统计中...</span>
+              </div>
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label">GitHub 用户名</label>
-                  <input id="ghOwner" class="form-input" placeholder="如 bzh575737434" />
+                  <input id="ghOwner" class="form-input" placeholder="如：your-username" />
                 </div>
                 <div class="form-group">
                   <label class="form-label">私有仓库名</label>
-                  <input id="ghRepo" class="form-input" placeholder="如 BJD-cleaner" />
+                  <input id="ghRepo" class="form-input" placeholder="如：BJD-cleaner" />
                 </div>
               </div>
               <div class="form-row">
@@ -823,10 +949,22 @@
 
   <!-- ==================== MOBILE BOTTOM NAV ==================== -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="profiles" type="button"><span class="nav-ico">📒</span><span>档案库</span></button>
-    <button class="nav-btn" data-tab="dolls" type="button"><span class="nav-ico">🧸</span><span>娃口</span></button>
-    <button class="nav-btn" data-tab="calendar" type="button"><span class="nav-ico">📅</span><span>日历</span></button>
-    <button class="nav-btn" data-tab="ledger" type="button"><span class="nav-ico">💰</span><span>账本同步</span></button>
+    <button class="nav-btn active" data-tab="profiles" type="button">
+      <span class="nav-ico"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+      <span>档案库</span>
+    </button>
+    <button class="nav-btn" data-tab="dolls" type="button">
+      <span class="nav-ico"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span>
+      <span>娃口</span>
+    </button>
+    <button class="nav-btn" data-tab="calendar" type="button">
+      <span class="nav-ico"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>日历</span>
+    </button>
+    <button class="nav-btn" data-tab="ledger" type="button">
+      <span class="nav-ico"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+      <span>账本同步</span>
+    </button>
   </nav>
 </div>
 
@@ -1095,13 +1233,27 @@
       </div>
       <div class="form-group">
         <label class="form-label">备注</label>
-        <textarea id="ptNotes" class="form-textarea" placeholder="记录工期、尺码表、订单号等..."></textarea>
+        <textarea id="ptNotes" class="form-textarea" placeholder="记录材质、色差、发货时间等..."></textarea>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn-block secondary" data-close="partModal" type="button">取消</button>
       <button id="savePartBtn" class="btn-block primary" type="button">保存物品</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SUB-CATEGORIES SHEET ==================== -->
+<div id="subCatSheetModal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">全部小项目</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="sheetOpenMgrBtn" class="btn-ghost-sm primary" type="button">管理小项</button>
+        <button class="modal-close" data-close="subCatSheetModal" type="button">×</button>
+      </div>
+    </div>
+    <div class="modal-body" id="subCatSheetBody"></div>
   </div>
 </div>
 
@@ -1221,6 +1373,17 @@
         <button id="imgRotBtn" class="img-tool-btn" type="button">↻ 旋转90°</button>
         <button id="imgResetBtn" class="img-tool-btn" type="button">↺ 还原</button>
       </div>
+      <div class="quality-bar">
+        <div class="quality-seg" id="imgQualitySeg">
+          <button class="quality-btn active" data-qmode="standard" type="button">标准清晰</button>
+          <button class="quality-btn" data-qmode="hd" type="button">✨ 高清·文字原画</button>
+        </div>
+        <button id="imgApplyAllQBtn" class="btn-ghost-sm" style="display:none;" type="button">应用到全部图片</button>
+      </div>
+      <div id="imgLongTip" class="long-img-tip">
+        <span>📜 已识别为竖长图，已自动保宽防糊处理</span>
+        <button id="imgQuickHdBtn" class="btn-ghost-sm primary" type="button">一键切高清</button>
+      </div>
       <div id="imgQueueStrip" class="img-queue-strip" style="display:none;"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-sub);gap:8px;flex-wrap:wrap;">
         <span id="imgTransformStatus">全图 · 原图</span>
@@ -1323,11 +1486,21 @@
     <span id="lbCounter">1 / 1</span>
     <button id="lbClose" class="lb-close" type="button">×</button>
   </div>
-  <img id="lbImg" class="lb-img ocr-target" src="" alt="预览图片" />
-  <div class="lb-controls">
-    <button id="lbPrev" class="lb-btn" type="button">上一张</button>
-    <button id="lbOcrBtn" class="lb-btn primary" type="button">🔍 识别文字</button>
-    <button id="lbNext" class="lb-btn" type="button">下一张</button>
+  <div id="lbStage" class="lb-stage">
+    <img id="lbImg" class="lb-img ocr-target" src="" alt="预览图片" />
+  </div>
+  <div class="lb-controls-wrap">
+    <div class="lb-controls">
+      <button id="lbZoomOut" class="lb-btn" type="button">－</button>
+      <button id="lbZoomReset" class="lb-btn" type="button">100%</button>
+      <button id="lbZoomIn" class="lb-btn" type="button">＋</button>
+      <button id="lbLongModeBtn" class="lb-btn" type="button">📜 看长图</button>
+    </div>
+    <div class="lb-controls">
+      <button id="lbPrev" class="lb-btn" type="button">上一张</button>
+      <button id="lbOcrBtn" class="lb-btn primary" type="button">🔍 识别文字</button>
+      <button id="lbNext" class="lb-btn" type="button">下一张</button>
+    </div>
   </div>
 </div>
 
@@ -1389,6 +1562,7 @@
     pfFilter: 'all',
     pfSearch: '',
     dollView: 'all',
+    dollSearch: '',
     dollSubFilter: 'all',
     dollGroupMode: true,
     dollOwnerFilter: 'all',
@@ -1427,12 +1601,15 @@
     lbImages: [],
     lbIndex: 0,
     lbOcrTarget: null,
+    lbZoom: 1,
+    lbLongMode: false,
 
     imgEditorQueue: [],
     imgEditorIdx: 0,
     imgEditorOnDone: null,
     imgEditorDrag: null,
     imgEditorOcrTarget: null,
+    imgQualityPref: localStorage.getItem('bjd_img_quality_mode') || 'standard',
 
     ocrTarget: null,
     ocrDetectedLinks: [],
@@ -1912,7 +2089,11 @@
     });
   }
   function createEditorItem(img, src) {
-    return { img, src, flipH: false, flipV: false, rot: 0, ratio: 'free', crop: { x: 0, y: 0, w: 1, h: 1 } };
+    return {
+      img, src, flipH: false, flipV: false, rot: 0, ratio: 'free',
+      crop: { x: 0, y: 0, w: 1, h: 1 },
+      qualityMode: state.imgQualityPref || 'standard'
+    };
   }
   function getTransformedDims(item) {
     const swap = item.rot % 180 !== 0;
@@ -1923,11 +2104,43 @@
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.translate(w / 2, h / 2);
     ctx.rotate((item.rot * Math.PI) / 180);
     ctx.scale(item.flipH ? -1 : 1, item.flipV ? -1 : 1);
     ctx.drawImage(item.img, -item.img.naturalWidth / 2, -item.img.naturalHeight / 2);
     return c;
+  }
+  function calcSmartExportSpec(sw, sh, qualityMode = 'standard') {
+    const isHd = qualityMode === 'hd';
+    const ratio = sw > 0 && sh > 0 ? Math.max(sw / sh, sh / sw) : 1;
+    const isVertLong = sh / sw > 1.5;
+    const isHorizLong = sw / sh > 1.5;
+    let scale = 1;
+    let quality = isHd ? 0.94 : 0.88;
+
+    if (isVertLong) {
+      // 竖长图：优先保住横向宽度，放宽高度上限
+      const maxW = isHd ? 1280 : 1080;
+      const maxH = isHd ? 6000 : 4000;
+      quality = isHd ? 0.95 : 0.88;
+      scale = Math.min(1, maxW / sw, maxH / sh);
+    } else if (isHorizLong) {
+      // 横长图：对称保住纵向高度，放宽横向长度
+      const maxH = isHd ? 1280 : 1080;
+      const maxW = isHd ? 6000 : 4000;
+      quality = isHd ? 0.95 : 0.88;
+      scale = Math.min(1, maxH / sh, maxW / sw);
+    } else {
+      // 普通图：按最长边限制
+      const maxEdge = isHd ? 2048 : 1440;
+      scale = Math.min(1, maxEdge / Math.max(sw, sh));
+    }
+
+    const dw = Math.max(1, Math.round(sw * scale));
+    const dh = Math.max(1, Math.round(sh * scale));
+    return { dw, dh, quality, isVertLong, isHorizLong, ratio };
   }
   function exportCroppedDataUrl(item) {
     const tc = buildTransformedCanvas(item);
@@ -1935,16 +2148,14 @@
     const sy = Math.round(item.crop.y * tc.height);
     const sw = Math.max(1, Math.round(item.crop.w * tc.width));
     const sh = Math.max(1, Math.round(item.crop.h * tc.height));
-    const maxDim = 1200;
-    let dw = sw, dh = sh;
-    if (dw > maxDim || dh > maxDim) {
-      const scale = Math.min(maxDim / dw, maxDim / dh);
-      dw = Math.round(dw * scale); dh = Math.round(dh * scale);
-    }
+    const spec = calcSmartExportSpec(sw, sh, item.qualityMode || 'standard');
     const out = document.createElement('canvas');
-    out.width = dw; out.height = dh;
-    out.getContext('2d').drawImage(tc, sx, sy, sw, sh, 0, 0, dw, dh);
-    return out.toDataURL('image/jpeg', 0.82);
+    out.width = spec.dw; out.height = spec.dh;
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(tc, sx, sy, sw, sh, 0, 0, spec.dw, spec.dh);
+    return out.toDataURL('image/jpeg', spec.quality);
   }
 
   async function openImgEditorFromFiles(fileList, onDone, ocrTarget = null) {
@@ -2011,6 +2222,8 @@
     } else strip.style.display = 'none';
 
     document.querySelectorAll('#imgRatioBar .ratio-btn').forEach(b => b.classList.toggle('active', b.dataset.ratio === String(item.ratio)));
+    document.querySelectorAll('#imgQualitySeg .quality-btn').forEach(b => b.classList.toggle('active', b.dataset.qmode === (item.qualityMode || 'standard')));
+    document.getElementById('imgApplyAllQBtn').style.display = state.imgEditorQueue.length > 1 ? 'inline-flex' : 'none';
 
     const stage = document.getElementById('imgEditorStage');
     const canvas = document.getElementById('imgEditorCanvas');
@@ -2047,13 +2260,25 @@
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
     });
 
-    const outW = Math.min(1200, Math.round(item.crop.w * tc.width));
-    const outH = Math.min(1200, Math.round(item.crop.h * tc.height));
+    const sw = Math.max(1, Math.round(item.crop.w * tc.width));
+    const sh = Math.max(1, Math.round(item.crop.h * tc.height));
+    const spec = calcSmartExportSpec(sw, sh, item.qualityMode || 'standard');
+    const longTip = document.getElementById('imgLongTip');
+    const quickHdBtn = document.getElementById('imgQuickHdBtn');
+    if (sh / sw >= 1.8) {
+      longTip.classList.add('show');
+      quickHdBtn.style.display = item.qualityMode === 'hd' ? 'none' : 'inline-flex';
+    } else {
+      longTip.classList.remove('show');
+    }
+
+    const approxKb = Math.max(12, Math.round((spec.dw * spec.dh * (item.qualityMode === 'hd' ? 0.34 : 0.19)) / 1024));
+    const sizeTxt = approxKb >= 1024 ? `${(approxKb / 1024).toFixed(2)} MB` : `${approxKb} KB`;
     const flags = [];
     if (item.flipH) flags.push('左右翻转');
     if (item.flipV) flags.push('上下翻转');
     if (item.rot) flags.push(`旋转${item.rot}°`);
-    document.getElementById('imgTransformStatus').textContent = `输出约 ${outW}×${outH}px · ${flags.length ? flags.join(' / ') : '原图'}`;
+    document.getElementById('imgTransformStatus').textContent = `输出 ${spec.dw}×${spec.dh} · 约 ${sizeTxt}${flags.length ? ' · ' + flags.join('/') : ''}`;
   }
 
   function setupImgEditorPointerEvents() {
@@ -2250,6 +2475,21 @@
 
   /* ==================== RENDER: PROFILES (含多链接 + 精准时间 + 小项) ==================== */
   function renderProfiles() {
+    const pfCounts = {
+      all: state.profiles.length,
+      makeup: state.profiles.filter(p => p.cat === 'makeup').length,
+      wig: state.profiles.filter(p => p.cat === 'wig').length,
+      shop: state.profiles.filter(p => p.cat === 'shop').length,
+      clothes: state.profiles.filter(p => p.cat === 'clothes').length,
+      accessory: state.profiles.filter(p => p.cat === 'accessory').length
+    };
+    const pfLabels = { all: '全部', makeup: '妆师', wig: '毛娘', shop: '店铺', clothes: '娃衣', accessory: '配件' };
+    document.querySelectorAll('#pfFilterPills .seg-tab-btn').forEach(b => {
+      const c = b.dataset.cat;
+      b.classList.toggle('active', c === state.pfFilter);
+      b.innerHTML = `<span>${pfLabels[c]}</span><span class="seg-tab-cnt">${pfCounts[c] || 0}</span>`;
+    });
+
     const listEl = document.getElementById('profilesList');
     const q = state.pfSearch.trim().toLowerCase();
     const filtered = state.profiles.filter(p => {
@@ -2606,57 +2846,59 @@
     const area = document.getElementById('dollSubFilterArea');
     const view = state.dollView;
 
-    // 更新顶部大类计数
-    const allCount = state.dolls.length + state.dollParts.length;
     const cntMap = {
-      all: allCount,
+      all: state.dolls.length + state.dollParts.length,
       doll: state.dolls.length,
       part: state.dollParts.filter(pt => (pt.kind || 'part') === 'part').length,
       clothes: state.dollParts.filter(pt => pt.kind === 'clothes').length,
       accessory: state.dollParts.filter(pt => pt.kind === 'accessory').length
     };
-    const labelMap = { all: '全部', doll: '🧸 整娃', part: '🧩 各部位', clothes: '👗 娃衣', accessory: '✨ 配件' };
-    document.querySelectorAll('#dollFilterPills .pill-btn').forEach(b => {
+    const labelMap = { all: '全部', doll: '整娃', part: '部位', clothes: '娃衣', accessory: '配件' };
+    document.querySelectorAll('#dollFilterPills .seg-tab-btn').forEach(b => {
       const v = b.dataset.view;
       b.classList.toggle('active', v === view);
-      b.textContent = `${labelMap[v]} (${cntMap[v] || 0})`;
+      b.innerHTML = `<span>${labelMap[v]}</span><span class="seg-tab-cnt">${cntMap[v] || 0}</span>`;
     });
+
+    const expandSvg = `<svg class="ico-svg" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`;
 
     if (['part', 'clothes', 'accessory'].includes(view)) {
       const kindLabel = ITEM_KIND_META[view].label;
       const itemsOfKind = state.dollParts.filter(pt => (pt.kind || 'part') === view);
       const subCats = getSubCatsForKind(view);
       area.innerHTML = `
-        <div class="sub-filter-row" style="justify-content:space-between;">
-          <div class="sub-filter-row" style="flex:1;">
-            <button class="sub-pill-btn ${state.dollSubFilter === 'all' ? 'active' : ''}" data-sub-filter="all" type="button">
-              全部${kindLabel} <span class="sub-pill-cnt">${itemsOfKind.length}</span>
+        <div class="sub-chip-bar-wrap">
+          <div class="sub-chip-scroll">
+            <button class="sub-chip ${state.dollSubFilter === 'all' ? 'active' : ''}" data-sub-filter="all" type="button">
+              <span class="sub-chip-name">全部${kindLabel}</span><span class="sub-chip-cnt">${itemsOfKind.length}</span>
             </button>
             ${subCats.map(cat => {
               const cnt = itemsOfKind.filter(pt => (pt.partType || kindLabel) === cat).length;
-              return `<button class="sub-pill-btn ${state.dollSubFilter === cat ? 'active' : ''}" data-sub-filter="${esc(cat)}" type="button">
-                ${esc(cat)} <span class="sub-pill-cnt">${cnt}</span>
+              return `<button class="sub-chip ${state.dollSubFilter === cat ? 'active' : ''}" data-sub-filter="${esc(cat)}" title="${esc(cat)}" type="button">
+                <span class="sub-chip-name">${esc(cat)}</span><span class="sub-chip-cnt">${cnt}</span>
               </button>`;
             }).join('')}
           </div>
-          <button class="btn-ghost-sm" data-open-cat-mgr="${view}" type="button">⚙️ 管理小项目</button>
+          <button class="sub-expand-btn" id="openSubCatSheetBtn" type="button">${expandSvg} 展开</button>
         </div>`;
     } else if (view === 'doll') {
       const dAll = state.dolls;
       const pills = [
         { k: 'all', t: '全部整娃', c: dAll.length },
         { k: 'full', t: '已全款', c: dAll.filter(d => !d.priceByParts && (d.payment?.mode || 'full') === 'full').length },
-        { k: 'installment', t: '正在分期', c: dAll.filter(d => !d.priceByParts && d.payment?.mode === 'installment').length },
-        { k: 'deposit', t: '正在定尾', c: dAll.filter(d => !d.priceByParts && d.payment?.mode === 'deposit').length },
+        { k: 'installment', t: '分期中', c: dAll.filter(d => !d.priceByParts && d.payment?.mode === 'installment').length },
+        { k: 'deposit', t: '定尾中', c: dAll.filter(d => !d.priceByParts && d.payment?.mode === 'deposit').length },
         { k: 'wholePrice', t: '整娃计价', c: dAll.filter(d => !d.priceByParts).length },
-        { k: 'byParts', t: '按部位拼装', c: dAll.filter(d => !!d.priceByParts).length }
+        { k: 'byParts', t: '拼装计价', c: dAll.filter(d => !!d.priceByParts).length }
       ];
       area.innerHTML = `
-        <div class="sub-filter-row">
-          ${pills.map(p => `<button class="sub-pill-btn ${state.dollSubFilter === p.k ? 'active' : ''}" data-sub-filter="${p.k}" type="button">${p.t} <span class="sub-pill-cnt">${p.c}</span></button>`).join('')}
+        <div class="sub-chip-bar-wrap">
+          <div class="sub-chip-scroll">
+            ${pills.map(p => `<button class="sub-chip ${state.dollSubFilter === p.k ? 'active' : ''}" data-sub-filter="${p.k}" type="button"><span class="sub-chip-name">${p.t}</span><span class="sub-chip-cnt">${p.c}</span></button>`).join('')}
+          </div>
         </div>`;
     } else {
-      // 全部视图：分组/平铺切换 + 所属娃口 + 付款状态 + 小项目直达
+      // 全部视图：清爽控制行 + 单行横向滑动小项目直达条
       const subCounts = [];
       ['part', 'clothes', 'accessory'].forEach(k => {
         const km = ITEM_KIND_META[k];
@@ -2668,43 +2910,40 @@
         map.forEach((cnt, st) => subCounts.push({ kind: k, sub: st, cnt }));
       });
       area.innerHTML = `
-        <div class="sub-filter-row" style="justify-content:space-between;">
-          <div class="sub-filter-row">
-            <button class="sub-pill-btn ${state.dollGroupMode ? 'active' : ''}" data-group-mode="1" type="button">🗂️ 分组视图</button>
-            <button class="sub-pill-btn ${!state.dollGroupMode ? 'active' : ''}" data-group-mode="0" type="button">📑 平铺视图</button>
-          </div>
-          <div class="sub-filter-row">
-            <select id="dollOwnerFilterSel" class="mini-select">
-              <option value="all" ${state.dollOwnerFilter === 'all' ? 'selected' : ''}>所属：全部娃口</option>
-              <option value="__none__" ${state.dollOwnerFilter === '__none__' ? 'selected' : ''}>通用 / 未归属</option>
+        <div class="ctrl-bar-row">
+          <div class="ctrl-selects">
+            <select id="dollOwnerFilterSel" class="mini-select ${state.dollOwnerFilter !== 'all' ? 'is-active' : ''}">
+              <option value="all" ${state.dollOwnerFilter === 'all' ? 'selected' : ''}>所属：全部</option>
+              <option value="__none__" ${state.dollOwnerFilter === '__none__' ? 'selected' : ''}>通用/未归属</option>
               ${state.dolls.map(d => `<option value="${d.id}" ${state.dollOwnerFilter === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}
             </select>
-            <select id="dollPayFilterSel" class="mini-select">
-              <option value="all" ${state.dollPayFilter === 'all' ? 'selected' : ''}>付款：全部状态</option>
+            <select id="dollPayFilterSel" class="mini-select ${state.dollPayFilter !== 'all' ? 'is-active' : ''}">
+              <option value="all" ${state.dollPayFilter === 'all' ? 'selected' : ''}>付款：全部</option>
               <option value="full" ${state.dollPayFilter === 'full' ? 'selected' : ''}>已全款</option>
-              <option value="installment" ${state.dollPayFilter === 'installment' ? 'selected' : ''}>正在分期</option>
-              <option value="deposit" ${state.dollPayFilter === 'deposit' ? 'selected' : ''}>正在定尾</option>
+              <option value="installment" ${state.dollPayFilter === 'installment' ? 'selected' : ''}>分期中</option>
+              <option value="deposit" ${state.dollPayFilter === 'deposit' ? 'selected' : ''}>定尾中</option>
             </select>
+          </div>
+          <div class="view-switch">
+            <button class="view-switch-btn ${state.dollGroupMode ? 'active' : ''}" data-group-mode="1" type="button">
+              <svg class="ico-svg" style="width:13px;height:13px;" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> 分组
+            </button>
+            <button class="view-switch-btn ${!state.dollGroupMode ? 'active' : ''}" data-group-mode="0" type="button">
+              <svg class="ico-svg" style="width:13px;height:13px;" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> 平铺
+            </button>
           </div>
         </div>
         ${subCounts.length ? `
-          <div class="sub-filter-row" style="padding-top:6px;border-top:1px dashed var(--border);">
-            <span style="font-size:11px;font-weight:700;color:var(--ink-muted);">小项目直达：</span>
-            ${subCounts.map(sc => `<button class="sub-pill-btn" data-jump-sub="${sc.kind}:${esc(sc.sub)}" type="button">${esc(sc.sub)} <span class="sub-pill-cnt">${sc.cnt}</span></button>`).join('')}
+          <div class="sub-chip-bar-wrap">
+            <div class="sub-chip-scroll">
+              ${subCounts.map(sc => `<button class="sub-chip" data-jump-sub="${sc.kind}:${esc(sc.sub)}" title="${esc(sc.sub)}" type="button"><span class="sub-chip-name">${esc(sc.sub)}</span><span class="sub-chip-cnt">${sc.cnt}</span></button>`).join('')}
+            </div>
+            <button class="sub-expand-btn" id="openSubCatSheetBtn" type="button">${expandSvg} 展开</button>
           </div>` : ''}`;
     }
 
-    // Bind events inside subFilterArea
     area.querySelectorAll('[data-sub-filter]').forEach(b => {
       b.onclick = () => { state.dollSubFilter = b.dataset.subFilter; renderDolls(); };
-    });
-    area.querySelectorAll('[data-open-cat-mgr]').forEach(b => {
-      b.onclick = () => {
-        state.catMgrKind = b.dataset.openCatMgr;
-        document.querySelectorAll('#catMgrSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.kind === state.catMgrKind));
-        renderCatManagerTags();
-        document.getElementById('catsModal').classList.add('open');
-      };
     });
     area.querySelectorAll('[data-group-mode]').forEach(b => {
       b.onclick = () => { state.dollGroupMode = b.dataset.groupMode === '1'; renderDolls(); };
@@ -2721,12 +2960,54 @@
         renderDolls();
       };
     });
+    const expBtn = document.getElementById('openSubCatSheetBtn');
+    if (expBtn) expBtn.onclick = openSubCatSheet;
+  }
+
+  function openSubCatSheet() {
+    const body = document.getElementById('subCatSheetBody');
+    const kinds = ['part', 'clothes', 'accessory'];
+    body.innerHTML = kinds.map(k => {
+      const km = ITEM_KIND_META[k];
+      const items = state.dollParts.filter(pt => (pt.kind || 'part') === k);
+      const cats = getSubCatsForKind(k);
+      return `
+        <div class="sheet-cat-group">
+          <div class="sheet-cat-title">${km.label} (${items.length})</div>
+          <div class="sheet-chips-wrap">
+            <button class="sheet-chip ${state.dollView === k && state.dollSubFilter === 'all' ? 'active' : ''}" data-sheet-jump="${k}:all" type="button">
+              全部${km.label} <span class="sheet-chip-cnt">${items.length}</span>
+            </button>
+            ${cats.map(cat => {
+              const cnt = items.filter(pt => (pt.partType || km.label) === cat).length;
+              const isAct = state.dollView === k && state.dollSubFilter === cat;
+              return `<button class="sheet-chip ${isAct ? 'active' : ''}" data-sheet-jump="${k}:${esc(cat)}" type="button">
+                <span>${esc(cat)}</span><span class="sheet-chip-cnt">${cnt}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }).join('');
+
+    body.querySelectorAll('[data-sheet-jump]').forEach(b => {
+      b.onclick = () => {
+        const idx = b.dataset.sheetJump.indexOf(':');
+        state.dollView = b.dataset.sheetJump.slice(0, idx);
+        state.dollSubFilter = b.dataset.sheetJump.slice(idx + 1);
+        document.getElementById('subCatSheetModal').classList.remove('open');
+        renderDolls();
+      };
+    });
+    document.getElementById('subCatSheetModal').classList.add('open');
   }
 
   function renderDolls() {
     renderDollSubFilterBar();
     const listEl = document.getElementById('dollsList');
     const view = state.dollView;
+    const q = state.dollSearch.trim().toLowerCase();
+    const matchDollSearch = (d) => !q || `${d.name} ${d.brand || ''} ${d.size || ''} ${d.notes || ''}`.toLowerCase().includes(q);
+    const matchPartSearch = (pt) => !q || `${pt.name} ${pt.partType || ''} ${pt.size || ''} ${pt.shopNote || ''} ${pt.notes || ''}`.toLowerCase().includes(q);
     const isGrouped = view === 'all' && state.dollGroupMode;
     listEl.classList.toggle('grouped-mode', isGrouped);
 
@@ -2734,11 +3015,13 @@
 
     if (view === 'all') {
       const filteredDolls = state.dolls.filter(d => {
+        if (!matchDollSearch(d)) return false;
         if (state.dollOwnerFilter === '__none__') return false;
         if (state.dollOwnerFilter !== 'all' && d.id !== state.dollOwnerFilter) return false;
         return matchDollPayFilter(d, true);
       });
       const filteredParts = state.dollParts.filter(pt => {
+        if (!matchPartSearch(pt)) return false;
         if (state.dollOwnerFilter === '__none__' && pt.dollId) return false;
         if (state.dollOwnerFilter !== 'all' && state.dollOwnerFilter !== '__none__' && pt.dollId !== state.dollOwnerFilter) return false;
         return matchDollPayFilter(pt, false);
@@ -2780,6 +3063,7 @@
       }
     } else if (view === 'doll') {
       const filteredDolls = state.dolls.filter(d => {
+        if (!matchDollSearch(d)) return false;
         if (state.dollSubFilter === 'all') return true;
         if (state.dollSubFilter === 'byParts') return !!d.priceByParts;
         if (state.dollSubFilter === 'wholePrice') return !d.priceByParts;
@@ -2790,6 +3074,7 @@
       const kindLabel = ITEM_KIND_META[view].label;
       const filteredParts = state.dollParts.filter(pt => {
         if ((pt.kind || 'part') !== view) return false;
+        if (!matchPartSearch(pt)) return false;
         if (state.dollSubFilter !== 'all' && (pt.partType || kindLabel) !== state.dollSubFilter) return false;
         return true;
       });
@@ -3197,48 +3482,70 @@
       });
       bindPaymentQuickActions(dueBox);
     }
+
+    // 统计本地图片数量与预估备份体积
+    let imgCount = 0, imgBytes = 0;
+    const countImgs = (arr) => (arr || []).forEach(src => { imgCount++; imgBytes += Math.round((src.length * 3) / 4); });
+    state.profiles.forEach(p => { countImgs(p.images); (p.subItems || []).forEach(si => countImgs(si.images)); });
+    state.dolls.forEach(d => countImgs(d.images));
+    state.dollParts.forEach(pt => countImgs(pt.images));
+    const mb = (imgBytes / (1024 * 1024)).toFixed(2);
+    const hintEl = document.getElementById('backupSizeHint');
+    if (hintEl) {
+      hintEl.innerHTML = `<span>🖼️ 本地共 <strong>${imgCount}</strong> 张图 · 预估备份体积约 <strong>${mb} MB</strong></span>` +
+        (Number(mb) > 15 ? `<span class="tag amber">体积较大，建议普通例图用标准清晰</span>` : `<span class="tag sage">体积健康</span>`);
+    }
   }
 
   function renderAll() {
-    renderProfiles(); renderDolls(); renderCalendar(); renderLedger(); updateSyncStatusUI();
+    renderProfiles();
+    renderDolls();
+    renderCalendar();
+    renderLedger();
+    updateSyncStatusUI();
   }
 
-  /* ==================== MODALS OPEN ==================== */
+  /* ==================== MODAL OPENERS ==================== */
   function openProfileModal(id = null) {
     state.editingPfId = id;
     const p = id ? state.profiles.find(x => x.id === id) : null;
     document.getElementById('profileModalTitle').textContent = p ? '编辑档案' : '新增档案';
-    state.pfCat = p?.cat || 'makeup';
-    state.pfImages = p?.images ? [...p.images] : [];
-    state.pfLinksDraft = p?.links?.length ? p.links.map(l => ({ label: l.label || '', raw: l.raw || l.url || '' })) : [{ label: '', raw: '' }];
+    state.pfCat = p?.cat || (state.pfFilter !== 'all' ? state.pfFilter : 'makeup');
+    document.querySelectorAll('#pfCatSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === state.pfCat));
     document.getElementById('pfName').value = p?.name || '';
-    document.getElementById('pfNotes').value = p?.notes || '';
+    state.pfLinksDraft = p?.links?.length ? p.links.map(lk => ({ label: lk.label || '', raw: lk.raw || lk.url || '' })) : [{ label: '', raw: '' }];
+    renderLinksEditor('pfLinksEditor', state.pfLinksDraft);
     document.getElementById('pfEvtTitle').value = p?.scheduleEvent?.title || '';
     document.getElementById('pfEvtAmount').value = p?.scheduleEvent?.amount ?? '';
     document.getElementById('pfEvtStart').value = p?.scheduleEvent?.startDt || '';
     document.getElementById('pfEvtEnd').value = p?.scheduleEvent?.endDt || '';
-    document.querySelectorAll('#pfCatSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === state.pfCat));
-    renderLinksEditor('pfLinksEditor', state.pfLinksDraft);
-    renderImageGrid('pfImgGrid', 'pfImgInput', state.pfImages, { ocrTarget: { type: 'textarea', id: 'pfNotes', label: '追加到当前档案备注' } });
+    document.getElementById('pfNotes').value = p?.notes || '';
+    state.pfImages = p?.images ? [...p.images] : [];
+    renderImageGrid('pfImgGrid', 'pfImgInput', state.pfImages, {
+      ocrTarget: { type: 'textarea', id: 'pfNotes', label: '追加到当前档案备注' }
+    });
     document.getElementById('profileModal').classList.add('open');
   }
 
   function openSubItemModal(parentId, subId = null) {
+    const p = state.profiles.find(x => x.id === parentId);
+    if (!p) return;
     state.editingSubParentId = parentId;
     state.editingSubId = subId;
-    const p = state.profiles.find(x => x.id === parentId);
-    const si = subId ? p?.subItems?.find(s => s.id === subId) : null;
-    document.getElementById('subItemModalTitle').textContent = si ? `编辑小项（${p?.name || ''}）` : `新增小项（${p?.name || ''}）`;
+    const si = subId ? (p.subItems || []).find(x => x.id === subId) : null;
+    document.getElementById('subItemModalTitle').textContent = si ? `编辑小项 · ${p.name}` : `新增小项 · ${p.name}`;
     document.getElementById('siName').value = si?.name || '';
     document.getElementById('siPrice').value = si?.price ?? '';
     document.getElementById('siStatus').value = si?.status || 'waiting';
     document.getElementById('siStart').value = si?.startDt || '';
     document.getElementById('siEnd').value = si?.endDt || '';
+    state.siLinksDraft = si?.links?.length ? si.links.map(lk => ({ label: lk.label || '', raw: lk.raw || lk.url || '' })) : [{ label: '', raw: '' }];
+    renderLinksEditor('siLinksEditor', state.siLinksDraft);
     document.getElementById('siNotes').value = si?.notes || '';
     state.siImages = si?.images ? [...si.images] : [];
-    state.siLinksDraft = si?.links?.length ? si.links.map(l => ({ label: l.label || '', raw: l.raw || l.url || '' })) : [{ label: '', raw: '' }];
-    renderLinksEditor('siLinksEditor', state.siLinksDraft);
-    renderImageGrid('siImgGrid', 'siImgInput', state.siImages, { ocrTarget: { type: 'textarea', id: 'siNotes', label: '追加到当前小项备注' } });
+    renderImageGrid('siImgGrid', 'siImgInput', state.siImages, {
+      ocrTarget: { type: 'textarea', id: 'siNotes', label: '追加到当前小项备注' }
+    });
     document.getElementById('subItemModal').classList.add('open');
   }
 
@@ -3249,246 +3556,323 @@
     document.getElementById('dlName').value = d?.name || '';
     document.getElementById('dlSize').value = d?.size || '四分';
     document.getElementById('dlBrand').value = d?.brand || '';
-    document.getElementById('dlNotes').value = d?.notes || '';
     const byParts = !!d?.priceByParts;
     document.getElementById('dlPriceByParts').checked = byParts;
     document.getElementById('dlPaymentSection').style.display = byParts ? 'none' : 'block';
     state.dlPayMode = d?.payment?.mode || 'full';
-    state.dlImages = d?.images ? [...d.images] : [];
     document.querySelectorAll('#dlPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.dlPayMode));
     renderPaymentFields('dl', state.dlPayMode, d?.payment || {});
-    renderImageGrid('dlImgGrid', 'dlImgInput', state.dlImages, { ocrTarget: { type: 'textarea', id: 'dlNotes', label: '追加到当前整娃备注' } });
+    state.dlImages = d?.images ? [...d.images] : [];
+    renderImageGrid('dlImgGrid', 'dlImgInput', state.dlImages, {
+      ocrTarget: { type: 'textarea', id: 'dlNotes', label: '追加到当前整娃备注' }
+    });
+    document.getElementById('dlNotes').value = d?.notes || '';
     document.getElementById('dollModal').classList.add('open');
   }
 
   function fillPartSubTypeSelect(kind, selectedVal = '') {
     const sel = document.getElementById('ptSubType');
-    const list = state.customCats[kind] || DEFAULT_CATS[kind] || ['其他'];
-    sel.innerHTML = list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-    if (selectedVal && list.includes(selectedVal)) sel.value = selectedVal;
+    const cats = getSubCatsForKind(kind);
+    if (selectedVal && !cats.includes(selectedVal)) cats.unshift(selectedVal);
+    sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (selectedVal) sel.value = selectedVal;
   }
-  function openPartModal(id = null, presetDollId = '', presetKind = '', presetSubType = '') {
+
+  function openPartModal(id = null, prefillDollId = '', prefillKind = '', prefillSubType = '') {
     state.editingPartId = id;
     const pt = id ? state.dollParts.find(x => x.id === id) : null;
-    document.getElementById('partModalTitle').textContent = pt ? '编辑物品' : '新增部位 / 娃衣 / 配件';
-    state.ptKind = pt?.kind || presetKind || (['part', 'clothes', 'accessory'].includes(state.dollView) ? state.dollView : 'part');
+    document.getElementById('partModalTitle').textContent = pt ? '编辑部位 / 娃衣 / 配件' : '新增部位 / 娃衣 / 配件';
+    state.ptKind = pt?.kind || prefillKind || 'part';
     document.querySelectorAll('#ptKindSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.kind === state.ptKind));
-    const targetSub = pt?.partType || presetSubType || (state.dollSubFilter !== 'all' && state.dollView === state.ptKind ? state.dollSubFilter : '');
-    fillPartSubTypeSelect(state.ptKind, targetSub);
+    fillPartSubTypeSelect(state.ptKind, pt?.partType || prefillSubType || '');
+
     const dollSel = document.getElementById('ptDollId');
-    dollSel.innerHTML = `<option value="">通用 / 不绑定整娃</option>` + state.dolls.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
-    dollSel.value = pt?.dollId || presetDollId || '';
+    dollSel.innerHTML = `<option value="">通用 / 暂不归属</option>` +
+      state.dolls.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+    dollSel.value = pt ? (pt.dollId || '') : (prefillDollId || '');
+
     document.getElementById('ptName').value = pt?.name || '';
     document.getElementById('ptSize').value = pt?.size || '';
     document.getElementById('ptShop').value = pt?.shopNote || '';
-    document.getElementById('ptNotes').value = pt?.notes || '';
     state.ptPayMode = pt?.payment?.mode || 'full';
-    state.ptImages = pt?.images ? [...pt.images] : [];
     document.querySelectorAll('#ptPaySeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.ptPayMode));
     renderPaymentFields('pt', state.ptPayMode, pt?.payment || {});
-    renderImageGrid('ptImgGrid', 'ptImgInput', state.ptImages, { ocrTarget: { type: 'textarea', id: 'ptNotes', label: '追加到当前物品备注' } });
+    state.ptImages = pt?.images ? [...pt.images] : [];
+    renderImageGrid('ptImgGrid', 'ptImgInput', state.ptImages, {
+      ocrTarget: { type: 'textarea', id: 'ptNotes', label: '追加到当前物品备注' }
+    });
+    document.getElementById('ptNotes').value = pt?.notes || '';
     document.getElementById('partModal').classList.add('open');
   }
 
-  function openScheduleModal(id = null, presetDate = '') {
+  function renderCatManagerTags() {
+    const box = document.getElementById('catsTagList');
+    const list = state.customCats[state.catMgrKind] || [];
+    box.innerHTML = list.map((c, idx) => `
+      <span class="tag rose" style="padding:5px 10px;font-size:12px;gap:6px;">
+        <span>${esc(c)}</span>
+        <button data-rm-cat="${idx}" type="button" style="font-weight:800;color:var(--rose-dark);">×</button>
+      </span>`).join('');
+    box.querySelectorAll('[data-rm-cat]').forEach(b => {
+      b.onclick = async () => {
+        if (list.length <= 1) { showToast('至少保留一个分类'); return; }
+        list.splice(Number(b.dataset.rmCat), 1);
+        await saveCustomCats();
+        renderCatManagerTags();
+        renderDolls();
+      };
+    });
+  }
+
+  function openScheduleModal(id = null, prefillDate = '') {
     state.editingScId = id;
     const sc = id ? state.schedules.find(x => x.id === id) : null;
     document.getElementById('scheduleModalTitle').textContent = sc ? '编辑排期' : '新增排期';
+    const pfSel = document.getElementById('scProfileId');
+    pfSel.innerHTML = `<option value="">不关联</option>` +
+      state.profiles.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    const dlSel = document.getElementById('scDollId');
+    dlSel.innerHTML = `<option value="">不关联</option>` +
+      state.dolls.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+
     document.getElementById('scTitle').value = sc?.title || '';
-    document.getElementById('scStart').value = sc?.start || presetDate || state.calSelectedDate || todayStr();
-    document.getElementById('scEnd').value = sc?.end || presetDate || state.calSelectedDate || todayStr();
+    pfSel.value = sc?.profileId || '';
+    dlSel.value = sc?.dollId || '';
+    document.getElementById('scStart').value = sc?.start || prefillDate || todayStr();
+    document.getElementById('scEnd').value = sc?.end || sc?.start || prefillDate || todayStr();
+    state.scStatus = sc?.status || 'waiting';
+    document.querySelectorAll('#scStatusSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.st === state.scStatus));
     document.getElementById('scDeposit').value = sc?.deposit ?? '';
     document.getElementById('scBalance').value = sc?.balance ?? '';
     document.getElementById('scDepositPaid').checked = !!sc?.depositPaid;
     document.getElementById('scBalancePaid').checked = !!sc?.balancePaid;
     document.getElementById('scNotes').value = sc?.notes || '';
-    state.scStatus = sc?.status || 'waiting';
-    document.querySelectorAll('#scStatusSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.st === state.scStatus));
-    document.getElementById('scProfileId').innerHTML = `<option value="">不关联档案</option>` + state.profiles.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
-    document.getElementById('scProfileId').value = sc?.profileId || '';
-    document.getElementById('scDollId').innerHTML = `<option value="">不关联整娃</option>` + state.dolls.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
-    document.getElementById('scDollId').value = sc?.dollId || '';
     document.getElementById('scheduleModal').classList.add('open');
   }
 
-  function renderCatManagerTags() {
-    const list = state.customCats[state.catMgrKind] || [];
-    const box = document.getElementById('catsTagList');
-    box.innerHTML = list.map((c, i) => `<span class="tag rose" style="padding:5px 10px;font-size:12px;">${esc(c)}<button data-del-cat="${i}" type="button" style="margin-left:5px;color:var(--rose-dark);font-weight:800;">×</button></span>`).join('');
-    box.querySelectorAll('[data-del-cat]').forEach(b => {
-      b.onclick = async () => { if (list.length <= 1) { showToast('至少保留一个分类'); return; } list.splice(Number(b.dataset.delCat), 1); await saveCustomCats(); renderCatManagerTags(); };
-    });
+  /* ==================== GITHUB CLOUD SYNC & BACKUP ==================== */
+  const GH_CFG_KEY = 'bjd_gh_sync_cfg_v1';
+  function getGhCfg() {
+    try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}') || {}; }
+    catch { return {}; }
   }
-
-  function openLightbox(images, idx = 0, ocrTarget = null) {
-    if (!images || !images.length) return;
-    state.lbImages = images; state.lbIndex = idx; state.lbOcrTarget = ocrTarget;
-    document.getElementById('lbImg').src = images[idx];
-    document.getElementById('lbCounter').textContent = `${idx + 1} / ${images.length}`;
-    document.getElementById('lightbox').classList.add('open');
+  function saveGhCfgToLocal(cfg) {
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg || {}));
   }
-
-  /* ==================== GITHUB PRIVATE REPO SYNC (全面兼容修复) ==================== */
-  const GH_CFG_KEY = 'bjd_tracker_gh_cfg_v1';
-  function getGhCfg() { try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; } }
-  function saveGhCfgToLocal(cfg) { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); }
   function loadGhCfgIntoForm() {
-    const c = getGhCfg();
-    document.getElementById('ghOwner').value = c.owner || '';
-    document.getElementById('ghRepo').value = c.repo || '';
-    document.getElementById('ghBranch').value = c.branch || 'main';
-    document.getElementById('ghFile').value = c.file || 'bjd-backup.json';
-    document.getElementById('ghToken').value = c.token || '';
+    const cfg = getGhCfg();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    setVal('ghOwner', cfg.owner || '');
+    setVal('ghRepo', cfg.repo || '');
+    setVal('ghBranch', cfg.branch || 'main');
+    setVal('ghFile', cfg.file || 'bjd-backup.json');
+    setVal('ghToken', cfg.token || '');
   }
-  function markUnsynced() { state.syncDirty = true; updateSyncStatusUI(); }
+  function b64EncodeUnicode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function b64DecodeUnicode(b64) {
+    const bin = atob((b64 || '').replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function markUnsynced() {
+    state.syncDirty = true;
+    updateSyncStatusUI();
+  }
   function updateSyncStatusUI() {
-    const cfg = getGhCfg(), configured = !!(cfg.owner && cfg.repo && cfg.token);
+    const cfg = getGhCfg();
+    const configured = !!(cfg.owner && cfg.repo && cfg.token);
+    const dotCls = state.syncing ? 'syncing' : (!configured ? '' : (state.syncDirty ? 'dirty' : 'ok'));
+    const txt = state.syncing ? '同步中...' : (!configured ? '未配置' : (state.syncDirty ? '有本地修改' : '已同步'));
+    ['topSyncDot', 'sideSyncDot'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.className = `sync-dot ${dotCls}`;
+    });
+    const topTxt = document.getElementById('topSyncText');
+    if (topTxt) topTxt.textContent = configured ? txt : '云同步';
+    const sideTxt = document.getElementById('sideSyncText');
+    if (sideTxt) sideTxt.textContent = configured ? `云同步：${txt}` : '未配置云同步';
     const badge = document.getElementById('syncStatusBadge');
-    const topDot = document.getElementById('topSyncDot'), sideDot = document.getElementById('sideSyncDot');
-    const topTxt = document.getElementById('topSyncText'), sideTxt = document.getElementById('sideSyncText');
-    [topDot, sideDot].forEach(d => d.className = 'sync-dot');
-    if (state.syncing) { [topDot, sideDot].forEach(d => d.classList.add('syncing')); topTxt.textContent = '同步中...'; sideTxt.textContent = '正在同步...'; badge.className = 'tag sky'; badge.textContent = '同步中'; }
-    else if (!configured) { topTxt.textContent = '云同步'; sideTxt.textContent = '未配置云同步'; badge.className = 'tag neutral'; badge.textContent = '未配置'; }
-    else if (state.syncDirty) { [topDot, sideDot].forEach(d => d.classList.add('dirty')); topTxt.textContent = '待同步'; sideTxt.textContent = '有未同步修改'; badge.className = 'tag amber'; badge.textContent = '有本地修改'; }
-    else { [topDot, sideDot].forEach(d => d.classList.add('ok')); topTxt.textContent = '已同步'; sideTxt.textContent = '云端已同步'; badge.className = 'tag sage'; badge.textContent = '已同步'; }
+    if (badge) {
+      badge.textContent = txt;
+      badge.className = `tag ${state.syncing ? 'sky' : (!configured ? 'neutral' : (state.syncDirty ? 'amber' : 'sage'))}`;
+    }
   }
-
   function buildBackupPayload() {
     return {
-      version: 4,
+      version: 3,
       exportedAt: Date.now(),
       profiles: state.profiles,
       dolls: state.dolls,
       dollParts: state.dollParts,
       schedules: state.schedules,
-      tombstones: normalizeTombstones(state.tombstones),
+      tombstones: state.tombstones,
       customCats: state.customCats
     };
   }
-
-  function mergeCollections(localArr, remoteArr, storeName, tombMap, migrator = null) {
+  function mergeCollection(localArr, remoteArr, storeName, tombMap) {
     const map = new Map();
-    const list = [...(Array.isArray(remoteArr) ? remoteArr : []), ...(Array.isArray(localArr) ? localArr : [])];
-    list.forEach(rawItem => {
-      if (!rawItem || !rawItem.id) return;
-      const item = migrator ? migrator(rawItem) : rawItem;
-      const key = `${storeName}:${item.id}`;
-      const delAt = Math.max(tombMap.get(key) || 0, tombMap.get(item.id) || 0);
-      const updAt = Number(item.updatedAt) || 0;
-      if (delAt > updAt) return;
-      const existing = map.get(item.id);
-      if (!existing || updAt >= (Number(existing.updatedAt) || 0)) map.set(item.id, item);
-    });
+    const feed = (arr, isProfile) => {
+      (arr || []).forEach(raw => {
+        if (!raw || !raw.id) return;
+        const item = isProfile ? migrateProfile(raw) : raw;
+        const delAt = tombMap.get(`${storeName}:${item.id}`) || 0;
+        const upd = Number(item.updatedAt) || 0;
+        if (delAt > upd) return;
+        const prev = map.get(item.id);
+        if (!prev || upd >= (Number(prev.updatedAt) || 0)) map.set(item.id, item);
+      });
+    };
+    feed(localArr, storeName === 'profiles');
+    feed(remoteArr, storeName === 'profiles');
     return Array.from(map.values());
   }
-
   async function applyMergedPayload(remote, overwrite = false) {
     if (!remote || typeof remote !== 'object') return;
-    const remoteTombs = normalizeTombstones(remote.tombstones);
-    const localTombs = normalizeTombstones(state.tombstones);
-
+    const stores = ['profiles', 'dolls', 'dollParts', 'schedules', 'tombstones'];
     if (overwrite) {
-      for (const s of ['profiles', 'dolls', 'dollParts', 'schedules', 'tombstones']) await dbClear(s);
+      for (const s of stores) await dbClear(s);
       for (const p of (remote.profiles || [])) await dbPut('profiles', migrateProfile(p));
       for (const d of (remote.dolls || [])) await dbPut('dolls', d);
       for (const pt of (remote.dollParts || [])) await dbPut('dollParts', pt);
       for (const sc of (remote.schedules || [])) await dbPut('schedules', sc);
-      for (const t of remoteTombs) await dbPut('tombstones', t);
-      if (remote.customCats) await dbPut('meta', { id: 'customCats', data: remote.customCats, updatedAt: Date.now() });
+      for (const tb of normalizeTombstones(remote.tombstones)) await dbPut('tombstones', tb);
+      if (remote.customCats) {
+        state.customCats = {
+          part: Array.isArray(remote.customCats.part) && remote.customCats.part.length ? remote.customCats.part : [...DEFAULT_CATS.part],
+          clothes: Array.isArray(remote.customCats.clothes) && remote.customCats.clothes.length ? remote.customCats.clothes : [...DEFAULT_CATS.clothes],
+          accessory: Array.isArray(remote.customCats.accessory) && remote.customCats.accessory.length ? remote.customCats.accessory : [...DEFAULT_CATS.accessory]
+        };
+        await dbPut('meta', { id: 'customCats', data: state.customCats, updatedAt: Date.now() });
+      }
       await loadAllData();
       return;
     }
 
     const tombMap = new Map();
-    [...localTombs, ...remoteTombs].forEach(t => {
-      if (!t?.id) return;
+    [...state.tombstones, ...normalizeTombstones(remote.tombstones)].forEach(t => {
       const prev = tombMap.get(t.id) || 0;
-      if ((t.deletedAt || 0) > prev) tombMap.set(t.id, t.deletedAt || 0);
+      if (t.deletedAt >= prev) tombMap.set(t.id, t.deletedAt);
     });
-
-    const mergedProfiles = mergeCollections(state.profiles, remote.profiles, 'profiles', tombMap, migrateProfile);
-    const mergedDolls = mergeCollections(state.dolls, remote.dolls, 'dolls', tombMap);
-    const mergedParts = mergeCollections(state.dollParts, remote.dollParts, 'dollParts', tombMap);
-    const mergedSchedules = mergeCollections(state.schedules, remote.schedules, 'schedules', tombMap);
     const mergedTombs = Array.from(tombMap.entries()).map(([id, deletedAt]) => ({ id, deletedAt }));
+    const mergedProfiles = mergeCollection(state.profiles, remote.profiles, 'profiles', tombMap);
+    const mergedDolls = mergeCollection(state.dolls, remote.dolls, 'dolls', tombMap);
+    const mergedParts = mergeCollection(state.dollParts, remote.dollParts, 'dollParts', tombMap);
+    const mergedSchedules = mergeCollection(state.schedules, remote.schedules, 'schedules', tombMap);
 
-    for (const s of ['profiles', 'dolls', 'dollParts', 'schedules', 'tombstones']) await dbClear(s);
+    for (const s of stores) await dbClear(s);
     for (const p of mergedProfiles) await dbPut('profiles', p);
     for (const d of mergedDolls) await dbPut('dolls', d);
     for (const pt of mergedParts) await dbPut('dollParts', pt);
     for (const sc of mergedSchedules) await dbPut('schedules', sc);
-    for (const t of mergedTombs) await dbPut('tombstones', t);
+    for (const tb of mergedTombs) await dbPut('tombstones', tb);
 
-    if (remote.customCats && typeof remote.customCats === 'object') {
+    if (remote.customCats) {
       ['part', 'clothes', 'accessory'].forEach(k => {
-        const merged = [...new Set([...(state.customCats[k] || []), ...(Array.isArray(remote.customCats[k]) ? remote.customCats[k] : [])])];
-        if (merged.length) state.customCats[k] = merged;
+        const set = new Set([...(state.customCats[k] || []), ...(remote.customCats[k] || [])]);
+        state.customCats[k] = Array.from(set);
       });
       await dbPut('meta', { id: 'customCats', data: state.customCats, updatedAt: Date.now() });
     }
     await loadAllData();
   }
 
-  function b64EncodeUnicode(str) { return btoa(unescape(encodeURIComponent(str))); }
-  function b64DecodeUnicode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, '')))); }
-
-  async function fetchGithubBackupFile(cfg, ref = null) {
+  async function fetchGithubFileAtRef(cfg, ref = '') {
+    const filePath = encodeURIComponent(cfg.file || 'bjd-backup.json');
     const branch = ref || cfg.branch || 'main';
-    const path = encodeURIComponent(cfg.file || 'bjd-backup.json');
-    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${encodeURIComponent(branch)}`;
     const headers = { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' };
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`;
     const res = await fetch(url, { headers });
     if (res.status === 404) return { exists: false, sha: null, data: null };
-    if (!res.ok) throw new Error(`GitHub 读取失败 (${res.status})`);
+    if (!res.ok) throw new Error(`读取云端失败 (${res.status})`);
     const meta = await res.json();
-    let text = '';
-    if (meta.content) text = b64DecodeUnicode(meta.content);
-    else if (meta.sha) {
+    let contentB64 = meta.content || '';
+    if (!contentB64 && meta.sha) {
       const blobRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/blobs/${meta.sha}`, { headers });
-      if (!blobRes.ok) throw new Error(`大文件读取失败 (${blobRes.status})`);
-      text = b64DecodeUnicode((await blobRes.json()).content || '');
+      if (!blobRes.ok) throw new Error(`读取大文件 Blob 失败 (${blobRes.status})`);
+      const blobJson = await blobRes.json();
+      contentB64 = blobJson.content || '';
     }
+    const text = b64DecodeUnicode(contentB64);
     return { exists: true, sha: meta.sha, data: JSON.parse(text) };
   }
 
   async function runGithubSmartSync() {
     const cfg = getGhCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) {
-      showToast('请先在「账本与同步」填写并保存 GitHub 配置');
-      switchTab('ledger'); return;
+      switchTab('ledger');
+      showToast('请先填写并保存 GitHub 同步配置');
+      return;
     }
     if (state.syncing) return;
-    state.syncing = true; updateSyncStatusUI();
+    state.syncing = true;
+    updateSyncStatusUI();
     try {
-      const remote = await fetchGithubBackupFile(cfg);
-      if (remote.exists && remote.data) await applyMergedPayload(remote.data, false);
+      const remote = await fetchGithubFileAtRef(cfg);
+      if (remote.exists && remote.data) {
+        await applyMergedPayload(remote.data, false);
+      }
       const payload = buildBackupPayload();
-      const path = encodeURIComponent(cfg.file || 'bjd-backup.json');
-      const putRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+      const body = {
+        message: `sync ${todayStr()} ${new Date().toTimeString().slice(0, 8)}`,
+        content: b64EncodeUnicode(JSON.stringify(payload)),
+        branch: cfg.branch || 'main'
+      };
+      if (remote.sha) body.sha = remote.sha;
+      const filePath = encodeURIComponent(cfg.file || 'bjd-backup.json');
+      const putRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`, {
         method: 'PUT',
-        headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: `BJD Sync ${new Date().toLocaleString('zh-CN')}`,
-          content: b64EncodeUnicode(JSON.stringify(payload)),
-          branch: cfg.branch || 'main',
-          ...(remote.sha ? { sha: remote.sha } : {})
-        })
+        headers: {
+          Authorization: `token ${cfg.token}`,
+          Accept: 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
       });
-      if (!putRes.ok) throw new Error(`上传失败 (${putRes.status})`);
+      if (!putRes.ok) {
+        const errObj = await putRes.json().catch(() => ({}));
+        throw new Error(errObj.message || `上传失败 (${putRes.status})`);
+      }
       state.syncDirty = false;
       renderAll();
-      showToast('智能双向同步成功 🎉');
+      showToast('智能双向同步成功 ☁️');
     } catch (err) {
-      showToast(err.message || '同步失败，请检查网络与配置');
+      showToast(err?.message || '同步失败，请检查网络和 Token 权限');
     } finally {
-      state.syncing = false; updateSyncStatusUI();
+      state.syncing = false;
+      updateSyncStatusUI();
+    }
+  }
+
+  async function restoreFromGithubSha(sha) {
+    const cfg = getGhCfg();
+    try {
+      showToast('正在拉取历史快照...');
+      const snap = await fetchGithubFileAtRef(cfg, sha);
+      if (!snap.exists || !snap.data) throw new Error('该快照内容为空');
+      await applyMergedPayload(snap.data, true);
+      markUnsynced();
+      renderAll();
+      document.getElementById('historyModal').classList.remove('open');
+      showToast('已恢复到所选历史快照');
+    } catch (err) {
+      showToast(err?.message || '恢复快照失败');
     }
   }
 
   async function openGithubHistory() {
     const cfg = getGhCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) { showToast('请先配置 GitHub 同步信息'); return; }
-    const modal = document.getElementById('historyModal'), listEl = document.getElementById('historyList');
+    const modal = document.getElementById('historyModal');
+    const listEl = document.getElementById('historyList');
     listEl.innerHTML = `<div class="empty-state">正在拉取历史快照...</div>`;
     modal.classList.add('open');
     try {
@@ -3499,43 +3883,80 @@
       if (!res.ok) throw new Error(`拉取失败 (${res.status})`);
       const commits = await res.json();
       if (!commits.length) { listEl.innerHTML = `<div class="empty-state">暂无云端快照记录</div>`; return; }
-      listEl.innerHTML = commits.map(c => `
-        <div class="due-item" style="margin-top:0;">
-          <div style="min-width:0;">
-            <div style="font-weight:700;font-size:13px;">${esc(c.commit?.message || '同步快照')}</div>
-            <div style="font-size:11px;color:var(--ink-sub);">${new Date(c.commit?.author?.date).toLocaleString('zh-CN')} · ${c.sha.slice(0, 7)}</div>
-          </div>
-          <button class="btn-ghost-sm primary" data-restore-sha="${c.sha}" type="button">恢复此版本</button>
-        </div>`).join('');
+      listEl.innerHTML = commits.map(c => {
+        const dt = c.commit?.committer?.date ? new Date(c.commit.committer.date).toLocaleString('zh-CN') : '';
+        return `
+          <div class="due-item" style="margin-top:0;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;">${esc(c.commit?.message || '同步快照')}</div>
+              <div style="font-size:11px;color:var(--ink-sub);">${esc(dt)} · ${esc((c.sha || '').slice(0, 7))}</div>
+            </div>
+            <button class="btn-ghost-sm primary" data-restore-sha="${esc(c.sha)}" type="button">恢复此版</button>
+          </div>`;
+      }).join('');
       listEl.querySelectorAll('[data-restore-sha]').forEach(b => {
-        b.onclick = () => showConfirm('恢复历史快照', '将用该历史快照覆盖当前本地数据，确定继续吗？', async () => {
-          try {
-            const snap = await fetchGithubBackupFile(cfg, b.dataset.restoreSha);
-            if (snap.exists && snap.data) {
-              await applyMergedPayload(snap.data, true);
-              markUnsynced(); renderAll(); modal.classList.remove('open'); showToast('已恢复到该历史快照');
-            }
-          } catch (e) { showToast(e.message || '恢复失败'); }
-        });
+        b.onclick = () => showConfirm('恢复历史快照', '确定用此云端历史版本覆盖当前本机数据吗？', () => restoreFromGithubSha(b.dataset.restoreSha));
       });
-    } catch (e) { listEl.innerHTML = `<div class="empty-state">${esc(e.message || '加载失败')}</div>`; }
+    } catch (err) {
+      listEl.innerHTML = `<div class="empty-state">${esc(err?.message || '拉取历史记录失败')}</div>`;
+    }
   }
 
-  /* ==================== PWA ==================== */
+  /* ==================== PWA INIT ==================== */
   function initPwa() {
+    const btn = document.getElementById('pwaInstallBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      if (btn) btn.classList.add('show');
+    });
+    if (btn) {
+      btn.onclick = async () => {
+        if (!state.deferredInstallPrompt) return;
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        btn.classList.remove('show');
+      };
+    }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault(); state.deferredInstallPrompt = e;
-      document.getElementById('pwaInstallBtn').classList.add('show');
-    });
-    document.getElementById('pwaInstallBtn').onclick = async () => {
-      if (!state.deferredInstallPrompt) return;
-      state.deferredInstallPrompt.prompt();
-      await state.deferredInstallPrompt.userChoice;
-      state.deferredInstallPrompt = null;
-      document.getElementById('pwaInstallBtn').classList.remove('show');
+  }
+
+  function applyLightboxView() {
+    const stage = document.getElementById('lbStage');
+    const img = document.getElementById('lbImg');
+    const longBtn = document.getElementById('lbLongModeBtn');
+    const resetBtn = document.getElementById('lbZoomReset');
+    stage.classList.toggle('long-mode', state.lbLongMode);
+    longBtn.classList.toggle('active', state.lbLongMode);
+    if (state.lbLongMode) {
+      img.style.width = `${Math.round(state.lbZoom * 100)}%`;
+      img.style.transform = '';
+    } else {
+      img.style.width = '';
+      img.style.transform = state.lbZoom === 1 ? '' : `scale(${state.lbZoom})`;
+    }
+    resetBtn.textContent = `${Math.round(state.lbZoom * 100)}%`;
+  }
+
+  function openLightbox(images, idx = 0, ocrTarget = null) {
+    if (!images || !images.length) return;
+    state.lbImages = images; state.lbIndex = idx; state.lbOcrTarget = ocrTarget;
+    state.lbZoom = 1; state.lbLongMode = false;
+    const img = document.getElementById('lbImg');
+    img.src = images[idx];
+    document.getElementById('lbCounter').textContent = `${idx + 1} / ${images.length}`;
+    applyLightboxView();
+    document.getElementById('lightbox').classList.add('open');
+    // 如果是竖长图自动提示可切看长图模式
+    img.onload = () => {
+      if (img.naturalHeight / img.naturalWidth >= 1.8 && window.innerWidth < 900) {
+        state.lbLongMode = true;
+        applyLightboxView();
+        document.getElementById('lbStage').scrollTop = 0;
+      }
     };
   }
   function downloadManifestJson() {
@@ -3592,9 +4013,9 @@ self.addEventListener('fetch', (e) => {
 
     // Profiles
     document.getElementById('pfSearch').oninput = (e) => { state.pfSearch = e.target.value; renderProfiles(); };
-    document.querySelectorAll('#pfFilterPills .pill-btn').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#pfFilterPills .seg-tab-btn').forEach(b => b.onclick = () => {
       state.pfFilter = b.dataset.cat;
-      document.querySelectorAll('#pfFilterPills .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('#pfFilterPills .seg-tab-btn').forEach(x => x.classList.toggle('active', x === b));
       renderProfiles();
     });
     document.getElementById('addProfileBtn').onclick = () => openProfileModal();
@@ -3669,11 +4090,17 @@ self.addEventListener('fetch', (e) => {
     };
 
     // Dolls & Parts
-    document.querySelectorAll('#dollFilterPills .pill-btn').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#dollFilterPills .seg-tab-btn').forEach(b => b.onclick = () => {
       state.dollView = b.dataset.view;
       state.dollSubFilter = 'all';
       renderDolls();
     });
+    document.getElementById('dollSearch').oninput = (e) => { state.dollSearch = e.target.value; renderDolls(); };
+    document.getElementById('sheetOpenMgrBtn').onclick = () => {
+      document.getElementById('subCatSheetModal').classList.remove('open');
+      renderCatManagerTags();
+      document.getElementById('catsModal').classList.add('open');
+    };
     document.getElementById('addDollBtn').onclick = () => openDollModal();
     document.getElementById('addPartBtn').onclick = () => {
       const k = ['part', 'clothes', 'accessory'].includes(state.dollView) ? state.dollView : 'part';
@@ -3757,6 +4184,29 @@ self.addEventListener('fetch', (e) => {
 
     // Image Editor
     document.querySelectorAll('#imgRatioBar .ratio-btn').forEach(b => b.onclick = () => { const cur = state.imgEditorQueue[state.imgEditorIdx]; if (cur) { applyRatioToItem(cur, b.dataset.ratio); renderImgEditor(); } });
+    document.querySelectorAll('#imgQualitySeg .quality-btn').forEach(b => b.onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.qualityMode = b.dataset.qmode;
+      state.imgQualityPref = b.dataset.qmode;
+      localStorage.setItem('bjd_img_quality_mode', b.dataset.qmode);
+      renderImgEditor();
+    });
+    document.getElementById('imgQuickHdBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      cur.qualityMode = 'hd';
+      state.imgQualityPref = 'hd';
+      localStorage.setItem('bjd_img_quality_mode', 'hd');
+      renderImgEditor();
+      showToast('已切换为高清·文字原画模式');
+    };
+    document.getElementById('imgApplyAllQBtn').onclick = () => {
+      const cur = state.imgEditorQueue[state.imgEditorIdx];
+      if (!cur) return;
+      state.imgEditorQueue.forEach(item => { item.qualityMode = cur.qualityMode; });
+      showToast(`已将「${cur.qualityMode === 'hd' ? '高清·文字原画' : '标准清晰'}」应用到全部 ${state.imgEditorQueue.length} 张图`);
+    };
     document.getElementById('imgFlipHBtn').onclick = () => { const cur = state.imgEditorQueue[state.imgEditorIdx]; if (cur) { cur.flipH = !cur.flipH; cur.crop.x = 1 - cur.crop.x - cur.crop.w; renderImgEditor(); } };
     document.getElementById('imgFlipVBtn').onclick = () => { const cur = state.imgEditorQueue[state.imgEditorIdx]; if (cur) { cur.flipV = !cur.flipV; cur.crop.y = 1 - cur.crop.y - cur.crop.h; renderImgEditor(); } };
     document.getElementById('imgRotBtn').onclick = () => { const cur = state.imgEditorQueue[state.imgEditorIdx]; if (cur) { cur.rot = (cur.rot + 90) % 360; cur.crop = { x: 0, y: 0, w: 1, h: 1 }; renderImgEditor(); } };
@@ -3805,6 +4255,11 @@ self.addEventListener('fetch', (e) => {
     document.getElementById('lbPrev').onclick = () => openLightbox(state.lbImages, (state.lbIndex - 1 + state.lbImages.length) % state.lbImages.length, state.lbOcrTarget);
     document.getElementById('lbNext').onclick = () => openLightbox(state.lbImages, (state.lbIndex + 1) % state.lbImages.length, state.lbOcrTarget);
     document.getElementById('lbOcrBtn').onclick = () => runOcrOnImage(state.lbImages[state.lbIndex], state.lbOcrTarget);
+    document.getElementById('lbZoomIn').onclick = () => { state.lbZoom = Math.min(3, +(state.lbZoom + 0.35).toFixed(2)); applyLightboxView(); };
+    document.getElementById('lbZoomOut').onclick = () => { state.lbZoom = Math.max(0.5, +(state.lbZoom - 0.35).toFixed(2)); applyLightboxView(); };
+    document.getElementById('lbZoomReset').onclick = () => { state.lbZoom = 1; applyLightboxView(); };
+    document.getElementById('lbLongModeBtn').onclick = () => { state.lbLongMode = !state.lbLongMode; state.lbZoom = 1; applyLightboxView(); document.getElementById('lbStage').scrollTop = 0; };
+    document.getElementById('lbImg').ondblclick = () => { state.lbZoom = state.lbZoom > 1.1 ? 1 : 2; applyLightboxView(); };
     bindLongPress(document.getElementById('lbImg'), () => runOcrOnImage(state.lbImages[state.lbIndex], state.lbOcrTarget));
 
     // Sync & Backup
